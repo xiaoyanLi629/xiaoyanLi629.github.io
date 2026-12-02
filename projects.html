@@ -41,6 +41,23 @@
 
   <h2 class="year" data-year="2026">2026</h2>
 
+  <!-- Whiten-K -->
+  <article class="pub" data-cat="brain" data-year="2026">
+    <div class="teaser" data-caption="Whiten-K. First: the inflated cortex coloured by how much SNR-128 improves the held-out correlation of every parcel over plain MSE on Algonauts 2025 (movie fMRI); the visual cortex gains most. Then the dated Codabench leaderboards of the two Algonauts 2025 post-challenge benchmarks (snapshot of 2026-12-02 09:17, GMT+8; the boards keep changing): in-distribution first (0.35627), out-of-distribution second (0.2958). Then the first eight SNR directions and principal components, and the gain over MSE against the number of directions K." data-gallery="./projects/assets/whitenk_hero.webp|./projects/assets/whitenk_leaderboard_id_2026-12-02.jpg|./projects/assets/whitenk_leaderboard_ood_2026-12-02.jpg|./projects/assets/whitenk_directions.webp|./projects/assets/whitenk_ksweep.webp">
+      <img src="./projects/assets/whitenk_hero.webp" alt="Rotating inflated cortex coloured by the gain of SNR-128 over MSE per parcel; the visual cortex gains most" loading="lazy"><span class="n">GIF · 5</span>
+    </div>
+    <div>
+      <h3 class="tt"><a href="https://github.com/xiaoyanLi629/Whiten-K">Whitened Output Losses Improve Movie-fMRI Encoding Beyond Tuned Baselines, Less Clearly Elsewhere</a></h3>
+      <p class="au"><b>Xiaoyan Li</b> et al.</p>
+      <p class="ve"><em>Manuscript in preparation</em> · Algonauts 2025 post-challenge benchmarks: 1st in-distribution, 2nd out-of-distribution (snapshot of 2 Dec 2026)</p>
+      <p class="lk"><a href="https://github.com/xiaoyanLi629/Whiten-K">code</a><a href="https://lixiaoyan629.com/Whiten-K/">interactive page</a><a href="https://lixiaoyan629.com/Whiten-K/#board">leaderboard snapshots</a></p>
+      <p class="sm">Encoding models are usually trained with a mean squared error that lets the variance of an output direction decide how much it counts. Whiten-K gives equal weight to the top-K whitened output directions (principal components scaled to unit variance, or the directions where what other subjects can predict stands out against the remainder) and refits the readout in closed form. On Algonauts 2025 movie fMRI (four subjects, four held-out folds) SNR-128 raises the held-out correlation by +0.0093 to +0.0106 (2.7 to 3.9%) over the strongest baseline we ran; on CNeuroMod-THINGS and on pseudo-bulk Perturb-seq the evidence is much weaker. On the Algonauts 2025 post-challenge benchmarks on Codabench, the entries of this project ranked first on the in-distribution board (0.35627) and second on the out-of-distribution board (0.2958) in the snapshot of 2 December 2026; the boards keep changing, so dated screenshots are kept. A leaderboard score is not a controlled test of the loss.</p>
+      <div class="chips"><span class="chip brain">Brain &times; AI</span></div>
+      <button type="button" class="demo-btn" aria-expanded="false" aria-controls="demo-whitenk" data-src="/Whiten-K/?embed=1" data-title="Whiten-K interactive companion">Try the interactive cortex and leaderboard</button>
+    </div>
+    <div class="demo" id="demo-whitenk" hidden></div>
+  </article>
+
   <!-- IACD -->
   <article class="pub" data-cat="cv" data-year="2026">
     <div class="teaser fit" data-caption="IACD, Fig. 1: dual-perspective reasoning. A primary identity searches where targets usually are; the adversary identity asks where it would hide, and finds the blind spots." data-gallery="./projects/assets/iacd_overview.jpg|./projects/assets/iacd_fig2_architecture.jpg">
