@@ -4,452 +4,454 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Projects - Xiaoyan Li 李笑言</title>
-<meta name="description" content="Research projects and publications of Xiaoyan Li with figures, animations and code: computational neuroscience meets machine learning, LLM reasoning, computer vision, biomedical and environmental AI.">
+<meta name="description" content="Research projects of Xiaoyan Li, sorted into what is finished and what is still in progress: computational neuroscience meets machine learning, LLM reasoning, computer vision, biomedical and environmental AI, with interactive pages, figures and code.">
 <link rel="icon" href="./images/profile.jpg">
+<link rel="stylesheet" href="./kit/kit.css">
 <link rel="stylesheet" href="./site.css">
 </head>
-<body>
-<header class="topnav">
-  <div class="inner">
-    <a class="brand" href="./">Xiaoyan Li | 李笑言</a>
-    <nav>
-      <a href="./">About</a>
-      <a href="./projects.html" aria-current="page">Projects</a>
-      <a href="./#publications">Publications</a>
-    </nav>
-  </div>
+<body class="sub">
+<header class="topnav solid">
+  <a class="brand" href="./">Xiaoyan Li<span>李笑言</span></a>
+  <nav aria-label="Main">
+    <a href="./#studies">Interactive studies</a>
+    <a href="./projects.html" aria-current="page">Projects</a>
+    <a href="./#publications">Publications</a>
+    <a href="./#experience">Experience</a>
+    <a href="./files/XiaoyanLi_Resume.pdf">CV</a>
+  </nav>
 </header>
 
-<main class="wrap">
-  <section class="intro">
-    <h1>Research Projects</h1>
-    <p>Papers and systems, newest first. Each entry shows a figure or animation from the paper or its repository; click it to browse the full gallery. <b>Bold</b> marks me, * marks the corresponding author.</p>
-  </section>
-
-  <div class="filters" id="filters" aria-label="Filter by area">
-    <button class="active" data-filter="all">All</button>
-    <button data-filter="brain">Brain × AI</button>
-    <button data-filter="llm">LLMs &amp; Reasoning</button>
-    <button data-filter="cv">Computer Vision</button>
-    <button data-filter="bio">Biomedical AI</button>
-    <button data-filter="env">Environmental AI</button>
-    <button data-filter="theory">Theory &amp; Learning</button>
-    <span class="count" id="count"></span>
+<section class="phead">
+  <div class="in">
+    <h1>Projects</h1>
+    <div class="legend" aria-hidden="true">
+      <div><svg width="26" height="40" viewBox="0 0 26 40"><line x1="13" y1="0" x2="13" y2="40" stroke="currentColor" stroke-width="2" opacity=".5"/><circle cx="13" cy="20" r="7" fill="currentColor"/></svg><span><b>Completed</b>Published, accepted, or finished with a prize or a working system.</span></div>
+      <div><svg width="26" height="40" viewBox="0 0 26 40"><line x1="13" y1="0" x2="13" y2="40" stroke="var(--lit)" stroke-width="2" stroke-dasharray="6 5"/><circle cx="13" cy="20" r="6.2" fill="var(--slide)" stroke="var(--lit)" stroke-width="1.8"/><path d="M13 13.8 A6.2 6.2 0 0 0 13 26.2 Z" fill="var(--lit)"/></svg><span><b>In progress</b>A manuscript in preparation or under review, or work still being built.</span></div>
+    </div>
+    <p>Everything I am working on or have finished, split by whether it has a result yet. <b>Completed</b> means published, accepted, or finished with a prize or a working system; <b>in progress</b> means a manuscript in preparation or under review, or work still being built. <b>Bold</b> marks me, * marks the corresponding author.</p>
   </div>
+</section>
 
-  <div id="list">
+<div class="controls">
+  <div class="in">
+    <div class="group seg" id="statusSeg" role="group" aria-label="Filter by status">
+      <button type="button" aria-pressed="true" data-status="all">All <span class="n">27</span></button>
+      <button type="button" aria-pressed="false" data-status="ongoing">In progress <span class="n">11</span></button>
+      <button type="button" aria-pressed="false" data-status="done">Completed <span class="n">16</span></button>
+    </div>
+    <div class="group seg" id="areaSeg" role="group" aria-label="Filter by area">
+      <span class="lab">Area</span>
+      <button type="button" aria-pressed="true" data-area="all">All</button>
+      <button type="button" aria-pressed="false" data-area="brain"><i style="--c:var(--h-brain-d)"></i>Brain × AI</button>
+      <button type="button" aria-pressed="false" data-area="llm"><i style="--c:var(--h-llm-d)"></i>LLMs &amp; Reasoning</button>
+      <button type="button" aria-pressed="false" data-area="cv"><i style="--c:var(--h-cv-d)"></i>Computer Vision</button>
+      <button type="button" aria-pressed="false" data-area="bio"><i style="--c:var(--h-bio-d)"></i>Biomedical AI</button>
+      <button type="button" aria-pressed="false" data-area="env"><i style="--c:var(--h-env-d)"></i>Environmental AI</button>
+      <button type="button" aria-pressed="false" data-area="theory"><i style="--c:var(--h-theory-d)"></i>Theory &amp; Learning</button>
+    </div>
+    <span class="count" id="count" aria-live="polite"></span>
+  </div>
+</div>
 
-  <h2 class="year" data-year="2026">2026</h2>
+<main class="in" id="list">
 
-  <!-- Whiten-K -->
-  <article class="pub" data-cat="brain" data-year="2026">
-    <div class="teaser" data-caption="Whiten-K. First: the inflated cortex coloured by how much SNR-128 improves the held-out correlation of every parcel over plain MSE on Algonauts 2025 (movie fMRI); the visual cortex gains most. Then the dated Codabench leaderboards of the two Algonauts 2025 post-challenge benchmarks (snapshot of 2026-12-02 09:17, GMT+8; the boards keep changing): in-distribution first (0.35627), out-of-distribution second (0.2958). Then the first eight SNR directions and principal components, and the gain over MSE against the number of directions K." data-gallery="./projects/assets/whitenk_hero.webp|./projects/assets/whitenk_leaderboard_id_2026-12-02.jpg|./projects/assets/whitenk_leaderboard_ood_2026-12-02.jpg|./projects/assets/whitenk_directions.webp|./projects/assets/whitenk_ksweep.webp">
-      <img src="./projects/assets/whitenk_hero_small.webp" alt="Rotating inflated cortex coloured by the gain of SNR-128 over MSE per parcel; the visual cortex gains most" loading="lazy"><span class="n">GIF · 5</span>
-    </div>
-    <div>
-      <h3 class="tt"><a href="https://github.com/xiaoyanLi629/Whiten-K">Whitened Output Losses Improve Movie-fMRI Encoding Beyond Tuned Baselines, Less Clearly Elsewhere</a></h3>
-      <p class="au"><b>Xiaoyan Li</b> et al.</p>
-      <p class="ve"><em>Manuscript in preparation</em> · Algonauts 2025 post-challenge benchmarks: 1st in-distribution, 2nd out-of-distribution (snapshot of 2 Dec 2026)</p>
-      <p class="lk"><a href="https://github.com/xiaoyanLi629/Whiten-K">code</a><a href="https://lixiaoyan629.com/Whiten-K/">interactive page</a><a href="https://lixiaoyan629.com/Whiten-K/#board">leaderboard snapshots</a></p>
-      <p class="sm">Encoding models are usually trained with a mean squared error that lets the variance of an output direction decide how much it counts. Whiten-K gives equal weight to the top-K whitened output directions (principal components scaled to unit variance, or the directions where what other subjects can predict stands out against the remainder) and refits the readout in closed form. On Algonauts 2025 movie fMRI (four subjects, four held-out folds) SNR-128 raises the held-out correlation by +0.0093 to +0.0106 (2.7 to 3.9%) over the strongest baseline we ran; on CNeuroMod-THINGS and on pseudo-bulk Perturb-seq the evidence is much weaker. On the Algonauts 2025 post-challenge benchmarks on Codabench, the entries of this project ranked first on the in-distribution board (0.35627) and second on the out-of-distribution board (0.2958) in the snapshot of 2 December 2026; the boards keep changing, so dated screenshots are kept. A leaderboard score is not a controlled test of the loss.</p>
-      <div class="chips"><span class="chip brain">Brain &times; AI</span></div>
-      <button type="button" class="demo-btn" aria-expanded="false" aria-controls="demo-whitenk" data-src="/Whiten-K/?embed=1" data-title="Whiten-K interactive companion">Try the interactive cortex and leaderboard</button>
-    </div>
-    <div class="demo" id="demo-whitenk" hidden></div>
-  </article>
+<section class="lane" data-lane="ongoing" id="ongoing" aria-labelledby="h-ongoing">
+  <div class="lanehead"><h2 id="h-ongoing">In progress</h2><p>11 studies: manuscripts in preparation or under review, and work still being built.</p></div>
+  <div class="list">
 
-  <!-- IACD -->
-  <article class="pub" data-cat="cv" data-year="2026">
-    <div class="teaser fit" data-caption="IACD, Fig. 1: dual-perspective reasoning. A primary identity searches where targets usually are; the adversary identity asks where it would hide, and finds the blind spots." data-gallery="./projects/assets/iacd_overview.jpg|./projects/assets/iacd_fig2_architecture.jpg">
-      <img src="./projects/assets/iacd_overview.jpg" alt="IACD dual-perspective reasoning figure" loading="lazy"><span class="n">2 figs</span>
-    </div>
-    <div>
-      <h3 class="tt"><a href="https://github.com/xiaoyanLi629/IACD">IACD: Iterative Adversarial Collaborative Detection via Dual-Perspective Blind Spot Discovery</a></h3>
-      <p class="au"><b>Xiaoyan Li</b>, Cuicui Jiang, Jiaoping Chen, Rumei Yang</p>
-      <p class="ve"><em>European Conference on Computer Vision (ECCV), 2026</em></p>
-      <p class="lk"><a href="https://github.com/xiaoyanLi629/IACD">code</a><a href="https://github.com/xiaoyanLi629/EART">theory (EART)</a></p>
-      <p class="sm">A frozen pretrained detector (the Seeker) is paired with a lightweight trainable Hider that reasons inversely: given the environment, where would a target hide? The Hider finds the Seeker's blind spots and residually amplifies neck features before a second pass, without retraining the base detector. Validated on illicit poppy cultivation and UAV imagery.</p>
-      <div class="chips"><span class="chip cv">Computer Vision</span></div>
-    </div>
-  </article>
+  <article class="pub" id="whitenk" data-status="ongoing" data-cat="brain" data-year="2026">
+      <div class="teaser" data-caption="Whiten-K. First: the inflated cortex coloured by how much SNR-128 improves the held-out correlation of every parcel over plain MSE on Algonauts 2025 (movie fMRI); the visual cortex gains most. Then the dated Codabench leaderboards of the two Algonauts 2025 post-challenge benchmarks (snapshot of 2026-12-02 09:17, GMT+8; the boards keep changing): in-distribution first (0.35627), out-of-distribution second (0.2958). Then the first eight SNR directions and principal components, and the gain over MSE against the number of directions K." data-gallery="./projects/assets/whitenk_hero.webp|./projects/assets/whitenk_leaderboard_id_2026-12-02.jpg|./projects/assets/whitenk_leaderboard_ood_2026-12-02.jpg|./projects/assets/whitenk_directions.webp|./projects/assets/whitenk_ksweep.webp">
+        <img src="./projects/assets/whitenk_hero_small.webp" alt="Rotating inflated cortex coloured by the gain of SNR-128 over MSE per parcel; the visual cortex gains most" loading="lazy"><span class="n">GIF · 5</span>
+      </div>
+      <div>
+        <h3 class="tt"><a href="https://github.com/xiaoyanLi629/Whiten-K">Whitened Output Losses Improve Movie-fMRI Encoding Beyond Tuned Baselines, Less Clearly Elsewhere</a></h3>
+        <p class="au"><b>Xiaoyan Li</b> et al.</p>
+        <p class="ve"><span class="st" data-s="ongoing">In progress</span><em>Manuscript in preparation</em><span>Algonauts 2025 post-challenge benchmarks: 1st in-distribution, 2nd out-of-distribution (snapshot of 2 Dec 2026)</span></p>
+        <p class="lk"><a href="https://github.com/xiaoyanLi629/Whiten-K">code</a><a class="try" href="https://lixiaoyan629.com/Whiten-K/">interactive page</a><a href="https://lixiaoyan629.com/Whiten-K/#board">leaderboard snapshots</a></p>
+        <p class="sm">Encoding models are usually trained with a mean squared error that lets the variance of an output direction decide how much it counts. Whiten-K gives equal weight to the top-K whitened output directions (principal components scaled to unit variance, or the directions where what other subjects can predict stands out against the remainder) and refits the readout in closed form. On Algonauts 2025 movie fMRI (four subjects, four held-out folds) SNR-128 raises the held-out correlation by +0.0093 to +0.0106 (2.7 to 3.9%) over the strongest baseline we ran; on CNeuroMod-THINGS and on pseudo-bulk Perturb-seq the evidence is much weaker. On the Algonauts 2025 post-challenge benchmarks on Codabench, the entries of this project ranked first on the in-distribution board (0.35627) and second on the out-of-distribution board (0.2958) in the snapshot of 2 December 2026; the boards keep changing, so dated screenshots are kept. A leaderboard score is not a controlled test of the loss.</p>
+        <div class="chips"><span class="chip" data-a="brain">Brain &times; AI</span></div>
+        <button type="button" class="demo-btn" aria-expanded="false" aria-controls="demo-whitenk" data-src="/Whiten-K/?embed=1" data-title="Whiten-K interactive companion">Try the interactive cortex and leaderboard</button>
+      </div>
+      <div class="demo" id="demo-whitenk" hidden></div>
+    </article>
 
-  <!-- TEP -->
-  <article class="pub" data-cat="brain" data-year="2026">
-    <div class="teaser fit" data-caption="Fig. 1: temporal dynamics hierarchy across cortical networks during naturalistic movie watching (about 65 hours of fMRI)." data-gallery="./projects/assets/tep_fig1_spectrum.jpg|./projects/assets/tep_fig2_encoding.jpg|./projects/assets/tep_fig3_dynamics.jpg">
-      <img src="./projects/assets/tep_fig1_spectrum.jpg" alt="Temporal dynamics hierarchy across cortical networks" loading="lazy"><span class="n">3 figs</span>
-    </div>
-    <div>
-      <h3 class="tt"><a href="https://github.com/xiaoyanLi629/temporal-efficiency-paradox">The Temporal Efficiency Paradox: Fast Brains React, Slow Brains Understand</a></h3>
-      <p class="au">Cuicui Jiang, Xiaoyue Ding, Xingyue Liu, Jiaxuan Wei, <b>Xiaoyan Li</b>*</p>
-      <p class="ve"><em>Annual Meeting of the Cognitive Science Society (CogSci), 2026</em></p>
-      <p class="lk"><a href="https://github.com/xiaoyanLi629/temporal-efficiency-paradox">code</a></p>
-      <p class="sm">Across seven functional networks, slow integrative networks encode movie content better than fast sensory ones, and LSTM encoding models beat ridge regression uniformly: temporal integration, not reaction speed, is where the encoding advantage lives.</p>
-      <div class="chips"><span class="chip brain">Brain × AI</span></div>
-    </div>
-  </article>
+  <article class="pub" id="waterchem" data-status="ongoing" data-cat="env cv" data-year="2026">
+      <div class="teaser" data-caption="One test droplet going through the model: droplet outline, predicted versus measured element maps, crystal seeds, grown regions, phases, and predicted versus true salt concentrations." data-gallery="./projects/assets/waterchem_pipeline.gif">
+        <img src="./projects/assets/waterchem_pipeline.gif" alt="Animated walk-through of the model on one dried-droplet SEM image" loading="lazy"><span class="n">GIF</span>
+      </div>
+      <div>
+        <h3 class="tt"><a href="https://github.com/xiaoyanLi629/coffee-ring-water-chemistry">Reading Water Chemistry from a Dried Droplet</a></h3>
+        <p class="au"><b>Xiaoyan Li</b> et al.</p>
+        <p class="ve"><span class="st" data-s="ongoing">In progress</span><em>Manuscript under review</em><span>end-to-end model</span></p>
+        <p class="lk"><a href="https://github.com/xiaoyanLi629/coffee-ring-water-chemistry">code</a><a href="https://doi.org/10.6084/m9.figshare.34516434">data</a></p>
+        <p class="sm">An end-to-end model that estimates the composition of a water sample from one SEM image of its dried residue. On the way it predicts checkable intermediate outputs: the droplet outline, seven elemental maps, crystal seeds, grown crystal regions and crystal phases; EDS maps supervise these steps in training only. On 625 droplets from 125 recipes it reaches mean R&sup2; 0.72 over seven elements under recipe-grouped cross-validation, level with the strongest SEM-only baselines, and is more robust than all eleven when whole imaging days are held out (0.64 versus 0.54 for the best baseline).</p>
+        <div class="chips"><span class="chip" data-a="env">Environmental AI</span><span class="chip" data-a="cv">Computer Vision</span></div>
+      </div>
+    </article>
 
-  <!-- B321 -->
-  <article class="pub" data-cat="brain" data-year="2026">
-    <div class="teaser" data-caption="Encoding strength of visual, audio and language features across 1,000 cortical parcels, followed by the Modality Specificity Index (four participants, about 65 hours of movies)." data-gallery="./projects/assets/b321_brain_encoding.gif|./projects/assets/b321_dissociation.gif|./projects/assets/b321_fig1_encoding.jpg|./projects/assets/b321_fig2_integration.jpg|./projects/assets/b321_talk_slides.gif">
-      <img src="./projects/assets/b321_brain_encoding.gif" alt="Animated cortical encoding maps" loading="lazy"><span class="n">GIF · 5</span>
-    </div>
-    <div>
-      <h3 class="tt"><a href="https://github.com/xiaoyanLi629/encoding-attention-dissociation">Apparent Inefficiency, Hidden Optimality: Why the Brain's Multimodal Attention Does Not Track Feature Strength</a></h3>
-      <p class="au">Xiaoyue Ding, Cuicui Jiang, Rumei Yang, Jiaoping Chen, <b>Xiaoyan Li</b>*, Yujia Du</p>
-      <p class="ve"><em>IEEE International Conference on Bioinformatics and Biomedicine (BIBM), 2026</em></p>
-      <p class="lk"><a href="https://github.com/xiaoyanLi629/encoding-attention-dissociation">code</a></p>
-      <p class="sm">Cortical attention allocation dissociates from the raw strength of visual, auditory and language features in naturalistic movies. What looks like inefficiency is consistent with an optimal integration strategy.</p>
-      <div class="chips"><span class="chip brain">Brain × AI</span></div>
-    </div>
-  </article>
+  <article class="pub" id="moe" data-status="ongoing" data-cat="brain llm" data-year="2026">
+      <div class="teaser fit" data-caption="Composite activation sparsity by task domain for high- versus low-efficiency groups, and multi-task glass-brain maps." data-gallery="./projects/assets/moe_radar.jpg|./projects/assets/moe_glass_brain.jpg">
+        <img src="./projects/assets/moe_radar.jpg" alt="Radar plot of neural sparsity across task domains" loading="lazy"><span class="n">2 figs</span>
+      </div>
+      <div>
+        <h3 class="tt"><a href="https://github.com/xiaoyanLi629/brain-moe-sparse-routing">Do Foundation Models Think Like Efficient Brains? Comparing Sparse Routing Mechanisms in Biological and Artificial Intelligence</a></h3>
+        <p class="au"><b>Xiaoyan Li</b> et al.</p>
+        <p class="ve"><span class="st" data-s="ongoing">In progress</span><em>Tsinghua Science and Technology, 2026</em><span>under review</span></p>
+        <p class="lk"><a href="https://github.com/xiaoyanLi629/brain-moe-sparse-routing">code</a></p>
+        <p class="sm">Mixture-of-Experts models route each token through a sparse subset of experts; efficient brains recruit sparser, more selective activation. We compare expert routing in Switch, Qwen-MoE and DeepSeek with task-fMRI activation sparsity to ask whether the two share a computational principle.</p>
+        <div class="chips"><span class="chip" data-a="brain">Brain × AI</span><span class="chip" data-a="llm">MoE</span></div>
+      </div>
+    </article>
 
-  <!-- B322 -->
-  <article class="pub" data-cat="llm bio" data-year="2026">
-    <div class="teaser" data-caption="Task type × prompting condition interaction across model families, from a 4,800-trial factorial design." data-gallery="./projects/assets/b322_interaction.gif|./projects/assets/b322_fig2_heatmaps.jpg|./projects/assets/b322_talk.gif|./projects/assets/b322_banner.jpg">
-      <img src="./projects/assets/b322_interaction.gif" alt="Animated interaction plot of dual-process signatures in LLMs" loading="lazy"><span class="n">GIF · 4</span>
-    </div>
-    <div>
-      <h3 class="tt"><a href="https://github.com/xiaoyanLi629/dual-process-llm">Do Large Language Models Think Fast and Slow? Eliciting Dual-Process Behavioral Signatures with Implications for Biomedical AI</a></h3>
-      <p class="au"><b>Xiaoyan Li</b>, Cuicui Jiang*, Jiaoping Chen, Rumei Yang, Yujia Du</p>
-      <p class="ve"><em>IEEE BIBM, 2026</em> · regular paper</p>
-      <p class="lk"><a href="https://github.com/xiaoyanLi629/dual-process-llm">code</a></p>
-      <p class="sm">A 4,800-trial factorial study elicits System 1 / System 2 behavioural signatures from several LLM families, replicated across OpenAI, DeepSeek, Qwen and Llama, and turns them into a configuration guide for clinical decision-support LLMs.</p>
-      <div class="chips"><span class="chip llm">LLMs</span><span class="chip bio">Biomedical AI</span></div>
-    </div>
-  </article>
+  <article class="pub" id="nucseg3d" data-status="ongoing" data-cat="cv bio" data-year="2026">
+      <div class="teaser fit" data-caption="S1: a 3D residual decoder grown from the Cellpose-SAM encoder, its training schedule, how axial flow is learned, and inference on one test volume." data-gallery="./projects/assets/nucseg3d_fig1.jpg">
+        <img src="./projects/assets/nucseg3d_fig1.jpg" alt="Architecture, training schedule and inference pipeline of the S1 3D nucleus segmentation model" loading="lazy">
+      </div>
+      <div>
+        <h3 class="tt"><a href="https://github.com/xiaoyanLi629/NucSeg3D">NucSeg3D: What Volumetric Fine-Tuning Adds to a 2D Foundation Model for 3D Nucleus Segmentation</a></h3>
+        <p class="au"><b>Xiaoyan Li</b>, Juanjuan Ye, Liwen Xu, Cuicui Jiang, Jiaoping Chen</p>
+        <p class="ve"><span class="st" data-s="ongoing">In progress</span><em>Manuscript in preparation</em><span>code, benchmark splits and leakage audit</span></p>
+        <p class="lk"><a href="https://github.com/xiaoyanLi629/NucSeg3D">code</a></p>
+        <p class="sm">S1 turns Cellpose-SAM, a 2D cell-segmentation foundation model, into a native 3D model: the fine-tuned ViT-L encoder runs on every plane and a new 3D residual decoder, initialised to zero, learns what the third dimension adds. It is compared with 2D fine-tuning on the same data on a 13-dataset benchmark of 227 test volumes, each audited for overlap with the training data. Macro F1@0.7 rises from 0.313 (original Cellpose-SAM) to 0.542 (2D control) and 0.579 (S1); the repository also states where the 3D model does not help.</p>
+        <div class="chips"><span class="chip" data-a="cv">Computer Vision</span><span class="chip" data-a="bio">Biomedical AI</span></div>
+      </div>
+    </article>
 
-  <!-- B323 -->
-  <article class="pub" data-cat="brain llm" data-year="2026">
-    <div class="teaser fit" data-caption="Brain encoding of transformer hidden states in Theory-of-Mind regions (N = 58), social versus physical narratives." data-gallery="./projects/assets/b323_fig01_brain_encoding.jpg|./projects/assets/b323_fig1_probing.jpg|./projects/assets/b323_heatmap.jpg|./projects/assets/b323_attention.jpg|./projects/assets/b323_fig06_probing_radar.jpg">
-      <img src="./projects/assets/b323_fig01_brain_encoding.jpg" alt="Brain encoding maps for Theory-of-Mind regions" loading="lazy"><span class="n">5 figs</span>
-    </div>
-    <div>
-      <h3 class="tt"><a href="https://github.com/xiaoyanLi629/attention-tom-brain-transformer">Attention Mechanisms for Theory of Mind: Weak Brain-Transformer Alignment Despite Behavioral Success</a></h3>
-      <p class="au"><b>Xiaoyan Li</b>, Cuicui Jiang, Jiaoping Chen*, Rumei Yang, Xingyue Liu, Jiaxuan Wei</p>
-      <p class="ve"><em>IEEE BIBM, 2026</em> · regular paper</p>
-      <p class="lk"><a href="https://github.com/xiaoyanLi629/attention-tom-brain-transformer">code</a></p>
-      <p class="sm">Linear probes on GPT-2, Mistral and Qwen hidden states separate social from physical narratives with up to 98% accuracy, yet time-resolved encoding of fMRI from 58 participants shows only weak alignment with the brain's Theory-of-Mind network, and none survives FDR.</p>
-      <div class="chips"><span class="chip brain">Brain × AI</span><span class="chip llm">LLMs</span></div>
-    </div>
-  </article>
+  <article class="pub" id="borrowed" data-status="ongoing" data-cat="brain" data-year="2026">
+      <div class="teaser none">🧠</div>
+      <div>
+        <h3 class="tt">Borrowed Brains: Adult-Trained Encoders as Stimulus-Computable References for Children's Movie-Watching fMRI</h3>
+        <p class="au"><b>Xiaoyan Li</b> et al.</p>
+        <p class="ve"><span class="st" data-s="ongoing">In progress</span><em>Manuscript in preparation</em></p>
+        <p class="sm">Asks whether a brain-encoding model trained on adults can stand in for the missing &ldquo;typical&rdquo; response when children watch a film in the scanner, using public, de-identified data.</p>
+        <div class="chips"><span class="chip" data-a="brain">Brain &times; AI</span></div>
+      </div>
+    </article>
 
-  <!-- B324 -->
-  <article class="pub" data-cat="brain" data-year="2026">
-    <div class="teaser" data-caption="Network-level sweep under cognitive load: efficient brains bring a stable, well-organised network to the task rather than reorganising it." data-gallery="./projects/assets/b324_network_sweep.gif|./projects/assets/b324_fig1_behavior.jpg|./projects/assets/b324_fig3_stability.jpg|./projects/assets/b324_threshold_sweep.gif|./projects/assets/b324_roi_slopes.gif|./projects/assets/b324_leakage_audit.gif">
-      <img src="./projects/assets/b324_network_sweep.gif" alt="Animated network sweep of stability under cognitive load" loading="lazy"><span class="n">GIF · 6</span>
-    </div>
-    <div>
-      <h3 class="tt"><a href="https://github.com/xiaoyanLi629/neural-efficiency-cognitive-load">Network Stability as the Hallmark of Neural Efficiency Under Cognitive Load</a></h3>
-      <p class="au"><b>Xiaoyan Li</b>, Cuicui Jiang, Yujia Du, Jiaxuan Wei, Xingyue Liu, Jiaoping Chen*</p>
-      <p class="ve"><em>IEEE BIBM, 2026</em> · short paper</p>
-      <p class="lk"><a href="https://github.com/xiaoyanLi629/neural-efficiency-cognitive-load">code</a></p>
-      <p class="sm">With N-back working-memory fMRI (N = 200), both efficiency groups show nearly identical, minimal change in modularity from low to high load. Stability, not reorganisation, is the signature of efficiency, and a leakage audit shows why high "brain-based" classifier accuracies in this design cannot be trusted.</p>
-      <div class="chips"><span class="chip brain">Brain × AI</span></div>
-    </div>
-  </article>
+  <article class="pub" id="chempfn" data-status="ongoing" data-cat="env theory" data-year="2026">
+      <div class="teaser none">🧪</div>
+      <div>
+        <h3 class="tt">ChemPFN: Chemistry Priors for In-Context Learning on Small Disinfection By-Product Data</h3>
+        <p class="au"><b>Xiaoyan Li</b> et al.</p>
+        <p class="ve"><span class="st" data-s="ongoing">In progress</span><em>Manuscript in preparation</em></p>
+        <p class="sm">A transformer pretrained on synthetic water-quality tables from a mechanistic simulator of disinfection by-product formation, then used to predict small real datasets in context without further training.</p>
+        <div class="chips"><span class="chip" data-a="env">Environmental AI</span></div>
+      </div>
+    </article>
 
-  <!-- B325 -->
-  <article class="pub" data-cat="brain llm" data-year="2026">
-    <div class="teaser" data-caption="Group-averaged task-evoked activation for the seven HCP tasks (N = 100), and the permutation null versus the naive pairwise null." data-gallery="./projects/assets/b325_task_brains.gif|./projects/assets/b325_fig1_taskmaps.jpg|./projects/assets/b325_fig2_nulls.jpg|./projects/assets/b325_fig3_metrics.jpg|./projects/assets/b325_naive_vs_honest.gif">
-      <img src="./projects/assets/b325_task_brains.gif" alt="Animated task activation maps on the cortex" loading="lazy"><span class="n">GIF · 5</span>
-    </div>
-    <div>
-      <h3 class="tt"><a href="https://github.com/xiaoyanLi629/routing-signatures-efficiency">Routing-Level Signatures of Cognitive Efficiency: Only Inter-Subject Routing Consistency Survives FDR, with a Pairwise-Correlation Caveat</a></h3>
-      <p class="au"><b>Xiaoyan Li</b>, Cuicui Jiang, Jiaoping Chen, Yujia Du, Jiaxuan Wei, Xingyue Liu, Rumei Yang*</p>
-      <p class="ve"><em>IEEE BIBM, 2026</em> · regular paper</p>
-      <p class="lk"><a href="https://github.com/xiaoyanLi629/routing-signatures-efficiency">code</a></p>
-      <p class="sm">Of four candidate routing signatures in multi-task HCP fMRI, only inter-subject routing consistency survives FDR (d = 0.52). Treating within-group pairwise correlations as independent overstates significance by about 28 orders of magnitude; a label-permutation null fixes it. Cortex and MoE expert routing share no detectable category structure.</p>
-      <div class="chips"><span class="chip brain">Brain × AI</span><span class="chip llm">MoE</span></div>
-    </div>
-  </article>
+  <article class="pub" id="pathway" data-status="ongoing" data-cat="bio theory" data-year="2026">
+      <div class="teaser none">🧬</div>
+      <div>
+        <h3 class="tt">Pathway-Level Graph Neural Network for Pan-Cancer Tumor Microenvironment Classification and Survival Prediction</h3>
+        <p class="au"><b>Xiaoyan Li</b>, Yutong Wang, Cuicui Jiang, Liwen Xu*</p>
+        <p class="ve"><span class="st" data-s="ongoing">In progress</span><em>In progress</em></p>
+        <p class="sm">A graph neural network over a gene-pathway network that uses TCGA expression and methylation features to classify the tumor immune microenvironment and predict patient survival across cancer types.</p>
+        <div class="chips"><span class="chip" data-a="bio">Biomedical AI</span></div>
+      </div>
+    </article>
 
-  <!-- MoE -->
-  <article class="pub" data-cat="brain llm" data-year="2026">
-    <div class="teaser fit" data-caption="Composite activation sparsity by task domain for high- versus low-efficiency groups, and multi-task glass-brain maps." data-gallery="./projects/assets/moe_radar.jpg|./projects/assets/moe_glass_brain.jpg">
-      <img src="./projects/assets/moe_radar.jpg" alt="Radar plot of neural sparsity across task domains" loading="lazy"><span class="n">2 figs</span>
-    </div>
-    <div>
-      <h3 class="tt"><a href="https://github.com/xiaoyanLi629/brain-moe-sparse-routing">Do Foundation Models Think Like Efficient Brains? Comparing Sparse Routing Mechanisms in Biological and Artificial Intelligence</a></h3>
-      <p class="au"><b>Xiaoyan Li</b> et al.</p>
-      <p class="ve"><em>Tsinghua Science and Technology, 2026</em> · under review</p>
-      <p class="lk"><a href="https://github.com/xiaoyanLi629/brain-moe-sparse-routing">code</a></p>
-      <p class="sm">Mixture-of-Experts models route each token through a sparse subset of experts; efficient brains recruit sparser, more selective activation. We compare expert routing in Switch, Qwen-MoE and DeepSeek with task-fMRI activation sparsity to ask whether the two share a computational principle.</p>
-      <div class="chips"><span class="chip brain">Brain × AI</span><span class="chip llm">MoE</span></div>
-    </div>
-  </article>
+  <article class="pub" id="crdataset" data-status="ongoing" data-cat="env" data-year="2026">
+      <div class="teaser" data-caption="Optical, SEM and EDS imaging of the same colloidal coffee-ring deposits from environmental water samples." data-gallery="./projects/assets/crdataset_overview.jpg|./projects/assets/crdataset_analysis.jpg">
+        <img src="./projects/assets/crdataset_overview.jpg" alt="Grid of optical, SEM and EDS images of coffee-ring deposits" loading="lazy"><span class="n">2 figs</span>
+      </div>
+      <div>
+        <h3 class="tt"><a href="https://github.com/xiaoyanLi629/coffee-ring-multimodal-dataset">A Physically-Grounded Multi-modal Imaging Dataset of Colloidal Coffee-Ring Deposits</a></h3>
+        <p class="au"><b>Xiaoyan Li</b> et al.</p>
+        <p class="ve"><span class="st" data-s="ongoing">In progress</span><em>Manuscript in preparation</em><span>planned for Scientific Data</span></p>
+        <p class="lk"><a href="https://github.com/xiaoyanLi629/coffee-ring-multimodal-dataset">code</a><a href="https://doi.org/10.6084/m9.figshare.34516902">data</a></p>
+        <p class="sm">Paired optical microscopy, scanning electron microscopy and energy-dispersive X-ray maps of coffee-ring deposits from environmental water samples, with analysis code for element-separation and morphology studies. A companion dataset of SEM, EDS and optical images of coffee-ring salt residues from 125 synthetic tap waters is available as <a href="https://github.com/xiaoyanLi629/coffee-ring-crystallization-dataset">code</a> and <a href="https://doi.org/10.6084/m9.figshare.34516434">data</a>.</p>
+        <div class="chips"><span class="chip" data-a="env">Environmental AI</span></div>
+      </div>
+    </article>
 
-  <!-- Orgalyst -->
-  <article class="pub" data-cat="bio llm" data-year="2026">
-    <div class="teaser" data-caption="Orgalyst: one sentence in, a reproducible organoid analysis report out. Every number comes from a deterministic toolkit; the assistant plans, calls tools and explains." data-gallery="./projects/assets/orgalyst_demo.gif|./projects/assets/orgalyst_architecture.gif|./projects/assets/orgalyst_overview_board.jpg|./projects/assets/orgalyst_gallery.jpg">
-      <img src="./projects/assets/orgalyst_demo.gif" alt="Animated Orgalyst session analysing organoid images" loading="lazy"><span class="n">GIF · 4</span>
-    </div>
-    <div>
-      <h3 class="tt"><a href="https://github.com/xiaoyanLi629/orgalyst">Orgalyst: Conversational Analysis of Organoid Bright-Field Images</a></h3>
-      <p class="au">Team Orgalyst Lab (lead: <b>Xiaoyan Li</b>)</p>
-      <p class="ve"><em>AI4S Open Innovation · 5th Pazhou Algorithm Competition, AI + Organ-on-a-Chip</em> · end-to-end system</p>
-      <p class="lk"><a href="https://github.com/xiaoyanLi629/orgalyst">code</a><a href="https://huggingface.co/XiaoyanLi/orgalyst-weights/resolve/main/demo/orgalyst_demo_en.mp4">demo video</a><a href="https://huggingface.co/XiaoyanLi/orgalyst-weights/resolve/main/demo/orgalyst_architecture_en.mp4">architecture video</a></p>
-      <p class="sm">A conversational system for organoid microscopy: segmentation, counting, morphology, growth and QC are computed by a deterministic toolkit, and an assistant that knows the protocol plans the analysis and writes a reproducible report. Works across brain, colon, intestine, lung and PDAC organoids.</p>
-      <div class="chips"><span class="chip bio">Biomedical AI</span><span class="chip llm">LLM agent</span></div>
-    </div>
-  </article>
+  <article class="pub" id="dbp" data-status="ongoing" data-cat="env" data-year="2026">
+      <div class="teaser fit" data-caption="Chemistry-aware group attention weights compared with permutation and SHAP importance." data-gallery="./projects/assets/dbps_attention.jpg">
+        <img src="./projects/assets/dbps_attention.jpg" alt="Attention, permutation and SHAP importance across chemical feature groups" loading="lazy">
+      </div>
+      <div>
+        <h3 class="tt"><a href="https://github.com/xiaoyanLi629/Chemistry-Informed-DBPs-Prediction">Chemistry-Informed Explainable Deep Learning for Disinfection By-Products Prediction</a></h3>
+        <p class="au"><b>Xiaoyan Li</b> et al.</p>
+        <p class="ve"><span class="st" data-s="ongoing">In progress</span><em>Drinking-water treatment</em></p>
+        <p class="lk"><a href="https://github.com/xiaoyanLi629/Chemistry-Informed-DBPs-Prediction">code</a></p>
+        <p class="sm">Inputs partitioned into chemically motivated groups, group-level attention validated against known formation chemistry, and a hierarchical consistency loss enforcing HAA aggregate constraints. Benchmarked against 20 classical, ensemble and deep configurations on two datasets.</p>
+        <div class="chips"><span class="chip" data-a="env">Environmental AI</span></div>
+      </div>
+    </article>
 
-  <!-- NucSeg3D -->
-  <article class="pub" data-cat="cv bio" data-year="2026">
-    <div class="teaser fit" data-caption="S1: a 3D residual decoder grown from the Cellpose-SAM encoder, its training schedule, how axial flow is learned, and inference on one test volume." data-gallery="./projects/assets/nucseg3d_fig1.jpg">
-      <img src="./projects/assets/nucseg3d_fig1.jpg" alt="Architecture, training schedule and inference pipeline of the S1 3D nucleus segmentation model" loading="lazy">
-    </div>
-    <div>
-      <h3 class="tt"><a href="https://github.com/xiaoyanLi629/NucSeg3D">NucSeg3D: What Volumetric Fine-Tuning Adds to a 2D Foundation Model for 3D Nucleus Segmentation</a></h3>
-      <p class="au"><b>Xiaoyan Li</b>, Juanjuan Ye, Liwen Xu, Cuicui Jiang, Jiaoping Chen</p>
-      <p class="ve"><em>Manuscript in preparation</em> · code, benchmark splits and leakage audit</p>
-      <p class="lk"><a href="https://github.com/xiaoyanLi629/NucSeg3D">code</a></p>
-      <p class="sm">S1 turns Cellpose-SAM, a 2D cell-segmentation foundation model, into a native 3D model: the fine-tuned ViT-L encoder runs on every plane and a new 3D residual decoder, initialised to zero, learns what the third dimension adds. It is compared with 2D fine-tuning on the same data on a 13-dataset benchmark of 227 test volumes, each audited for overlap with the training data. Macro F1@0.7 rises from 0.313 (original Cellpose-SAM) to 0.542 (2D control) and 0.579 (S1); the repository also states where the 3D model does not help.</p>
-      <div class="chips"><span class="chip cv">Computer Vision</span><span class="chip bio">Biomedical AI</span></div>
-    </div>
-  </article>
+  <article class="pub" id="pignn" data-status="ongoing" data-cat="theory" data-year="2026">
+      <div class="teaser none">🕸️</div>
+      <div>
+        <h3 class="tt"><a href="https://github.com/xiaoyanLi629/PI-GNN-anonymous">PI-GNN: Prior-Informed Graph Neural Networks for Link Prediction</a></h3>
+        <p class="au"><b>Xiaoyan Li</b> et al.</p>
+        <p class="ve"><span class="st" data-s="ongoing">In progress</span><em>Graph learning</em></p>
+        <p class="lk"><a href="https://github.com/xiaoyanLi629/PI-GNN-anonymous">code</a></p>
+        <p class="sm">Integrates domain-knowledge priors into graph neural networks for link prediction, improving AUC over strong baselines such as SEAL and NCN on Cora and Citeseer.</p>
+        <div class="chips"><span class="chip" data-a="theory">Theory &amp; Learning</span></div>
+      </div>
+    </article>
 
-  <!-- Water chemistry from a dried droplet -->
-  <article class="pub" data-cat="env cv" data-year="2026">
-    <div class="teaser" data-caption="One test droplet going through the model: droplet outline, predicted versus measured element maps, crystal seeds, grown regions, phases, and predicted versus true salt concentrations." data-gallery="./projects/assets/waterchem_pipeline.gif">
-      <img src="./projects/assets/waterchem_pipeline.gif" alt="Animated walk-through of the model on one dried-droplet SEM image" loading="lazy"><span class="n">GIF</span>
-    </div>
-    <div>
-      <h3 class="tt"><a href="https://github.com/xiaoyanLi629/coffee-ring-water-chemistry">Reading Water Chemistry from a Dried Droplet</a></h3>
-      <p class="au"><b>Xiaoyan Li</b> et al.</p>
-      <p class="ve"><em>Manuscript under review</em> · end-to-end model</p>
-      <p class="lk"><a href="https://github.com/xiaoyanLi629/coffee-ring-water-chemistry">code</a> · <a href="https://doi.org/10.6084/m9.figshare.34516434">data</a></p>
-      <p class="sm">An end-to-end model that estimates the composition of a water sample from one SEM image of its dried residue. On the way it predicts checkable intermediate outputs: the droplet outline, seven elemental maps, crystal seeds, grown crystal regions and crystal phases; EDS maps supervise these steps in training only. On 625 droplets from 125 recipes it reaches mean R&sup2; 0.72 over seven elements under recipe-grouped cross-validation, level with the strongest SEM-only baselines, and is more robust than all eleven when whole imaging days are held out (0.64 versus 0.54 for the best baseline).</p>
-      <div class="chips"><span class="chip env">Environmental AI</span><span class="chip cv">Computer Vision</span></div>
-    </div>
-  </article>
-
-  <!-- HBM-Net -->
-  <article class="pub" data-cat="bio cv" data-year="2026">
-    <div class="teaser" data-caption="HBM-Net: the three Braak-inspired region groups on a template brain and template MRI slices, with the test AUC on OASIS-1 when the branch sees only that group (only V–VI alone differs significantly from all groups). Then the model architecture, and the region groups on the OASIS-1 and ADNI-1 mean brains." data-gallery="./projects/assets/hbmnet_demo.gif|./projects/assets/hbmnet_architecture.jpg|./projects/assets/hbmnet_atlas.jpg">
-      <img src="./projects/assets/hbmnet_demo.gif" alt="Animated 3D brain and MRI slices highlighting the Braak-inspired region groups of HBM-Net in turn, with the test AUC for each" loading="lazy"><span class="n">GIF · 3</span>
-    </div>
-    <div>
-      <h3 class="tt"><a href="https://github.com/xiaoyanLi629/HBM-Net">HBM-Net: A Hierarchical Brain-Aware Multimodal Network for Alzheimer's Disease Diagnosis by Integrating MRI Patterns and Clinical Indicators</a></h3>
-      <p class="au"><b>Xiaoyan Li</b>, Cuicui Jiang, Liwen Xu, Zijing Chen, Yutong Wang, Dongyuan Zhang, Juanjuan Ye, Jiaoping Chen*</p>
-      <p class="ve"><em>CAAI Artificial Intelligence Research</em> · published online</p>
-      <p class="lk"><a href="https://doi.org/10.26599/AIR.2026.9150018">paper</a><a href="https://github.com/xiaoyanLi629/HBM-Net">code</a><a href="https://lixiaoyan629.com/HBM-Net/">interactive page</a></p>
-      <p class="sm">Reported accuracies above 85% for Alzheimer's classification from MRI often rest on evaluations that share subjects between training and test data, tune on test folds, or use label-defining cognitive scores. HBM-Net is evaluated under repeated nested cross-validation with one scan per subject and without the MMSE: 60.4% accuracy (AUC 76.0%) on OASIS-1 and, with the design frozen, 51.2% (69.8%) on an independent ADNI-1 cohort, on par with the strongest of eleven deep baselines and a random forest on regional features. Regional features from early Braak-stage regions carry the diagnostic signal; with MMSE, the model is no better than logistic regression on MMSE alone.</p>
-      <div class="chips"><span class="chip bio">Biomedical AI</span><span class="chip cv">Computer Vision</span></div>
-      <button type="button" class="demo-btn" aria-expanded="false" aria-controls="demo-hbmnet" data-src="/HBM-Net/?embed=1" data-title="HBM-Net interactive demo">Try the interactive 3D demo</button>
-    </div>
-    <div class="demo" id="demo-hbmnet" hidden></div>
-  </article>
-
-  <!-- Borrowed Brains -->
-  <article class="pub" data-cat="brain" data-year="2026">
-    <div class="teaser none">🧠</div>
-    <div>
-      <h3 class="tt">Borrowed Brains: Adult-Trained Encoders as Stimulus-Computable References for Children's Movie-Watching fMRI</h3>
-      <p class="au"><b>Xiaoyan Li</b> et al.</p>
-      <p class="ve"><em>Manuscript in preparation</em></p>
-      <p class="sm">Asks whether a brain-encoding model trained on adults can stand in for the missing &ldquo;typical&rdquo; response when children watch a film in the scanner, using public, de-identified data.</p>
-      <div class="chips"><span class="chip brain">Brain &times; AI</span></div>
-    </div>
-  </article>
-
-  <!-- ChemPFN -->
-  <article class="pub" data-cat="env theory" data-year="2026">
-    <div class="teaser none">🧪</div>
-    <div>
-      <h3 class="tt">ChemPFN: Chemistry Priors for In-Context Learning on Small Disinfection By-Product Data</h3>
-      <p class="au"><b>Xiaoyan Li</b> et al.</p>
-      <p class="ve"><em>Manuscript in preparation</em></p>
-      <p class="sm">A transformer pretrained on synthetic water-quality tables from a mechanistic simulator of disinfection by-product formation, then used to predict small real datasets in context without further training.</p>
-      <div class="chips"><span class="chip env">Environmental AI</span></div>
-    </div>
-  </article>
-
-  <!-- Cancer pathway GNN -->
-  <article class="pub" data-cat="bio theory" data-year="2026">
-    <div class="teaser none">🧬</div>
-    <div>
-      <h3 class="tt">Pathway-Level Graph Neural Network for Pan-Cancer Tumor Microenvironment Classification and Survival Prediction</h3>
-      <p class="au"><b>Xiaoyan Li</b>, Yutong Wang, Cuicui Jiang, Liwen Xu*</p>
-      <p class="ve"><em>In progress</em></p>
-      <p class="sm">A graph neural network over a gene-pathway network that uses TCGA expression and methylation features to classify the tumor immune microenvironment and predict patient survival across cancer types.</p>
-      <div class="chips"><span class="chip bio">Biomedical AI</span></div>
-    </div>
-  </article>
-
-  <!-- Coffee ring dataset -->
-  <article class="pub" data-cat="env" data-year="2026">
-    <div class="teaser" data-caption="Optical, SEM and EDS imaging of the same colloidal coffee-ring deposits from environmental water samples." data-gallery="./projects/assets/crdataset_overview.jpg|./projects/assets/crdataset_analysis.jpg">
-      <img src="./projects/assets/crdataset_overview.jpg" alt="Grid of optical, SEM and EDS images of coffee-ring deposits" loading="lazy"><span class="n">2 figs</span>
-    </div>
-    <div>
-      <h3 class="tt"><a href="https://github.com/xiaoyanLi629/coffee-ring-multimodal-dataset">A Physically-Grounded Multi-modal Imaging Dataset of Colloidal Coffee-Ring Deposits</a></h3>
-      <p class="au"><b>Xiaoyan Li</b> et al.</p>
-      <p class="ve"><em>Scientific Data</em> · in submission</p>
-      <p class="lk"><a href="https://github.com/xiaoyanLi629/coffee-ring-multimodal-dataset">code</a> · <a href="https://doi.org/10.6084/m9.figshare.34516902">data</a></p>
-      <p class="sm">Paired optical microscopy, scanning electron microscopy and energy-dispersive X-ray maps of coffee-ring deposits from environmental water samples, with analysis code for element-separation and morphology studies. A companion dataset of SEM, EDS and optical images of coffee-ring salt residues from 125 synthetic tap waters is available as <a href="https://github.com/xiaoyanLi629/coffee-ring-crystallization-dataset">code</a> and <a href="https://doi.org/10.6084/m9.figshare.34516434">data</a>.</p>
-      <div class="chips"><span class="chip env">Environmental AI</span></div>
-    </div>
-  </article>
-
-  <!-- CRENet -->
-  <article class="pub" data-cat="env cv" data-year="2026">
-    <div class="teaser fit" data-caption="Calibrating the element-separation index against optical features." data-gallery="./projects/assets/crenet_esi.jpg">
-      <img src="./projects/assets/crenet_esi.jpg" alt="Grid search plot for the element separation index" loading="lazy">
-    </div>
-    <div>
-      <h3 class="tt"><a href="https://github.com/xiaoyanLi629/CRENet-MultiModal-CoffeeRing">CRENet: Multi-Modal CNN with Late-Concatenation Fusion for Heterogeneous Scientific Image Classification</a></h3>
-      <p class="au"><b>Xiaoyan Li</b> et al.</p>
-      <p class="ve"><em>Pacific Rim International Conference on Artificial Intelligence (PRICAI), 2026</em> (short paper)</p>
-      <p class="lk"><a href="https://github.com/xiaoyanLi629/CRENet-MultiModal-CoffeeRing">code</a></p>
-      <p class="sm">Fuses optical, SEM and EDS modalities of coffee-ring deposits to classify the environmental conditions under which a sample was deposited and to quantify element separation within the ring.</p>
-      <div class="chips"><span class="chip env">Environmental AI</span><span class="chip cv">CV</span></div>
-    </div>
-  </article>
-
-  <!-- DBPs -->
-  <article class="pub" data-cat="env" data-year="2026">
-    <div class="teaser fit" data-caption="Chemistry-aware group attention weights compared with permutation and SHAP importance." data-gallery="./projects/assets/dbps_attention.jpg">
-      <img src="./projects/assets/dbps_attention.jpg" alt="Attention, permutation and SHAP importance across chemical feature groups" loading="lazy">
-    </div>
-    <div>
-      <h3 class="tt"><a href="https://github.com/xiaoyanLi629/Chemistry-Informed-DBPs-Prediction">Chemistry-Informed Explainable Deep Learning for Disinfection By-Products Prediction</a></h3>
-      <p class="au"><b>Xiaoyan Li</b> et al.</p>
-      <p class="ve"><em>Drinking-water treatment</em></p>
-      <p class="lk"><a href="https://github.com/xiaoyanLi629/Chemistry-Informed-DBPs-Prediction">code</a></p>
-      <p class="sm">Inputs partitioned into chemically motivated groups, group-level attention validated against known formation chemistry, and a hierarchical consistency loss enforcing HAA aggregate constraints. Benchmarked against 20 classical, ensemble and deep configurations on two datasets.</p>
-      <div class="chips"><span class="chip env">Environmental AI</span></div>
-    </div>
-  </article>
-
-  <!-- PI-GNN -->
-  <article class="pub" data-cat="theory" data-year="2026">
-    <div class="teaser none">🕸️</div>
-    <div>
-      <h3 class="tt"><a href="https://github.com/xiaoyanLi629/PI-GNN-anonymous">PI-GNN: Prior-Informed Graph Neural Networks for Link Prediction</a></h3>
-      <p class="au"><b>Xiaoyan Li</b> et al.</p>
-      <p class="ve"><em>Graph learning</em></p>
-      <p class="lk"><a href="https://github.com/xiaoyanLi629/PI-GNN-anonymous">code</a></p>
-      <p class="sm">Integrates domain-knowledge priors into graph neural networks for link prediction, improving AUC over strong baselines such as SEAL and NCN on Cora and Citeseer.</p>
-      <div class="chips"><span class="chip theory">Theory &amp; Learning</span></div>
-    </div>
-  </article>
-
-  <!-- EART -->
-  <article class="pub" data-cat="theory cv" data-year="2026">
-    <div class="teaser none">🎭</div>
-    <div>
-      <h3 class="tt"><a href="https://github.com/xiaoyanLi629/EART">EART: Embodied Adversarial Reasoning Theory</a></h3>
-      <p class="au"><b>Xiaoyan Li</b> et al.</p>
-      <p class="ve"><em>Thinking Like the Adversary: cognitive identity transformation in embodied AI</em></p>
-      <p class="lk"><a href="https://github.com/xiaoyanLi629/EART">code</a></p>
-      <p class="sm">A theoretical framework in which an embodied agent temporarily adopts the cognitive perspective of its adversary, inspired by how investigators reason about concealment. The conceptual basis of IACD.</p>
-      <div class="chips"><span class="chip theory">Theory</span><span class="chip cv">CV</span></div>
-    </div>
-  </article>
-
-  <h2 class="year" data-year="2025">2025</h2>
-
-  <!-- CareAttenNet -->
-  <article class="pub" data-cat="bio" data-year="2025">
-    <div class="teaser fit" data-caption="CareAttenNet, Fig. 1: adaptive feature selection, correlation-aware processing, temporal attention modelling and classification." data-gallery="./projects/assets/careattennet_fig1_arch.jpg|./projects/assets/careattennet_sensors.jpg|./projects/assets/careattennet_chord.jpg">
-      <img src="./projects/assets/careattennet_fig1_arch.jpg" alt="CareAttenNet architecture" loading="lazy"><span class="n">3 figs</span>
-    </div>
-    <div>
-      <h3 class="tt"><a href="https://github.com/xiaoyanLi629/CareAttenNet-Deep-Learning-Framework-with-Temporal-Attention-for-Nursing-Activity-Recognition">CareAttenNet: Deep Learning Framework with Temporal Attention for Automated Nursing Activity Recognition from Wearable Sensors</a></h3>
-      <p class="au"><b>Xiaoyan Li</b>†, Cuicui Jiang†, Zhiming Jiang, Caihong Li, Zhenzhen Xie, Li Liu, Chuan Song, Zijing Chen* <span style="opacity:.75">(† equal contribution)</span></p>
-      <p class="ve"><em>IEEE BIBM, 2025</em></p>
-      <p class="lk"><a href="https://github.com/xiaoyanLi629/CareAttenNet-Deep-Learning-Framework-with-Temporal-Attention-for-Nursing-Activity-Recognition">code</a></p>
-      <p class="sm">Recognises 20 nursing activities from wearable sensor data (SONAR) through adaptive feature selection, correlation-aware processing and a bidirectional LSTM with multi-head temporal attention, with ablations over each component.</p>
-      <div class="chips"><span class="chip bio">Biomedical AI</span></div>
-    </div>
-  </article>
-
-  <!-- Psoriasis -->
-  <article class="pub" data-cat="bio" data-year="2025">
-    <div class="teaser fit" data-caption="PsAClarNet overview: clinical, spectral and SEM fingernail data fused hierarchically for PsA versus PsO classification." data-gallery="./projects/assets/psoriasis_fig1_overview.jpg|./projects/assets/psoriasis_fig2_clinical.jpg|./projects/assets/psoriasis_arch.jpg">
-      <img src="./projects/assets/psoriasis_fig1_overview.jpg" alt="Overview of the multimodal psoriasis diagnosis framework" loading="lazy"><span class="n">3 figs</span>
-    </div>
-    <div>
-      <h3 class="tt"><a href="https://github.com/xiaoyanLi629/A-Multi-modal-Deep-Learning-Framework-for-Psoriasis-Diagnosis">A Multi-modal Deep Learning Framework for Psoriasis Diagnosis by Integrating Unaffected Fingernail Morphology and Clinical Indicators</a></h3>
-      <p class="au"><b>Xiaoyan Li</b>†, Ruizhen Liu†, Cuicui Jiang†, Zijing Chen, Rebecca Lahr, Yehong Kuang*, Liwen Xu* <span style="opacity:.75">(† equal contribution)</span></p>
-      <p class="ve"><em>IEEE BIBM, 2025</em></p>
-      <p class="lk"><a href="https://github.com/xiaoyanLi629/A-Multi-modal-Deep-Learning-Framework-for-Psoriasis-Diagnosis">code</a></p>
-      <p class="sm">A biologically inspired hierarchical fusion network that integrates clinical indicators, infrared spectroscopy biomarkers and scanning electron microscopy of unaffected fingernails to distinguish psoriatic arthritis from psoriasis.</p>
-      <div class="chips"><span class="chip bio">Biomedical AI</span></div>
-    </div>
-  </article>
-
-  <h2 class="year" data-year="2024">2024</h2>
-
-  <!-- RMELS -->
-  <article class="pub" data-cat="llm" data-year="2024">
-    <div class="teaser fit" data-caption="Prompt tuning keeps the pre-trained model frozen and learns task prompts; cognitive-aptitude items used for evaluation." data-gallery="./projects/assets/rmels_prompt_tuning.jpg|./projects/assets/rmels_examples.jpg">
-      <img src="./projects/assets/rmels_prompt_tuning.jpg" alt="Model tuning versus prompt tuning" loading="lazy"><span class="n">2 figs</span>
-    </div>
-    <div>
-      <h3 class="tt"><a href="https://github.com/xiaoyanLi629/RMELS2024">Leveraging Prompt Tuning-Based Cognitive Attention to Enhance Logical Inference in Large Language Models</a></h3>
-      <p class="au"><b>Xiaoyan Li</b>, Cuicui Jiang</p>
-      <p class="ve"><em>ACM RMELS Workshop, SenSys, 2024</em></p>
-      <p class="lk"><a href="https://github.com/xiaoyanLi629/RMELS2024">code</a></p>
-      <p class="sm">A prompt-tuning and retrieval-augmented framework that steers an LLM's attention toward the cognitively relevant parts of a problem, raising GPT-4 accuracy on the Criteria Cognitive Aptitude Test from 75.0% to 81.2%.</p>
-      <div class="chips"><span class="chip llm">LLMs</span></div>
-    </div>
-  </article>
-
-  <!-- CCN 2024 -->
-  <article class="pub" data-cat="llm brain" data-year="2024">
-    <div class="teaser none">🧠</div>
-    <div>
-      <h3 class="tt"><a href="https://2024.ccneuro.org/pdf/52_Paper_authored_Attention-as-a-Driving-Force-in-Large-Language-Model-Advancements.pdf">Attention as a Driving Force in Large Language Model Advancements</a></h3>
-      <p class="au"><b>Xiaoyan Li</b></p>
-      <p class="ve"><em>Conference on Cognitive Computational Neuroscience (CCN), 2024</em></p>
-      <p class="lk"><a href="https://2024.ccneuro.org/pdf/52_Paper_authored_Attention-as-a-Driving-Force-in-Large-Language-Model-Advancements.pdf">paper</a></p>
-      <p class="sm">Argues, through the lens of cognitive neuroscience, that attention mechanisms are the central driver of recent LLM advances and of long-range logical inference.</p>
-      <div class="chips"><span class="chip llm">LLMs</span><span class="chip brain">Brain × AI</span></div>
-    </div>
-  </article>
-
-  <h2 class="year" data-year="2021">2021</h2>
-
-  <!-- NeurIPS -->
-  <article class="pub" data-cat="bio theory" data-year="2021">
-    <div class="teaser none">🏆</div>
-    <div>
-      <h3 class="tt"><a href="https://github.com/xiaoyanLi629/single_cell_data_analysis">1st Place, NeurIPS 2021 Single-Cell Multimodal Analysis Competition</a></h3>
-      <p class="au">Team DANCE (Xie's AI Lab, Michigan State University), incl. <b>Xiaoyan Li</b></p>
-      <p class="ve"><em>NeurIPS 2021 Competition Track</em> · <span class="tag">1st place</span></p>
-      <p class="lk"><a href="https://github.com/xiaoyanLi629/single_cell_data_analysis">code</a></p>
-      <p class="sm">The first graph neural network to predict RNA expression from chromatin accessibility, achieving the overall lowest RMSE (0.2835) among all competing teams. Built on a heterogeneous GNN that removes batch effects by passing messages along gene-pathway edges.</p>
-      <div class="chips"><span class="chip bio">Biomedical AI</span><span class="chip theory">GNN</span></div>
-    </div>
-  </article>
-
-  <h2 class="year" data-year="2020">2020</h2>
-
-  <!-- Analyst -->
-  <article class="pub" data-cat="env cv" data-year="2020">
-    <div class="teaser" data-caption="Coffee-ring fingerprints of tap water from Michigan cities, grouped by treatment method; the four-step phone-camera workflow." data-gallery="./projects/assets/analyst_rings.jpg|./projects/assets/analyst_workflow.jpg">
-      <img src="./projects/assets/analyst_rings.jpg" alt="Grid of coffee-ring images of tap water samples" loading="lazy"><span class="n">2 figs</span>
-    </div>
-    <div>
-      <h3 class="tt"><a href="https://pubs.rsc.org/en/content/articlelanding/2020/an/c9an01624d">Tap Water Fingerprinting Using a Convolutional Neural Network Built from Images of the Coffee-Ring Effect</a></h3>
-      <p class="au"><b>Xiaoyan Li</b>, Alyssa R. Sanderson, Selett S. Allen, Rebecca H. Lahr</p>
-      <p class="ve"><em>Analyst, 145(4), 1511–1523, 2020</em></p>
-      <p class="lk"><a href="https://pubs.rsc.org/en/content/articlelanding/2020/an/c9an01624d">paper</a><a href="https://github.com/xiaoyanLi629/CNN_coffee_ring_effect">code &amp; data</a></p>
-      <p class="sm">A one-dollar, seconds-long water test: a droplet dried on aluminium leaves a residue that a phone camera images through a loupe, and a CNN classifies the pattern into water-chemistry groups with accuracy comparable to human clustering. Basis of the later Transformer-U-Net that quantifies contaminant concentrations.</p>
-      <div class="chips"><span class="chip env">Environmental AI</span><span class="chip cv">CV</span></div>
-    </div>
-  </article>
+  <article class="pub" id="eart" data-status="ongoing" data-cat="theory cv" data-year="2026">
+      <div class="teaser none">🎭</div>
+      <div>
+        <h3 class="tt"><a href="https://github.com/xiaoyanLi629/EART">EART: Embodied Adversarial Reasoning Theory</a></h3>
+        <p class="au"><b>Xiaoyan Li</b> et al.</p>
+        <p class="ve"><span class="st" data-s="ongoing">In progress</span><em>Thinking Like the Adversary: cognitive identity transformation in embodied AI</em></p>
+        <p class="lk"><a href="https://github.com/xiaoyanLi629/EART">code</a></p>
+        <p class="sm">A theoretical framework in which an embodied agent temporarily adopts the cognitive perspective of its adversary, inspired by how investigators reason about concealment. The conceptual basis of IACD.</p>
+        <div class="chips"><span class="chip" data-a="theory">Theory</span><span class="chip" data-a="cv">CV</span></div>
+      </div>
+    </article>
 
   </div>
+</section>
 
-  <footer class="footer">
-    <span>© 2026 Xiaoyan Li</span>
-    <span><a href="./">About</a> · <a href="https://github.com/xiaoyanLi629">GitHub</a> · <a href="https://scholar.google.com/citations?user=qWgz8HcAAAAJ&hl=en">Google Scholar</a></span>
-  </footer>
+<section class="lane" data-lane="done" id="done" aria-labelledby="h-done">
+  <div class="lanehead"><h2 id="h-done">Completed</h2><p>16 studies: published, accepted, or finished with a prize or a working system.</p></div>
+  <div class="list">
+    <h3 class="year" data-year="2026">2026</h3>
+
+  <article class="pub" id="iacd" data-status="done" data-cat="cv" data-year="2026">
+      <div class="teaser" data-demo="demo-iacd" data-caption="IACD, Fig. 1: dual-perspective reasoning. A primary identity searches where targets usually are; the adversary identity asks where it would hide, and finds the blind spots." data-gallery="./projects/assets/iacd_overview.jpg|./projects/assets/iacd_fig2_architecture.jpg"><video muted loop playsinline preload="none" poster="./projects/assets/iacd_thumb.jpg" data-src="./projects/assets/iacd_thumb.mp4" aria-label="IACD: short loop of the interactive page"></video><span class="n">live</span></div>
+      <div>
+        <h3 class="tt"><a href="https://github.com/xiaoyanLi629/IACD">IACD: Iterative Adversarial Collaborative Detection via Dual-Perspective Blind Spot Discovery</a></h3>
+        <p class="au"><b>Xiaoyan Li</b>, Cuicui Jiang, Jiaoping Chen, Rumei Yang</p>
+        <p class="ve"><span class="st" data-s="done">Published</span><em>European Conference on Computer Vision (ECCV), 2026</em><span>Springer LNCS, pp. 619–635</span></p>
+        <p class="lk"><a href="https://github.com/xiaoyanLi629/IACD">code</a><a href="https://github.com/xiaoyanLi629/EART">theory (EART)</a><a href="https://doi.org/10.1007/978-3-032-37372-4_34">paper</a><a class="try" href="https://lixiaoyan629.com/IACD/">interactive page</a></p>
+        <p class="sm">A frozen pretrained detector (the Seeker) is paired with a lightweight trainable Hider that reasons inversely: given the environment, where would a target hide? The Hider finds the Seeker's blind spots and residually amplifies neck features before a second pass, without retraining the base detector. Validated on illicit poppy cultivation and UAV imagery.</p>
+        <div class="chips"><span class="chip" data-a="cv">Computer Vision</span></div>
+        <button type="button" class="demo-btn" aria-expanded="false" aria-controls="demo-iacd" data-src="/IACD/?embed=1" data-title="IACD interactive page">Try the interactive page</button>
+      </div>
+      <div class="demo" id="demo-iacd" hidden></div>
+    </article>
+
+  <article class="pub" id="tep" data-status="done" data-cat="brain" data-year="2026">
+      <div class="teaser fit" data-caption="Fig. 1: temporal dynamics hierarchy across cortical networks during naturalistic movie watching (about 65 hours of fMRI)." data-gallery="./projects/assets/tep_fig1_spectrum.jpg|./projects/assets/tep_fig2_encoding.jpg|./projects/assets/tep_fig3_dynamics.jpg">
+        <img src="./projects/assets/tep_fig1_spectrum.jpg" alt="Temporal dynamics hierarchy across cortical networks" loading="lazy"><span class="n">3 figs</span>
+      </div>
+      <div>
+        <h3 class="tt"><a href="https://github.com/xiaoyanLi629/temporal-efficiency-paradox">The Temporal Efficiency Paradox: Fast Brains React, Slow Brains Understand</a></h3>
+        <p class="au">Cuicui Jiang, Xiaoyue Ding, Xingyue Liu, Jiaxuan Wei, <b>Xiaoyan Li</b>*</p>
+        <p class="ve"><span class="st" data-s="done">Published</span><em>Annual Meeting of the Cognitive Science Society (CogSci), 2026</em><span>48th meeting, Rio de Janeiro</span></p>
+        <p class="lk"><a href="https://github.com/xiaoyanLi629/temporal-efficiency-paradox">code</a></p>
+        <p class="sm">Across seven functional networks, slow integrative networks encode movie content better than fast sensory ones, and LSTM encoding models beat ridge regression uniformly: temporal integration, not reaction speed, is where the encoding advantage lives.</p>
+        <div class="chips"><span class="chip" data-a="brain">Brain × AI</span></div>
+      </div>
+    </article>
+
+  <article class="pub" id="b321" data-status="done" data-cat="brain" data-year="2026">
+      <div class="teaser" data-demo="demo-b321" data-caption="Encoding strength of visual, audio and language features across 1,000 cortical parcels, followed by the Modality Specificity Index (four participants, about 65 hours of movies)." data-gallery="./projects/assets/b321_brain_encoding.gif|./projects/assets/b321_dissociation.gif|./projects/assets/b321_fig1_encoding.jpg|./projects/assets/b321_fig2_integration.jpg|./projects/assets/b321_talk_slides.gif"><video muted loop playsinline preload="none" poster="./projects/assets/b321_thumb.jpg" data-src="./projects/assets/b321_thumb.mp4" aria-label="Apparent Inefficiency, Hidden Optimality: short loop of the interactive page"></video><span class="n">live</span></div>
+      <div>
+        <h3 class="tt"><a href="https://github.com/xiaoyanLi629/encoding-attention-dissociation">Apparent Inefficiency, Hidden Optimality: Why the Brain's Multimodal Attention Does Not Track Feature Strength</a></h3>
+        <p class="au">Xiaoyue Ding, Cuicui Jiang, Rumei Yang, Jiaoping Chen, <b>Xiaoyan Li</b>*, Yujia Du</p>
+        <p class="ve"><span class="st" data-s="done">Accepted</span><em>IEEE International Conference on Bioinformatics and Biomedicine (BIBM), 2026</em><span>Dallas, 1–4 Dec</span></p>
+        <p class="lk"><a href="https://github.com/xiaoyanLi629/encoding-attention-dissociation">code</a><a class="try" href="https://lixiaoyan629.com/encoding-attention-dissociation/">interactive page</a></p>
+        <p class="sm">Cortical attention allocation dissociates from the raw strength of visual, auditory and language features in naturalistic movies. What looks like inefficiency is consistent with an optimal integration strategy.</p>
+        <div class="chips"><span class="chip" data-a="brain">Brain × AI</span></div>
+        <button type="button" class="demo-btn" aria-expanded="false" aria-controls="demo-b321" data-src="/encoding-attention-dissociation/?embed=1" data-title="Apparent Inefficiency, Hidden Optimality interactive page">Try the interactive page</button>
+      </div>
+      <div class="demo" id="demo-b321" hidden></div>
+    </article>
+
+  <article class="pub" id="b322" data-status="done" data-cat="llm bio" data-year="2026">
+      <div class="teaser" data-demo="demo-b322" data-caption="Task type × prompting condition interaction across model families, from a 4,800-trial factorial design." data-gallery="./projects/assets/b322_interaction.gif|./projects/assets/b322_fig2_heatmaps.jpg|./projects/assets/b322_talk.gif|./projects/assets/b322_banner.jpg"><video muted loop playsinline preload="none" poster="./projects/assets/b322_thumb.jpg" data-src="./projects/assets/b322_thumb.mp4" aria-label="Do Large Language Models Think Fast and Slow? Eliciting Dual-Process Behavioral Signatures with Implications for Biomedical AI: short loop of the interactive page"></video><span class="n">live</span></div>
+      <div>
+        <h3 class="tt"><a href="https://github.com/xiaoyanLi629/dual-process-llm">Do Large Language Models Think Fast and Slow? Eliciting Dual-Process Behavioral Signatures with Implications for Biomedical AI</a></h3>
+        <p class="au"><b>Xiaoyan Li</b>, Cuicui Jiang*, Jiaoping Chen, Rumei Yang, Yujia Du</p>
+        <p class="ve"><span class="st" data-s="done">Accepted</span><em>IEEE BIBM 2026</em><span>Dallas, 1–4 Dec · regular paper</span></p>
+        <p class="lk"><a href="https://github.com/xiaoyanLi629/dual-process-llm">code</a><a class="try" href="https://lixiaoyan629.com/dual-process-llm/">interactive page</a></p>
+        <p class="sm">A 4,800-trial factorial study elicits System 1 / System 2 behavioural signatures from several LLM families, replicated across OpenAI, DeepSeek, Qwen and Llama, and turns them into a configuration guide for clinical decision-support LLMs.</p>
+        <div class="chips"><span class="chip" data-a="llm">LLMs</span><span class="chip" data-a="bio">Biomedical AI</span></div>
+        <button type="button" class="demo-btn" aria-expanded="false" aria-controls="demo-b322" data-src="/dual-process-llm/?embed=1" data-title="Do Large Language Models Think Fast and Slow? Eliciting Dual-Process Behavioral Signatures with Implications for Biomedical AI interactive page">Try the interactive page</button>
+      </div>
+      <div class="demo" id="demo-b322" hidden></div>
+    </article>
+
+  <article class="pub" id="b323" data-status="done" data-cat="brain llm" data-year="2026">
+      <div class="teaser" data-demo="demo-b323" data-caption="Brain encoding of transformer hidden states in Theory-of-Mind regions (N = 58), social versus physical narratives." data-gallery="./projects/assets/b323_fig01_brain_encoding.jpg|./projects/assets/b323_fig1_probing.jpg|./projects/assets/b323_heatmap.jpg|./projects/assets/b323_attention.jpg|./projects/assets/b323_fig06_probing_radar.jpg"><video muted loop playsinline preload="none" poster="./projects/assets/b323_thumb.jpg" data-src="./projects/assets/b323_thumb.mp4" aria-label="Attention Mechanisms for Theory of Mind: short loop of the interactive page"></video><span class="n">live</span></div>
+      <div>
+        <h3 class="tt"><a href="https://github.com/xiaoyanLi629/attention-tom-brain-transformer">Attention Mechanisms for Theory of Mind: Weak Brain-Transformer Alignment Despite Behavioral Success</a></h3>
+        <p class="au"><b>Xiaoyan Li</b>, Cuicui Jiang, Jiaoping Chen*, Rumei Yang, Xingyue Liu, Jiaxuan Wei</p>
+        <p class="ve"><span class="st" data-s="done">Accepted</span><em>IEEE BIBM 2026</em><span>Dallas, 1–4 Dec · regular paper</span></p>
+        <p class="lk"><a href="https://github.com/xiaoyanLi629/attention-tom-brain-transformer">code</a><a class="try" href="https://lixiaoyan629.com/attention-tom-brain-transformer/">interactive page</a></p>
+        <p class="sm">Linear probes on GPT-2, Mistral and Qwen hidden states separate social from physical narratives with up to 98% accuracy, yet time-resolved encoding of fMRI from 58 participants shows only weak alignment with the brain's Theory-of-Mind network, and none survives FDR.</p>
+        <div class="chips"><span class="chip" data-a="brain">Brain × AI</span><span class="chip" data-a="llm">LLMs</span></div>
+        <button type="button" class="demo-btn" aria-expanded="false" aria-controls="demo-b323" data-src="/attention-tom-brain-transformer/?embed=1" data-title="Attention Mechanisms for Theory of Mind interactive page">Try the interactive page</button>
+      </div>
+      <div class="demo" id="demo-b323" hidden></div>
+    </article>
+
+  <article class="pub" id="b324" data-status="done" data-cat="brain" data-year="2026">
+      <div class="teaser" data-demo="demo-b324" data-caption="Network-level sweep under cognitive load: efficient brains bring a stable, well-organised network to the task rather than reorganising it." data-gallery="./projects/assets/b324_network_sweep.gif|./projects/assets/b324_fig1_behavior.jpg|./projects/assets/b324_fig3_stability.jpg|./projects/assets/b324_threshold_sweep.gif|./projects/assets/b324_roi_slopes.gif|./projects/assets/b324_leakage_audit.gif"><video muted loop playsinline preload="none" poster="./projects/assets/b324_thumb.jpg" data-src="./projects/assets/b324_thumb.mp4" aria-label="Network Stability as the Hallmark of Neural Efficiency Under Cognitive Load: short loop of the interactive page"></video><span class="n">live</span></div>
+      <div>
+        <h3 class="tt"><a href="https://github.com/xiaoyanLi629/neural-efficiency-cognitive-load">Network Stability as the Hallmark of Neural Efficiency Under Cognitive Load</a></h3>
+        <p class="au"><b>Xiaoyan Li</b>, Cuicui Jiang, Yujia Du, Jiaxuan Wei, Xingyue Liu, Jiaoping Chen*</p>
+        <p class="ve"><span class="st" data-s="done">Accepted</span><em>IEEE BIBM 2026</em><span>Dallas, 1–4 Dec · short paper</span></p>
+        <p class="lk"><a href="https://github.com/xiaoyanLi629/neural-efficiency-cognitive-load">code</a><a class="try" href="https://lixiaoyan629.com/neural-efficiency-cognitive-load/">interactive page</a></p>
+        <p class="sm">With N-back working-memory fMRI (N = 200), both efficiency groups show nearly identical, minimal change in modularity from low to high load. Stability, not reorganisation, is the signature of efficiency, and a leakage audit shows why high "brain-based" classifier accuracies in this design cannot be trusted.</p>
+        <div class="chips"><span class="chip" data-a="brain">Brain × AI</span></div>
+        <button type="button" class="demo-btn" aria-expanded="false" aria-controls="demo-b324" data-src="/neural-efficiency-cognitive-load/?embed=1" data-title="Network Stability as the Hallmark of Neural Efficiency Under Cognitive Load interactive page">Try the interactive page</button>
+      </div>
+      <div class="demo" id="demo-b324" hidden></div>
+    </article>
+
+  <article class="pub" id="b325" data-status="done" data-cat="brain llm" data-year="2026">
+      <div class="teaser" data-demo="demo-b325" data-caption="Group-averaged task-evoked activation for the seven HCP tasks (N = 100), and the permutation null versus the naive pairwise null." data-gallery="./projects/assets/b325_task_brains.gif|./projects/assets/b325_fig1_taskmaps.jpg|./projects/assets/b325_fig2_nulls.jpg|./projects/assets/b325_fig3_metrics.jpg|./projects/assets/b325_naive_vs_honest.gif"><video muted loop playsinline preload="none" poster="./projects/assets/b325_thumb.jpg" data-src="./projects/assets/b325_thumb.mp4" aria-label="Routing-Level Signatures of Cognitive Efficiency: short loop of the interactive page"></video><span class="n">live</span></div>
+      <div>
+        <h3 class="tt"><a href="https://github.com/xiaoyanLi629/routing-signatures-efficiency">Routing-Level Signatures of Cognitive Efficiency: Only Inter-Subject Routing Consistency Survives FDR, with a Pairwise-Correlation Caveat</a></h3>
+        <p class="au"><b>Xiaoyan Li</b>, Cuicui Jiang, Jiaoping Chen, Yujia Du, Jiaxuan Wei, Xingyue Liu, Rumei Yang*</p>
+        <p class="ve"><span class="st" data-s="done">Accepted</span><em>IEEE BIBM 2026</em><span>Dallas, 1–4 Dec · regular paper</span></p>
+        <p class="lk"><a href="https://github.com/xiaoyanLi629/routing-signatures-efficiency">code</a><a class="try" href="https://lixiaoyan629.com/routing-signatures-efficiency/">interactive page</a></p>
+        <p class="sm">Of four candidate routing signatures in multi-task HCP fMRI, only inter-subject routing consistency survives FDR (d = 0.52). Treating within-group pairwise correlations as independent overstates significance by about 28 orders of magnitude; a label-permutation null fixes it. Cortex and MoE expert routing share no detectable category structure.</p>
+        <div class="chips"><span class="chip" data-a="brain">Brain × AI</span><span class="chip" data-a="llm">MoE</span></div>
+        <button type="button" class="demo-btn" aria-expanded="false" aria-controls="demo-b325" data-src="/routing-signatures-efficiency/?embed=1" data-title="Routing-Level Signatures of Cognitive Efficiency interactive page">Try the interactive page</button>
+      </div>
+      <div class="demo" id="demo-b325" hidden></div>
+    </article>
+
+  <article class="pub" id="orgalyst" data-status="done" data-cat="bio llm" data-year="2026">
+      <div class="teaser" data-caption="Orgalyst: one sentence in, a reproducible organoid analysis report out. Every number comes from a deterministic toolkit; the assistant plans, calls tools and explains." data-gallery="./projects/assets/orgalyst_demo.gif|./projects/assets/orgalyst_architecture.gif|./projects/assets/orgalyst_overview_board.jpg|./projects/assets/orgalyst_gallery.jpg">
+        <img src="./projects/assets/orgalyst_demo.gif" alt="Animated Orgalyst session analysing organoid images" loading="lazy"><span class="n">GIF · 4</span>
+      </div>
+      <div>
+        <h3 class="tt"><a href="https://github.com/xiaoyanLi629/orgalyst">Orgalyst: Conversational Analysis of Organoid Bright-Field Images</a></h3>
+        <p class="au">Team Orgalyst Lab (lead: <b>Xiaoyan Li</b>)</p>
+        <p class="ve"><span class="st" data-s="done">Completed</span><em>AI4S Open Innovation · 5th Pazhou Algorithm Competition, AI + Organ-on-a-Chip</em><span>end-to-end system</span></p>
+        <p class="lk"><a href="https://github.com/xiaoyanLi629/orgalyst">code</a><a href="https://huggingface.co/XiaoyanLi/orgalyst-weights/resolve/main/demo/orgalyst_demo_en.mp4">demo video</a><a href="https://huggingface.co/XiaoyanLi/orgalyst-weights/resolve/main/demo/orgalyst_architecture_en.mp4">architecture video</a></p>
+        <p class="sm">A conversational system for organoid microscopy: segmentation, counting, morphology, growth and QC are computed by a deterministic toolkit, and an assistant that knows the protocol plans the analysis and writes a reproducible report. Works across brain, colon, intestine, lung and PDAC organoids.</p>
+        <div class="chips"><span class="chip" data-a="bio">Biomedical AI</span><span class="chip" data-a="llm">LLM agent</span></div>
+      </div>
+    </article>
+
+  <article class="pub" id="hbmnet" data-status="done" data-cat="bio cv" data-year="2026">
+      <div class="teaser" data-caption="HBM-Net: the three Braak-inspired region groups on a template brain and template MRI slices, with the test AUC on OASIS-1 when the branch sees only that group (only V–VI alone differs significantly from all groups). Then the model architecture, and the region groups on the OASIS-1 and ADNI-1 mean brains." data-gallery="./projects/assets/hbmnet_demo.gif|./projects/assets/hbmnet_architecture.jpg|./projects/assets/hbmnet_atlas.jpg">
+        <img src="./projects/assets/hbmnet_demo.gif" alt="Animated 3D brain and MRI slices highlighting the Braak-inspired region groups of HBM-Net in turn, with the test AUC for each" loading="lazy"><span class="n">GIF · 3</span>
+      </div>
+      <div>
+        <h3 class="tt"><a href="https://github.com/xiaoyanLi629/HBM-Net">HBM-Net: A Hierarchical Brain-Aware Multimodal Network for Alzheimer's Disease Diagnosis by Integrating MRI Patterns and Clinical Indicators</a></h3>
+        <p class="au"><b>Xiaoyan Li</b>, Cuicui Jiang, Liwen Xu, Zijing Chen, Yutong Wang, Dongyuan Zhang, Juanjuan Ye, Jiaoping Chen*</p>
+        <p class="ve"><span class="st" data-s="done">Published</span><em>CAAI Artificial Intelligence Research</em><span>published online</span></p>
+        <p class="lk"><a href="https://doi.org/10.26599/AIR.2026.9150018">paper</a><a href="https://github.com/xiaoyanLi629/HBM-Net">code</a><a href="https://lixiaoyan629.com/HBM-Net/">interactive page</a></p>
+        <p class="sm">Reported accuracies above 85% for Alzheimer's classification from MRI often rest on evaluations that share subjects between training and test data, tune on test folds, or use label-defining cognitive scores. HBM-Net is evaluated under repeated nested cross-validation with one scan per subject and without the MMSE: 60.4% accuracy (AUC 76.0%) on OASIS-1 and, with the design frozen, 51.2% (69.8%) on an independent ADNI-1 cohort, on par with the strongest of eleven deep baselines and a random forest on regional features. Regional features from early Braak-stage regions carry the diagnostic signal; with MMSE, the model is no better than logistic regression on MMSE alone.</p>
+        <div class="chips"><span class="chip" data-a="bio">Biomedical AI</span><span class="chip" data-a="cv">Computer Vision</span></div>
+        <button type="button" class="demo-btn" aria-expanded="false" aria-controls="demo-hbmnet" data-src="/HBM-Net/?embed=1" data-title="HBM-Net interactive demo">Try the interactive 3D demo</button>
+      </div>
+      <div class="demo" id="demo-hbmnet" hidden></div>
+    </article>
+
+  <article class="pub" id="crenet" data-status="done" data-cat="env cv" data-year="2026">
+      <div class="teaser fit" data-caption="Calibrating the element-separation index against optical features." data-gallery="./projects/assets/crenet_esi.jpg">
+        <img src="./projects/assets/crenet_esi.jpg" alt="Grid search plot for the element separation index" loading="lazy">
+      </div>
+      <div>
+        <h3 class="tt"><a href="https://github.com/xiaoyanLi629/CRENet-MultiModal-CoffeeRing">CRENet: Multi-Modal CNN with Late-Concatenation Fusion for Heterogeneous Scientific Image Classification</a></h3>
+        <p class="au"><b>Xiaoyan Li</b> et al.</p>
+        <p class="ve"><span class="st" data-s="done">Accepted</span><em>Pacific Rim International Conference on Artificial Intelligence (PRICAI), 2026</em><span>short paper</span></p>
+        <p class="lk"><a href="https://github.com/xiaoyanLi629/CRENet-MultiModal-CoffeeRing">code</a></p>
+        <p class="sm">Fuses optical, SEM and EDS modalities of coffee-ring deposits to classify the environmental conditions under which a sample was deposited and to quantify element separation within the ring.</p>
+        <div class="chips"><span class="chip" data-a="env">Environmental AI</span><span class="chip" data-a="cv">CV</span></div>
+      </div>
+    </article>
+
+    <h3 class="year" data-year="2025">2025</h3>
+
+  <article class="pub" id="careatten" data-status="done" data-cat="bio" data-year="2025">
+      <div class="teaser fit" data-caption="CareAttenNet, Fig. 1: adaptive feature selection, correlation-aware processing, temporal attention modelling and classification." data-gallery="./projects/assets/careattennet_fig1_arch.jpg|./projects/assets/careattennet_sensors.jpg|./projects/assets/careattennet_chord.jpg">
+        <img src="./projects/assets/careattennet_fig1_arch.jpg" alt="CareAttenNet architecture" loading="lazy"><span class="n">3 figs</span>
+      </div>
+      <div>
+        <h3 class="tt"><a href="https://github.com/xiaoyanLi629/CareAttenNet-Deep-Learning-Framework-with-Temporal-Attention-for-Nursing-Activity-Recognition">CareAttenNet: Deep Learning Framework with Temporal Attention for Automated Nursing Activity Recognition from Wearable Sensors</a></h3>
+        <p class="au"><b>Xiaoyan Li</b>†, Cuicui Jiang†, Zhiming Jiang, Caihong Li, Zhenzhen Xie, Li Liu, Chuan Song, Zijing Chen* <span style="opacity:.75">(† equal contribution)</span></p>
+        <p class="ve"><span class="st" data-s="done">Published</span><em>IEEE BIBM, 2025</em></p>
+        <p class="lk"><a href="https://github.com/xiaoyanLi629/CareAttenNet-Deep-Learning-Framework-with-Temporal-Attention-for-Nursing-Activity-Recognition">code</a></p>
+        <p class="sm">Recognises 20 nursing activities from wearable sensor data (SONAR) through adaptive feature selection, correlation-aware processing and a bidirectional LSTM with multi-head temporal attention, with ablations over each component.</p>
+        <div class="chips"><span class="chip" data-a="bio">Biomedical AI</span></div>
+      </div>
+    </article>
+
+  <article class="pub" id="psoriasis" data-status="done" data-cat="bio" data-year="2025">
+      <div class="teaser fit" data-caption="PsAClarNet overview: clinical, spectral and SEM fingernail data fused hierarchically for PsA versus PsO classification." data-gallery="./projects/assets/psoriasis_fig1_overview.jpg|./projects/assets/psoriasis_fig2_clinical.jpg|./projects/assets/psoriasis_arch.jpg">
+        <img src="./projects/assets/psoriasis_fig1_overview.jpg" alt="Overview of the multimodal psoriasis diagnosis framework" loading="lazy"><span class="n">3 figs</span>
+      </div>
+      <div>
+        <h3 class="tt"><a href="https://github.com/xiaoyanLi629/A-Multi-modal-Deep-Learning-Framework-for-Psoriasis-Diagnosis">A Multi-modal Deep Learning Framework for Psoriasis Diagnosis by Integrating Unaffected Fingernail Morphology and Clinical Indicators</a></h3>
+        <p class="au"><b>Xiaoyan Li</b>†, Ruizhen Liu†, Cuicui Jiang†, Zijing Chen, Rebecca Lahr, Yehong Kuang*, Liwen Xu* <span style="opacity:.75">(† equal contribution)</span></p>
+        <p class="ve"><span class="st" data-s="done">Published</span><em>IEEE BIBM, 2025</em></p>
+        <p class="lk"><a href="https://github.com/xiaoyanLi629/A-Multi-modal-Deep-Learning-Framework-for-Psoriasis-Diagnosis">code</a></p>
+        <p class="sm">A biologically inspired hierarchical fusion network that integrates clinical indicators, infrared spectroscopy biomarkers and scanning electron microscopy of unaffected fingernails to distinguish psoriatic arthritis from psoriasis.</p>
+        <div class="chips"><span class="chip" data-a="bio">Biomedical AI</span></div>
+      </div>
+    </article>
+
+    <h3 class="year" data-year="2024">2024</h3>
+
+  <article class="pub" id="rmels" data-status="done" data-cat="llm" data-year="2024">
+      <div class="teaser fit" data-caption="Prompt tuning keeps the pre-trained model frozen and learns task prompts; cognitive-aptitude items used for evaluation." data-gallery="./projects/assets/rmels_prompt_tuning.jpg|./projects/assets/rmels_examples.jpg">
+        <img src="./projects/assets/rmels_prompt_tuning.jpg" alt="Model tuning versus prompt tuning" loading="lazy"><span class="n">2 figs</span>
+      </div>
+      <div>
+        <h3 class="tt"><a href="https://github.com/xiaoyanLi629/RMELS2024">Leveraging Prompt Tuning-Based Cognitive Attention to Enhance Logical Inference in Large Language Models</a></h3>
+        <p class="au"><b>Xiaoyan Li</b>, Cuicui Jiang</p>
+        <p class="ve"><span class="st" data-s="done">Published</span><em>ACM RMELS Workshop, SenSys, 2024</em></p>
+        <p class="lk"><a href="https://github.com/xiaoyanLi629/RMELS2024">code</a></p>
+        <p class="sm">A prompt-tuning and retrieval-augmented framework that steers an LLM's attention toward the cognitively relevant parts of a problem, raising GPT-4 accuracy on the Criteria Cognitive Aptitude Test from 75.0% to 81.2%.</p>
+        <div class="chips"><span class="chip" data-a="llm">LLMs</span></div>
+      </div>
+    </article>
+
+  <article class="pub" id="ccn" data-status="done" data-cat="llm brain" data-year="2024">
+      <div class="teaser none">🧠</div>
+      <div>
+        <h3 class="tt"><a href="https://2024.ccneuro.org/pdf/52_Paper_authored_Attention-as-a-Driving-Force-in-Large-Language-Model-Advancements.pdf">Attention as a Driving Force in Large Language Model Advancements</a></h3>
+        <p class="au"><b>Xiaoyan Li</b></p>
+        <p class="ve"><span class="st" data-s="done">Published</span><em>Conference on Cognitive Computational Neuroscience (CCN), 2024</em></p>
+        <p class="lk"><a href="https://2024.ccneuro.org/pdf/52_Paper_authored_Attention-as-a-Driving-Force-in-Large-Language-Model-Advancements.pdf">paper</a></p>
+        <p class="sm">Argues, through the lens of cognitive neuroscience, that attention mechanisms are the central driver of recent LLM advances and of long-range logical inference.</p>
+        <div class="chips"><span class="chip" data-a="llm">LLMs</span><span class="chip" data-a="brain">Brain × AI</span></div>
+      </div>
+    </article>
+
+    <h3 class="year" data-year="2021">2021</h3>
+
+  <article class="pub" id="neurips" data-status="done" data-cat="bio theory" data-year="2021">
+      <div class="teaser none">🏆</div>
+      <div>
+        <h3 class="tt"><a href="https://github.com/xiaoyanLi629/single_cell_data_analysis">1st Place, NeurIPS 2021 Single-Cell Multimodal Analysis Competition</a></h3>
+        <p class="au">Team DANCE (Xie's AI Lab, Michigan State University), incl. <b>Xiaoyan Li</b></p>
+        <p class="ve"><span class="st" data-s="done">Prize</span><em>NeurIPS 2021 Competition Track</em><span><span class="tag">1st place</span></span></p>
+        <p class="lk"><a href="https://github.com/xiaoyanLi629/single_cell_data_analysis">code</a></p>
+        <p class="sm">The first graph neural network to predict RNA expression from chromatin accessibility, achieving the overall lowest RMSE (0.2835) among all competing teams. Built on a heterogeneous GNN that removes batch effects by passing messages along gene-pathway edges.</p>
+        <div class="chips"><span class="chip" data-a="bio">Biomedical AI</span><span class="chip" data-a="theory">GNN</span></div>
+      </div>
+    </article>
+
+    <h3 class="year" data-year="2020">2020</h3>
+
+  <article class="pub" id="analyst" data-status="done" data-cat="env cv" data-year="2020">
+      <div class="teaser" data-caption="Coffee-ring fingerprints of tap water from Michigan cities, grouped by treatment method; the four-step phone-camera workflow." data-gallery="./projects/assets/analyst_rings.jpg|./projects/assets/analyst_workflow.jpg">
+        <img src="./projects/assets/analyst_rings.jpg" alt="Grid of coffee-ring images of tap water samples" loading="lazy"><span class="n">2 figs</span>
+      </div>
+      <div>
+        <h3 class="tt"><a href="https://pubs.rsc.org/en/content/articlelanding/2020/an/c9an01624d">Tap Water Fingerprinting Using a Convolutional Neural Network Built from Images of the Coffee-Ring Effect</a></h3>
+        <p class="au"><b>Xiaoyan Li</b>, Alyssa R. Sanderson, Selett S. Allen, Rebecca H. Lahr</p>
+        <p class="ve"><span class="st" data-s="done">Published</span><em>Analyst, 145(4), 1511–1523, 2020</em></p>
+        <p class="lk"><a href="https://pubs.rsc.org/en/content/articlelanding/2020/an/c9an01624d">paper</a><a href="https://github.com/xiaoyanLi629/CNN_coffee_ring_effect">code &amp; data</a></p>
+        <p class="sm">A one-dollar, seconds-long water test: a droplet dried on aluminium leaves a residue that a phone camera images through a loupe, and a CNN classifies the pattern into water-chemistry groups with accuracy comparable to human clustering. Basis of the later Transformer-U-Net that quantifies contaminant concentrations.</p>
+        <div class="chips"><span class="chip" data-a="env">Environmental AI</span><span class="chip" data-a="cv">CV</span></div>
+      </div>
+    </article>
+  </div>
+</section>
+
 </main>
 
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Figure viewer">
+<footer class="sitefoot">
+  <div class="in">
+    <span>© 2026 Xiaoyan Li 李笑言</span>
+    <span><a href="mailto:lixiaoyan.2024@tsinghua.org.cn">Email</a> &nbsp; <a href="https://github.com/xiaoyanLi629">GitHub</a> &nbsp; <a href="https://scholar.google.com/citations?user=qWgz8HcAAAAJ&amp;hl=en">Google Scholar</a> &nbsp; <a href="https://www.linkedin.com/in/xiaoyan-li/">LinkedIn</a></span>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Figure gallery">
   <button class="close" id="lbClose" aria-label="Close">×</button>
   <button class="arrow prev" id="lbPrev" aria-label="Previous">‹</button>
   <button class="arrow next" id="lbNext" aria-label="Next">›</button>
@@ -462,39 +464,65 @@
 
 <script>
 (function () {
-  var buttons = document.querySelectorAll('#filters button');
-  var pubs = document.querySelectorAll('#list .pub');
-  var years = document.querySelectorAll('#list .year');
+  var statusBtns = document.querySelectorAll('#statusSeg button'), areaBtns = document.querySelectorAll('#areaSeg button');
+  var pubs = document.querySelectorAll('#list .pub'), years = document.querySelectorAll('#list .year'), lanes = document.querySelectorAll('#list .lane');
   var count = document.getElementById('count');
-  function apply(f) {
-    var n = 0, visibleYears = {};
+  var st = 'all', ar = 'all';
+  function apply() {
+    var n = 0, vis = {};
     pubs.forEach(function (p) {
-      var ok = f === 'all' || p.dataset.cat.split(' ').indexOf(f) >= 0;
-      p.classList.toggle('hidden', !ok); if (ok) { n++; visibleYears[p.dataset.year] = true; }
+      var ok = (st === 'all' || p.dataset.status === st) && (ar === 'all' || p.dataset.cat.split(' ').indexOf(ar) >= 0);
+      p.classList.toggle('hidden', !ok);
+      if (ok) { n++; vis[p.dataset.status + p.dataset.year] = true; vis[p.closest('.lane').dataset.lane] = true; }
     });
-    years.forEach(function (y) { y.classList.toggle('hidden', !visibleYears[y.dataset.year]); });
-    count.textContent = n + (n === 1 ? ' entry' : ' entries');
+    years.forEach(function (y) { y.classList.toggle('hidden', !vis['done' + y.dataset.year]); });
+    lanes.forEach(function (l) { l.hidden = !vis[l.dataset.lane]; });
+    count.textContent = n + (n === 1 ? ' study' : ' studies');
   }
-  buttons.forEach(function (b) {
-    b.addEventListener('click', function () {
-      buttons.forEach(function (x) { x.classList.remove('active'); });
-      b.classList.add('active'); apply(b.dataset.filter);
+  function bind(btns, set, attr) {
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        btns.forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+        b.setAttribute('aria-pressed', 'true'); set(b.dataset[attr]); apply();
+      });
     });
-  });
-  apply('all');
+  }
+  bind(statusBtns, function (v) { st = v; }, 'status');
+  bind(areaBtns, function (v) { ar = v; }, 'area');
+  // links such as projects.html#ongoing or #b321
+  function fromHash() {
+    var h = location.hash.slice(1);
+    if (h === 'ongoing' || h === 'done') { statusBtns.forEach(function (b) { if (b.dataset.status === h) b.click(); }); }
+  }
+  apply(); fromHash(); window.addEventListener('hashchange', fromHash);
 
-  // interactive demos: the frame is created only when someone opens it
+  // interactive pages: the frame is created only when someone opens it
+  var demoBtns = {};
   document.querySelectorAll('.demo-btn').forEach(function (b) {
     var box = document.getElementById(b.getAttribute('aria-controls')), label = b.textContent;
+    demoBtns[box.id] = b;
     b.addEventListener('click', function () {
       var open = box.hidden;
       if (open && !box.firstChild) {
-        var f = document.createElement('iframe'); f.src = b.dataset.src; f.title = b.dataset.title; box.appendChild(f);
+        var f = document.createElement('iframe'); f.src = b.dataset.src; f.title = b.dataset.title; f.loading = 'lazy'; box.appendChild(f);
       }
-      box.hidden = !open; b.setAttribute('aria-expanded', open); b.textContent = open ? 'Close the demo' : label;
+      box.hidden = !open; b.setAttribute('aria-expanded', open); b.textContent = open ? 'Close the interactive page' : label;
       if (open) box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     });
   });
+
+  // video thumbnails play while visible, unless the visitor prefers reduced motion
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var vids = document.querySelectorAll('.teaser video');
+  if ('IntersectionObserver' in window && !reduce) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var v = e.target;
+        if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(function () {}); } else { v.pause(); }
+      });
+    }, { rootMargin: '120px' });
+    vids.forEach(function (v) { io.observe(v); });
+  }
 
   var lb = document.getElementById('lb'), img = document.getElementById('lbImg'),
       cap = document.getElementById('lbCap'), strip = document.getElementById('lbStrip');
@@ -515,8 +543,11 @@
     show(0); lb.classList.add('open'); document.body.style.overflow = 'hidden';
   }
   function close() { lb.classList.remove('open'); img.src = ''; document.body.style.overflow = ''; }
-  document.querySelectorAll('.teaser[data-gallery]').forEach(function (m) {
-    m.addEventListener('click', function () { open(m.dataset.gallery.split('|'), m.dataset.caption); });
+  document.querySelectorAll('.teaser').forEach(function (m) {
+    m.addEventListener('click', function () {
+      if (m.dataset.demo && demoBtns[m.dataset.demo]) { demoBtns[m.dataset.demo].click(); return; }
+      if (m.dataset.gallery) open(m.dataset.gallery.split('|'), m.dataset.caption);
+    });
   });
   lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
   document.getElementById('lbClose').addEventListener('click', close);
