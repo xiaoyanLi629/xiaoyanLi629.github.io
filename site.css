@@ -164,6 +164,18 @@ blockquote p{margin:0 0 .3em;font-style:italic}
 .lane[hidden]{display:none}
 .year{font:700 1.2rem/1 var(--display);letter-spacing:-.01em;margin:38px 0 4px -34px;padding-left:34px;color:var(--ink-mute)}
 .year.hidden{display:none}
+.lane,.year{scroll-margin-top:175px}
+/* months inside the newest year: a tick on the spine, the name, how many studies */
+.month{position:relative;display:flex;align-items:baseline;gap:8px;margin:28px 0 -10px;font:640 1rem/1 var(--display);color:var(--ink);scroll-margin-top:175px}
+.month::before{content:"";position:absolute;left:-34px;top:.5em;width:16px;height:2px;background:var(--ink-mute)}
+.month.hidden{display:none}
+.month .c,.yearnav .c{font-weight:500;font-size:.85em;color:var(--ink-mute)}
+.yearnav{margin-left:auto;display:flex;flex-wrap:wrap;gap:4px 18px;font:600 .88rem var(--display)}
+.yearnav a{color:var(--ink);text-decoration:none}
+.yearnav a:hover{text-decoration:underline;text-decoration-thickness:1px}
+.yearnav a.hidden{display:none}
+.yearnav .c{margin-left:5px}
+@media (max-width:760px){.month::before{left:-26px;width:12px}.yearnav{margin-left:0;width:100%}}
 .list{position:relative;padding-left:34px}
 /* the fibre: a spine whose line and nodes say what state each study is in */
 .list::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:var(--paper-line)}
@@ -171,6 +183,8 @@ blockquote p{margin:0 0 .3em;font-style:italic}
 .pub{position:relative;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(18px,3vw,36px);padding:28px 0;border-bottom:1px solid var(--paper-line);align-items:start}
 .pub:last-child{border-bottom:0}
 .pub.hidden{display:none}
+.pub.nomedia{grid-template-columns:minmax(0,1fr);padding:24px 0}
+.pub.nomedia .sm{max-width:72ch}
 .pub::before{content:"";position:absolute;left:-34px;top:34px;width:16px;height:16px;border-radius:50%;background:var(--paper);border:2px solid var(--ink);box-sizing:border-box}
 .pub[data-status="done"]::before{background:var(--ink)}
 .pub[data-status="ongoing"]::before{border-color:var(--lit-d);background:conic-gradient(var(--lit-d) 0 50%,var(--paper) 0)}
