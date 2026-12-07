@@ -24,11 +24,11 @@
 <section class="phead">
   <div class="in">
     <h1>Projects</h1>
-    <div class="legend" aria-hidden="true">
-      <div><svg width="26" height="40" viewBox="0 0 26 40"><line x1="13" y1="0" x2="13" y2="40" stroke="currentColor" stroke-width="2" opacity=".5"/><circle cx="13" cy="20" r="7" fill="currentColor"/></svg><span><b>Completed</b>Published, accepted, or finished with a prize or a working system.</span></div>
-      <div><svg width="26" height="40" viewBox="0 0 26 40"><line x1="13" y1="0" x2="13" y2="40" stroke="var(--lit)" stroke-width="2" stroke-dasharray="6 5"/><circle cx="13" cy="20" r="6.2" fill="var(--slide)" stroke="var(--lit)" stroke-width="1.8"/><path d="M13 13.8 A6.2 6.2 0 0 0 13 26.2 Z" fill="var(--lit)"/></svg><span><b>In progress</b>A manuscript in preparation or under review, or work still being built.</span></div>
+    <div class="legend">
+      <div><svg aria-hidden="true" width="26" height="40" viewBox="0 0 26 40"><line x1="13" y1="0" x2="13" y2="40" stroke="currentColor" stroke-width="2" opacity=".5"/><circle cx="13" cy="20" r="7" fill="currentColor"/></svg><span><b>Completed</b>Published, accepted, or finished with a prize or a working system.</span></div>
+      <div><svg aria-hidden="true" width="26" height="40" viewBox="0 0 26 40"><line x1="13" y1="0" x2="13" y2="40" stroke="var(--lit)" stroke-width="2" stroke-dasharray="6 5"/><circle cx="13" cy="20" r="6.2" fill="var(--slide)" stroke="var(--lit)" stroke-width="1.8"/><path d="M13 13.8 A6.2 6.2 0 0 0 13 26.2 Z" fill="var(--lit)"/></svg><span><b>In progress</b>A manuscript in preparation or under review, or work still being built.</span></div>
     </div>
-    <p>Everything I am working on or have finished, split by whether it has a result yet. <b>Completed</b> means published, accepted, or finished with a prize or a working system; <b>in progress</b> means a manuscript in preparation or under review, or work still being built. <b>Bold</b> marks me, * marks the corresponding author.</p>
+    <p>Everything I am working on or have finished, split by whether it has a result yet. <b>Bold</b> marks me, * marks the corresponding author.</p>
   </div>
 </section>
 
@@ -38,6 +38,11 @@
       <button type="button" aria-pressed="true" data-status="all">All <span class="n">27</span></button>
       <button type="button" aria-pressed="false" data-status="ongoing">In progress <span class="n">11</span></button>
       <button type="button" aria-pressed="false" data-status="done">Completed <span class="n">16</span></button>
+    </div>
+    <div class="group seg" id="viewSeg" role="group" aria-label="Level of detail">
+      <span class="lab">View</span>
+      <button type="button" aria-pressed="true" data-view="compact">Compact</button>
+      <button type="button" aria-pressed="false" data-view="detailed">Detailed</button>
     </div>
     <div class="group seg" id="areaSeg" role="group" aria-label="Filter by area">
       <span class="lab">Area</span>
@@ -53,7 +58,7 @@
   </div>
 </div>
 
-<main class="in" id="list">
+<main class="in compact" id="list">
 
 <section class="lane" data-lane="ongoing" id="ongoing" aria-labelledby="h-ongoing">
   <div class="lanehead"><h2 id="h-ongoing">In progress</h2><p>11 studies: manuscripts in preparation or under review, and work still being built.</p></div>
@@ -489,9 +494,34 @@
   }
   bind(statusBtns, function (v) { st = v; }, 'status');
   bind(areaBtns, function (v) { ar = v; }, 'area');
+  // compact rows: one row per study; authors, links and the summary open on request
+  var list = document.getElementById('list'), viewBtns = document.querySelectorAll('#viewSeg button');
+  function setOpen(p, on) {
+    p.classList.toggle('open', on);
+    var b = p.querySelector('.more');
+    if (b) { b.setAttribute('aria-expanded', on); b.firstChild.nodeValue = on ? 'Hide details' : 'Details'; }
+  }
+  pubs.forEach(function (p) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'more'; b.setAttribute('aria-expanded', 'false');
+    b.appendChild(document.createTextNode('Details'));
+    b.addEventListener('click', function () { setOpen(p, !p.classList.contains('open')); });
+    p.querySelector('.tt').parentNode.appendChild(b);
+    p.addEventListener('click', function (e) {
+      if (!list.classList.contains('compact') || e.target.closest('a, button, .teaser, .demo')) return;
+      setOpen(p, !p.classList.contains('open'));
+    });
+  });
+  viewBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      viewBtns.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      list.classList.toggle('compact', b.dataset.view === 'compact');
+    });
+  });
   // links such as projects.html#ongoing or #b321
   function fromHash() {
     var h = location.hash.slice(1);
+    var t = h && document.getElementById(h);
+    if (t && t.classList.contains('pub')) { setOpen(t, true); setTimeout(function () { t.scrollIntoView(); }, 60); }
     if (h === 'ongoing' || h === 'done') { statusBtns.forEach(function (b) { if (b.dataset.status === h) b.click(); }); }
   }
   apply(); fromHash(); window.addEventListener('hashchange', fromHash);
@@ -548,7 +578,7 @@
   function close() { lb.classList.remove('open'); img.src = ''; vid.pause(); vid.removeAttribute('src'); document.body.style.overflow = ''; }
   document.querySelectorAll('.teaser').forEach(function (m) {
     m.addEventListener('click', function () {
-      if (m.dataset.demo && demoBtns[m.dataset.demo]) { demoBtns[m.dataset.demo].click(); return; }
+      if (m.dataset.demo && demoBtns[m.dataset.demo]) { var pp = m.closest('.pub'); if (pp) setOpen(pp, true); demoBtns[m.dataset.demo].click(); return; }
       if (m.dataset.gallery) open(m.dataset.gallery.split('|'), m.dataset.caption, m.dataset.loopcap);
     });
   });

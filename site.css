@@ -278,3 +278,39 @@ main#list{padding-top:28px}
   .controls .count{margin-left:0}
 }
 .demo{scroll-margin-top:176px}
+
+/* ---------- projects list: compact rows by default, the rest on request ---------- */
+.phead{padding:clamp(36px,5vw,56px) 0 clamp(22px,3vw,32px)}
+.phead h1{font-size:clamp(2.4rem,5vw,3.4rem);font-weight:700;font-stretch:100%;letter-spacing:-.02em;margin:0 0 .3em}
+.lanehead h2{font-size:clamp(1.6rem,2.6vw,2rem);font-stretch:100%;letter-spacing:-.02em}
+.pub{scroll-margin-top:175px}
+#viewSeg{margin-left:auto}
+.more{position:absolute;top:18px;right:0;font:600 .82rem/1 var(--display);color:var(--ink-mute);background:none;border:0;padding:6px 0 6px 10px;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.more::after{content:" \25BE"}
+.more[aria-expanded="true"]::after{content:" \25B4"}
+.more:hover,.more:focus-visible,.compact .pub:hover .more{color:var(--ink)}
+#list:not(.compact) .more{display:none}
+.compact .pub .tt{padding-right:84px}
+.compact .pub:not(.open){grid-template-columns:136px minmax(0,1fr);gap:clamp(14px,2.4vw,24px);padding:16px 0;cursor:pointer}
+.compact .pub.nomedia:not(.open){grid-template-columns:minmax(0,1fr)}
+.compact .pub:not(.open)::before{top:22px}
+.compact .pub:not(.open) :is(.au,.lk,.sm,.demo-btn,.teaser .n){display:none}
+.compact .pub:not(.open) .teaser,.compact .pub:not(.open) .teaser.loop{aspect-ratio:4/3}
+.compact .pub:not(.open) .tt{font-size:1.12rem;line-height:1.28;margin:0 0 5px}
+.compact .pub:not(.open) .ve{font-size:.92rem;margin:0 0 6px}
+.compact .pub:not(.open) .chips{margin-top:0}
+@media (max-width:760px){
+  .compact .pub:not(.open){grid-template-columns:96px minmax(0,1fr);gap:12px;padding:14px 0}
+  .compact .pub:not(.open)::before{top:20px}
+  .compact .pub .tt,.compact .pub:not(.open) .tt{padding-right:0}
+  .compact .pub:not(.open) .tt{font-size:1rem}
+  .more{position:static;display:block;margin-top:6px;padding:4px 0}
+  .compact .pub:not(.open) .ve>em~span{display:none}
+  #viewSeg{margin-left:0}
+}
+@media (min-width:861px){
+  .phead .in{align-items:start}
+  .phead h1{grid-column:1;margin-bottom:.35em}
+  .legend{grid-column:2;grid-row:1/3}
+}
+
