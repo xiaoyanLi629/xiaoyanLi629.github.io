@@ -1,106 +1,100 @@
-// inputs.js: what each of the paper's models receives from the same stretch of film.
-// Sizes and settings: Methods of the paper (CogSci 2026). 520 stimulus features per time point (SlowFast video 250, BERT language
-// 250, MFCC audio 20, after PCA); one time point = 1.49 s; the long window of the TWG analysis is 25 time points (20 past and
-// 5 future, about 37 s) whose features are averaged into one vector, Eq. (2); the model comparison uses sequences of 20 time
-// points, which the ridge baseline receives concatenated (20 x 520 = 10,400 inputs) and the LSTM (2 layers, 64 hidden units)
-// reads in order, passing its final hidden state to a fully connected layer, Eqs. (3) and (4).
-// Reported outcomes quoted in the readout: Table 1 (TWG -0.015 to -0.029; ridge r 0.277 to 0.423; LSTM r 0.408 to 0.632;
-// LSTM gain 47.5% to 57.4%). The accuracy of the single-time-point model is not printed in Table 1 and is not shown.
-// SCHEMATIC, not data: every feature value. The strip is a made-up matrix of 25 rows (12 video, 12 language, 1 audio, so that
-// the three blocks have the heights 250 : 250 : 20). The "mean of 25" column is the true mean of the 25 columns drawn above it.
-const TR = 1.49, N = 60, C0 = 40;
-const MODES = [
-  {id: 'one', name: 'One time point', k0: 0, k1: 0,
-    say: ['One time point.', ' The ridge model receives the 520 features of a single time point, about 1.5 s of film. This is the reference against which the temporal window gain is measured. Move through the film: the input changes abruptly wherever the schematic film cuts.']},
-  {id: 'mean', name: 'Mean of 25', k0: -20, k1: 4,
-    say: ['Mean of 25 time points.', ' The 20 time points before and the 5 after are averaged into one vector of 520 features, about 37 s of film. Ridge accuracy is lower with this input than with one time point in all seven networks: TWG is −0.015 to −0.029 (Table 1). Move through the film: the averaged input changes only gradually, and a mean does not depend on the order of the 25 time points.']},
-  {id: 'concat', name: '20 concatenated', k0: -19, k1: 0,
-    say: ['20 time points, concatenated.', ' The ridge baseline of the model comparison receives 20 × 520 = 10,400 numbers side by side and learns one weight for each. The paper describes this baseline as preserving all temporal information while lacking the ability to model sequential dependencies. Ridge r is 0.277 to 0.423 across the seven networks (Table 1).']},
-  {id: 'lstm', name: '20 in order (LSTM)', k0: -19, k1: 0,
-    say: ['20 time points, read in order.', ' The LSTM (2 layers, 64 hidden units) receives the same 20 time points one after another, carries a state from each to the next and passes the final state to a fully connected layer. LSTM r is 0.408 to 0.632, which is 47.5% to 57.4% above the ridge baseline in every network (Table 1).']}];
+// inputs.js: what each model of the paper receives, drawn on the real stimulus features of one episode half.
+// Data: features.png in this folder, written by pages/extract/tep/tep_extract.py: the 520 film features (250 video, 20 audio, 250 language; PCA of SlowFast,
+// MFCC and BERT outputs, as released with the Algonauts 2025 challenge) at the 443 time points of the first half of Friends S5E21, standardised as the models receive
+// them; gray = (z / 2.5 + 1) / 2 x 255, so values beyond +-2.5 are clipped. model.json gives the layer sizes of the LSTM that was fitted for the other figures.
+// Computed here: the running mean over 25 time points (20 up to the delayed time point and 5 after it, as in the paper) and the spread (standard deviation) of the 520 values.
+// Windows, for a response at time point t: one time point = column t-4 (delay of 4 time points); the 25-point mean = columns t-23 to t+1;
+// ridge regression and LSTM = the 20 columns t-20 to t-1 (the sequence length of the released code).
+const C = { purple: '#6C2280', teal: '#1F7A93', coral: '#C8402C', amber: '#C98A00', ink: '#1d1d1f', grey: '#6b6b70', mid: '#8a8590', light: '#d9d9de', pale: '#f4f1f6' };
+const RDBU = ['#2166ac', '#4393c3', '#92c5de', '#d1e5f0', '#f7f7f7', '#fddbc7', '#f4a582', '#d6604d', '#b2182b'].map(h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)]);
+const rdbu = u => { const x = Math.min(1, Math.max(0, u)) * 8, i = Math.min(7, Math.floor(x)), f = x - i; return RDBU[i].map((v, k) => Math.round(v + (RDBU[i + 1][k] - v) * f)); };
+const MODES = [['one', 'One time point'], ['mean', 'Mean of 25'], ['ridge', 'Ridge regression'], ['lstm', 'LSTM']];
+const NT = 443, NF = 520, VMAX = 2.5, DELAY = 4;
 
-const fract = x => x - Math.floor(x), rnd = i => fract(Math.sin(i * 12.9898 + 4.1) * 43758.5453), cl = x => Math.min(1, Math.max(0, x));
-const CUTS = []; { let x = 0, i = 0; while (x < 400) { x += 3 + Math.floor(rnd(900 + i) * 11); CUTS.push(x); i++; } }
-const cutIndex = col => { let k = 0; while (CUTS[k] <= col) k++; return k; };
-function feat(row, col) {          // schematic values in 0..1: video rows change at cuts, language rows drift, the audio row flickers
-  if (row < 12) { const k = cutIndex(col); return cl(0.12 + 0.76 * rnd(row * 37 + k * 101 + 5) + 0.14 * (rnd(row * 53 + col * 7 + 1) - 0.5)); }
-  if (row < 24) { const p = col / (9 + 6 * rnd(row * 19 + 3)), i = Math.floor(p), u = p - i, s = u * u * (3 - 2 * u);
-    return cl(0.1 + 0.8 * ((1 - s) * rnd(row * 71 + i * 13 + 2) + s * rnd(row * 71 + (i + 1) * 13 + 2))); }
-  return cl(0.15 + 0.8 * rnd(col * 17 + 9));
-}
-const F = Array.from({length: 25}, (_, r) => Array.from({length: N}, (_, k) => feat(r, k + C0)));
-const rowBox = (row, h, gap) => { const u = (h - 2 * gap) / 25, g = row < 12 ? 0 : row < 24 ? gap : 2 * gap; return [row * u + g, u]; };
-
-export default function mount(root, kit) {
-  const P = kit.palette(root), W = 1000, H = 640;
-  const st = {mode: 'mean', pos: 36, u: 1};
-  const seg = kit.segmented(MODES.map(m => [m.id, m.name]), v => change(() => { st.mode = v; }), {value: st.mode, label: 'The model receives'});
-  const sl = kit.slider({min: 20, max: 55, step: 1, value: st.pos, label: 'Move through the film', format: v => `${Math.round((v - 20) * TR)} s`,
-    onInput: v => { st.pos = v; cvs.redraw(); }});
-  const host = kit.el('div', {class: 'ix-stage'}), read = kit.readout('');
+export default function mount(root, kit, ctx) {
+  const tx = (c, s, x, y, o = {}) => kit.text(c, s, x, y, Object.assign({ color: C.ink }, o, { size: Math.max(30, o.size || 30) }));      // never under 30 logical units: about 10 px on a phone
+  const W = 1000, H = 960, st = { mode: 'ridge', t: 144, d: null };
+  const host = kit.el('div', { class: 'ix-stage' }), read = kit.readout('Loading the features.');
+  const seg = kit.segmented(MODES, v => { st.mode = v; update(); }, { value: st.mode, label: 'Input' });
+  const sl = kit.slider({ min: 24, max: 438, step: 1, value: st.t, label: 'Response at time point', format: v => `${Math.round(v)} (${(Math.round(v) * 1.49 / 60).toFixed(1)} min)`, onInput: v => { st.t = Math.round(v); update(); } });
   root.append(kit.controls(seg), kit.controls(sl), host, read);
 
-  const SX = 50, PW = 15, SY = 76, SH = 124;                    // the strip: 60 columns of 15 units
-  const column = (c, x, y, w, h, val, gap = 4) => { for (let r = 0; r < 25; r++) { const [oy, u] = rowBox(r, h, gap); c.fillStyle = kit.rgba(P.ink, 0.07 + 0.8 * val(r)); c.fillRect(x, y + oy, w, u + 0.5); } };
-  const arrow = (c, x0, y, x1, col, lw = 4) => { c.save(); c.strokeStyle = col; c.fillStyle = col; c.lineWidth = lw; c.lineCap = 'round'; c.beginPath(); c.moveTo(x0, y); c.lineTo(x1 - 6, y); c.stroke();
-    c.beginPath(); c.moveTo(x1 + 2, y); c.lineTo(x1 - 12, y - 9); c.lineTo(x1 - 12, y + 9); c.closePath(); c.fill(); c.restore(); };
-
+  const MX = 170, MY = 100, MW = 780, MH = 170, sx = i => MX + (i + 0.5) / NT * MW;
+  const BY = 400, BH = 360;                                              // the panel of the chosen input
+  const col = i => { const o = new Float32Array(NF); for (let r = 0; r < NF; r++) o[r] = st.d.z[r * NT + i]; return o; };
+  const avg = (a, b) => { const o = new Float32Array(NF); for (let r = 0; r < NF; r++) { let s = 0; for (let k = a; k <= b; k++) s += st.d.z[r * NT + k]; o[r] = s / (b - a + 1); } return o; };
+  const sd = a => { let m = 0; for (const x of a) m += x; m /= a.length; let s = 0; for (const x of a) s += (x - m) * (x - m); return Math.sqrt(s / a.length); };
+  function strip(c, v, x, y, w, h) {                                      // one column of 520 values as a coloured strip
+    const cv = document.createElement('canvas'); cv.width = 1; cv.height = NF; const g = cv.getContext('2d'), im = g.createImageData(1, NF);
+    for (let r = 0; r < NF; r++) { const [R, G, B] = rdbu((v[r] / VMAX + 1) / 2); im.data[r * 4] = R; im.data[r * 4 + 1] = G; im.data[r * 4 + 2] = B; im.data[r * 4 + 3] = 255; }
+    g.putImageData(im, 0, 0); c.save(); c.imageSmoothingEnabled = false; c.drawImage(cv, x, y, w, h); c.restore(); c.strokeStyle = C.mid; c.lineWidth = 2; c.strokeRect(x, y, w, h);
+  }
+  function wins() {
+    const t = st.t, e = t - DELAY; return { one: [e, e], mean: [e - 19, e + 5], seq: [t - 20, t - 1], e };
+  }
   function paint(c) {
-    const m = MODES.find(o => o.id === st.mode), p = st.pos, a = p + m.k0, b = p + m.k1;
-    c.fillStyle = P.slide; c.fillRect(0, 0, W, H);
-    kit.text(c, 'Stimulus features', SX, 52, {size: 40, weight: 640, color: P.ink});
-    kit.text(c, 'schematic', SX + 900, 52, {size: 38, color: P.dim, align: 'right'});
-    for (let k = 0; k < N; k++) { const inside = k >= a && k <= b; c.save(); c.globalAlpha = inside ? 1 : 0.42; column(c, SX + k * PW, SY, PW - 1.5, SH, r => F[r][k]); c.restore(); }
-    // the time points the model uses, and the one whose response is predicted
-    const xa = SX + a * PW, xb = SX + (b + 1) * PW, xn = SX + p * PW;
-    c.save(); kit.rrect(c, xa - 4, SY - 6, xb - xa + 6.5, SH + 12, 7); c.lineWidth = 4; c.strokeStyle = P.ink; c.stroke();
-    c.fillStyle = P.ink; c.beginPath(); c.moveTo(xn + PW / 2 - 0.75, SY + SH + 12); c.lineTo(xn + PW / 2 - 13, SY + SH + 32); c.lineTo(xn + PW / 2 + 11.5, SY + SH + 32); c.closePath(); c.fill(); c.restore();
-    kit.text(c, 'now', xn + PW / 2 + 22, SY + SH + 40, {size: 38, weight: 560, color: P.mute});
-
-    const Y0 = 318, CH = 226, yc = Y0 + CH / 2;
-    const foot = t => kit.text(c, t, 60, Y0 + CH + 58, {size: 40, weight: 600, color: P.ink});
-    const next = (x0, y, label, col) => { arrow(c, x0, y, 952, col); kit.text(c, label, (x0 + 952) / 2 + 4, y + 52, {size: 40, weight: 640, color: col, align: 'center'}); };
-    if (m.id === 'one' || m.id === 'mean') {
-      const val = m.id === 'one' ? r => F[r][p] : r => { let s = 0; for (let k = a; k <= b; k++) s += F[r][k]; return s / 25; };
-      // funnel from the columns used to the one vector
-      c.save(); const g = c.createLinearGradient(0, SY + SH, 0, Y0); g.addColorStop(0, kit.rgba(P.ink, 0.2)); g.addColorStop(1, kit.rgba(P.ink, 0.04));
-      c.fillStyle = g; c.beginPath(); c.moveTo(xa, SY + SH + 8); c.lineTo(xb, SY + SH + 8); c.lineTo(540, Y0 - 8); c.lineTo(460, Y0 - 8); c.closePath(); c.fill(); c.restore();
-      column(c, 460, Y0, 80, CH, val, 6);
-      c.save(); kit.rrect(c, 455, Y0 - 5, 90, CH + 10, 7); c.lineWidth = 3; c.strokeStyle = P.mute; c.stroke(); c.restore();
-      kit.text(c, m.id === 'one' ? '1 time point' : 'mean of 25', 430, yc - 6, {size: 42, weight: 640, color: P.ink, align: 'right'});
-      kit.text(c, m.id === 'one' ? 'about 1.5 s' : 'about 37 s', 430, yc + 42, {size: 40, color: P.mute, align: 'right'});
-      arrow(c, 566, yc, 700, P.mute);
-      kit.text(c, 'ridge', 720, yc + 14, {size: 42, weight: 640, color: P.mute});
-      kit.text(c, '520 numbers', 500, Y0 + CH + 58, {size: 40, weight: 600, color: P.ink, align: 'center'});
+    c.fillStyle = '#ffffff'; c.fillRect(0, 0, W, H);
+    if (!st.d) { tx(c, 'Loading the features', W / 2, H / 2, { size: 38, color: C.grey, align: 'center' }); return; }
+    const w = wins(), m = st.mode, [a, b] = m === 'one' ? w.one : m === 'mean' ? w.mean : w.seq;
+    tx(c, 'Film features of the first half of Friends S5E21', 30, 60, { size: 36, weight: 650 });
+    c.save(); c.imageSmoothingEnabled = true; c.drawImage(st.d.map, MX, MY, MW, MH); c.restore(); c.strokeStyle = C.mid; c.lineWidth = 2; c.strokeRect(MX, MY, MW, MH);
+    [['video', 0, 250], ['audio', 250, 270], ['language', 270, 520]].forEach(([n, r0, r1]) => { const y0 = MY + r0 / NF * MH, y1 = MY + r1 / NF * MH; c.strokeStyle = C.grey; c.lineWidth = 3; c.beginPath(); c.moveTo(MX - 8, y0 + 2); c.lineTo(MX - 8, y1 - 2); c.stroke(); });
+    tx(c, 'video', MX - 16, MY + 0.24 * MH, { size: 26, align: 'right' }); tx(c, 'language', MX - 16, MY + 0.76 * MH, { size: 26, align: 'right' });
+    [0, 2, 4, 6, 8, 10].forEach(mn => { const x = MX + (mn * 60 / 1.49) / NT * MW; c.beginPath(); c.moveTo(x, MY + MH); c.lineTo(x, MY + MH + 8); c.strokeStyle = C.ink; c.lineWidth = 1.5; c.stroke(); tx(c, String(mn), x, MY + MH + 36, { size: 26, color: C.grey, align: 'center' }); });
+    tx(c, 'min', MX + MW + 6, MY + MH + 36, { size: 26, color: C.grey });
+    const x0 = sx(a) - MW / NT / 2, x1 = sx(b) + MW / NT / 2;
+    c.save(); c.fillStyle = 'rgba(108,34,128,0.14)'; c.fillRect(x0, MY - 6, Math.max(4, x1 - x0), MH + 12); c.strokeStyle = C.purple; c.lineWidth = 3.4; c.strokeRect(x0, MY - 6, Math.max(4, x1 - x0), MH + 12); c.restore();
+    // the panel of the chosen input
+    const cw = 40;
+    if (m === 'one') {
+      const v = col(w.e); strip(c, v, 300, BY, cw, BH);
+      tx(c, `time point ${w.e}`, 300 + cw / 2, BY - 18, { size: 30, align: 'center', weight: 650, color: C.purple });
+      tx(c, '520', 300 + cw + 24, BY + BH / 2 - 6, { size: 32, color: C.grey }); tx(c, 'numbers', 300 + cw + 24, BY + BH / 2 + 32, { size: 32, color: C.grey });
+      tx(c, `spread of the 520 values: ${sd(v).toFixed(2)}`, 560, BY + BH + 64, { size: 30, color: C.ink, align: 'center' });
+      tx(c, 'The model receives these 520 numbers and nothing else.', 500, BY + BH + 108, { size: 30, color: C.grey, align: 'center' });
+    } else if (m === 'mean') {
+      const v1 = col(w.e), vm = avg(a, b);
+      strip(c, v1, 190, BY, cw, BH); strip(c, vm, 520, BY, cw, BH);
+      tx(c, `one time point ${w.e}`, 190 + cw / 2, BY - 18, { size: 30, align: 'center', weight: 650 });
+      tx(c, `mean of 25, ${a} to ${b}`, 520 + cw / 2, BY - 18, { size: 30, align: 'center', weight: 650, color: C.purple });
+      tx(c, `${sd(v1).toFixed(2)}`, 190 + cw / 2, BY + BH + 48, { size: 38, align: 'center', weight: 700 }); tx(c, `${sd(vm).toFixed(2)}`, 520 + cw / 2, BY + BH + 48, { size: 38, align: 'center', weight: 700, color: C.purple });
+      tx(c, 'spread of the 520 values', 355 + cw / 2, BY + BH + 96, { size: 28, color: C.grey, align: 'center' });
+      tx(c, 'The order of the 25 time points is lost in the mean.', 640, BY + 140, { size: 30, color: C.grey });
     } else {
-      const lstm = m.id === 'lstm', X0 = 60, CP = 39, CW = lstm ? 26 : 39.6, top = lstm ? Y0 + 76 : Y0, h = lstm ? CH - 76 : CH;
-      for (let j = 0; j < 20; j++) column(c, X0 + j * CP, top, CW, h, r => F[r][a + j], 5);
-      if (!lstm) { c.save(); kit.rrect(c, X0 - 5, top - 5, 20 * CP + 10, h + 10, 7); c.lineWidth = 3; c.strokeStyle = P.mute; c.stroke(); c.restore(); next(866, yc, 'ridge', P.mute); }
-      else {
-        // two layers of cells, one pair per time point; the state passes from left to right, and the last state of the upper layer goes on
-        c.save(); c.strokeStyle = P.ink; c.lineWidth = 3;
-        for (let j = 0; j < 20; j++) { const x = X0 + j * CP + CW / 2;
-          [Y0 + 8, Y0 + 42].forEach(y => { kit.rrect(c, x - 11, y - 11, 22, 22, 6); c.fillStyle = kit.rgba(P.ink, 0.6); c.fill(); c.stroke();
-            if (j < 19) { c.beginPath(); c.moveTo(x + 12, y); c.lineTo(x + CP - 12, y); c.stroke(); } });
-          c.beginPath(); c.moveTo(x, Y0 + 54); c.lineTo(x, top - 5); c.moveTo(x, Y0 + 20); c.lineTo(x, Y0 + 30); c.stroke(); }
-        c.restore();
-        next(X0 + 19 * CP + CW / 2 + 16, Y0 + 8, 'FC', P.ink);
+      const X0 = 70, WW = 520, n = 20, dx = WW / n;
+      for (let k = 0; k < n; k++) strip(c, col(a + k), X0 + k * dx, BY, dx - 2, BH);
+      tx(c, `20 time points, ${a} to ${b}`, X0 + WW / 2, BY - 18, { size: 30, weight: 650, color: C.purple, align: 'center' });
+      tx(c, '−20', X0 + dx / 2, BY + BH + 34, { size: 26, color: C.grey, align: 'center' }); tx(c, '−1', X0 + WW - dx / 2, BY + BH + 34, { size: 26, color: C.grey, align: 'center' });
+      tx(c, 'time points before the response', X0 + WW / 2, BY + BH + 68, { size: 26, color: C.grey, align: 'center' });
+      if (m === 'ridge') {
+        c.save(); c.strokeStyle = C.teal; c.fillStyle = C.teal; c.lineWidth = 4; c.beginPath(); c.moveTo(X0 + WW + 20, BY + BH / 2); c.lineTo(X0 + WW + 80, BY + BH / 2); c.stroke(); c.beginPath(); c.moveTo(X0 + WW + 92, BY + BH / 2); c.lineTo(X0 + WW + 72, BY + BH / 2 - 12); c.lineTo(X0 + WW + 72, BY + BH / 2 + 12); c.fill(); c.restore();
+        tx(c, 'one list of', 820, BY + 90, { size: 30, color: C.teal, weight: 650, align: 'center' }); tx(c, '10,400 numbers', 820, BY + 128, { size: 30, color: C.teal, weight: 650, align: 'center' });
+        tx(c, 'one weight each', 820, BY + 190, { size: 28, color: C.grey, align: 'center' }); tx(c, '10,401 parameters', 820, BY + 228, { size: 28, color: C.grey, align: 'center' });
+        tx(c, 'Ridge regression sees the 20 time points at once, with no order.', 500, BY + BH + 116, { size: 30, color: C.grey, align: 'center' });
+      } else {
+        for (let k = 0; k < n - 1; k++) { c.save(); c.strokeStyle = C.coral; c.lineWidth = 2.4; c.beginPath(); c.moveTo(X0 + k * dx + dx / 2, BY + BH + 4); c.lineTo(X0 + (k + 1) * dx + dx / 2 - 6, BY + BH + 4); c.stroke(); c.restore(); }
+        const P = st.d.params; tx(c, 'read in order,', 820, BY + 60, { size: 30, color: C.coral, weight: 650, align: 'center' }); tx(c, 'one step each', 820, BY + 98, { size: 30, color: C.coral, weight: 650, align: 'center' });
+        tx(c, `layer 1: 520 → 64, ${P.l1.toLocaleString('en-US')}`, 820, BY + 170, { size: 26, color: C.grey, align: 'center' }); tx(c, `layer 2: 64 → 64, ${P.l2.toLocaleString('en-US')}`, 820, BY + 206, { size: 26, color: C.grey, align: 'center' });
+        tx(c, `64 → 32 → 1, ${P.fc.toLocaleString('en-US')}`, 820, BY + 242, { size: 26, color: C.grey, align: 'center' }); tx(c, 'parameters in each', 820, BY + 290, { size: 26, color: C.grey, align: 'center' });
+        tx(c, 'The LSTM reads the same 20 time points, one after another.', 500, BY + BH + 116, { size: 30, color: C.grey, align: 'center' });
       }
-      foot(lstm ? '20 steps of 520 numbers, read in order' : '20 × 520 = 10,400 numbers side by side');
     }
   }
-  const back = document.createElement('canvas'); back.width = W; back.height = H; const bc = back.getContext('2d');
-  const cvs = kit.canvas(host, {aspect: W / H, W, label: 'A strip of schematic stimulus features with the time points the chosen model uses, and below it the input the model receives', draw(c) {
-    paint(c); if (st.u < 1) { c.save(); c.globalAlpha = 1 - kit.smooth(st.u); c.drawImage(back, 0, 0); c.restore(); } }});
-
-  let raf = 0;
-  function change(apply) {
-    paint(bc); apply(); say(); cancelAnimationFrame(raf);
-    if (kit.reduce) { st.u = 1; cvs.redraw(); return; }
-    st.u = 0; const t0 = performance.now();
-    const step = now => { st.u = Math.min(1, (now - t0) / 280); cvs.redraw(); if (st.u < 1) raf = requestAnimationFrame(step); };
-    raf = requestAnimationFrame(step);
+  const cvs = kit.canvas(host, { aspect: W / H, W, draw: paint, label: 'The 520 stimulus features over the first half of one episode as a heat map, with the time points that the chosen model receives marked, and under it the input itself: one column of 520 numbers, the mean of 25 columns, or 20 columns that ridge regression takes as one list of 10,400 numbers and that the LSTM reads in order.' });
+  function update() { cvs.redraw(); say(); }
+  function say() {
+    if (!st.d) return; const w = wins(), [a, b] = st.mode === 'one' ? w.one : st.mode === 'mean' ? w.mean : w.seq;
+    const name = { one: 'The one-time-point input', mean: 'The long-window input', ridge: 'The ridge regression input', lstm: 'The LSTM input' }[st.mode];
+    const what = { one: `is the 520 features at time point ${w.e}`, mean: `is the mean of the 25 time points ${a} to ${b} (20 up to the delayed time point, 5 after it)`, ridge: `is the 20 time points ${a} to ${b} as one list of 10,400 numbers`, lstm: `is the 20 time points ${a} to ${b}, read one after another` }[st.mode];
+    const extra = st.mode === 'mean' ? ` The spread of the 520 values falls from ${sd(col(w.e)).toFixed(2)} to ${sd(avg(a, b)).toFixed(2)}.` : st.mode === 'one' ? ` Their spread is ${sd(col(w.e)).toFixed(2)}.` : '';
+    read.textContent = `${name} for the response at time point ${st.t} ${what}.${extra}`;
   }
-  function say() { const m = MODES.find(o => o.id === st.mode); read.textContent = ''; read.append(kit.el('b', {text: m.say[0]}), m.say[1]); }
-  say();
+  Promise.all([kit.image(ctx.asset('features.png')), kit.json(ctx.asset('model.json'))]).then(([img, M]) => {
+    const g = document.createElement('canvas'); g.width = img.width; g.height = img.height; const x = g.getContext('2d', { willReadFrequently: true }); x.drawImage(img, 0, 0);
+    const d = x.getImageData(0, 0, img.width, img.height).data, z = new Float32Array(NF * NT), map = document.createElement('canvas'); map.width = NT; map.height = NF; const y = map.getContext('2d'), im = y.createImageData(NT, NF);
+    for (let r = 0; r < NF; r++) for (let i = 0; i < NT; i++) { const v = d[(r * img.width + i) * 4], u = v / 255; z[r * NT + i] = (u * 2 - 1) * VMAX; const [R, G, B] = rdbu(u), o = (r * NT + i) * 4; im.data[o] = R; im.data[o + 1] = G; im.data[o + 2] = B; im.data[o + 3] = 255; }
+    y.putImageData(im, 0, 0);
+    const P = M.params; st.d = { z, map, params: { l1: P['lstm.weight_ih_l0'] + P['lstm.weight_hh_l0'] + P['lstm.bias_ih_l0'] + P['lstm.bias_hh_l0'], l2: P['lstm.weight_ih_l1'] + P['lstm.weight_hh_l1'] + P['lstm.bias_ih_l1'] + P['lstm.bias_hh_l1'], fc: P['fc.0.weight'] + P['fc.0.bias'] + P['fc.3.weight'] + P['fc.3.bias'] } };
+    update();
+  }).catch(() => { read.textContent = 'The data files could not be loaded.'; });
 }

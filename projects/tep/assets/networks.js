@@ -1,131 +1,84 @@
-// networks.js: one cortical network at a time, with the values the paper prints for it.
-// Numbers: Table 1 of the paper (Jiang, Ding, Liu, Wei, Li, CogSci 2026), one row per network:
-// TDS, TWG, ridge r, LSTM r and LSTM gain. Ridge and LSTM r use the same 20 time points (ridge receives them concatenated);
-// gain = (LSTM r - ridge r) / ridge r as printed. Nothing is interpolated: the figure only ever shows one of the seven rows.
-// SCHEMATIC, not data: the signal trace. It is a sum of sinusoids (6 between 0.01 and 0.07 Hz, 18 between 0.07 and 0.25 Hz)
-// whose fast-to-slow power ratio is set to the printed TDS of the chosen network, the definition in Eq. (1) of the paper.
-// The split bar under it shows the same ratio as two lengths (slow : fast = 1 : TDS).
-const NET = [  // [name, TDS, TWG, ridge r, LSTM r, LSTM gain in %], Table 1, here from the slowest to the fastest
-  ['Ventral Attention', 0.64, -0.029, 0.423, 0.632, 49.3],
-  ['Default Mode', 0.78, -0.021, 0.386, 0.582, 50.8],
-  ['Visual', 0.82, -0.028, 0.317, 0.492, 55.4],
-  ['Somatomotor', 0.89, -0.029, 0.327, 0.514, 57.4],
-  ['Dorsal Attention', 0.93, -0.026, 0.285, 0.425, 49.5],
-  ['Limbic', 0.95, -0.024, 0.305, 0.456, 49.3],
-  ['Frontoparietal', 1.20, -0.015, 0.277, 0.408, 47.5]];
+// networks.js: one of the seven networks of Table 1 at a time: the row the paper prints for it, and the power spectrum of its regions that gives its TDS.
+// Printed numbers (Table 1 of the paper, Jiang, Ding, Liu, Wei, Li, CogSci 2026): TDS, DCS, TWG, ridge r, LSTM r and LSTM gain. Ridge and LSTM r use the same 20 time
+// points (ridge receives them concatenated); gain = (LSTM r - ridge r) / ridge r as printed. Nothing is interpolated.
+// Data from this folder (regions.json, written by pages/extract/tep/tep_extract.py from the Algonauts 2025 recordings, group level only): the mean power spectrum of
+// the regions of each network, with the regions grouped as in the released code (index ranges of the 1,000 regions, names as in the paper), and the mean of the
+// regions' own TDS values. Computed here: the areas of the spectrum in the two bands (trapezoid rule) and their ratio.
+const C = { purple: '#6C2280', teal: '#1F7A93', coral: '#C8402C', amber: '#C98A00', blue: '#2B5FA8', ink: '#1d1d1f', grey: '#6b6b70', mid: '#8a8590', light: '#d9d9de', pale: '#f4f1f6' };
+const NET = [  // [key in regions.json, name, TDS, DCS, TWG, ridge r, LSTM r, LSTM gain in %], Table 1, from the slowest to the fastest
+  ['VentralAttention', 'Ventral Attention', 0.64, 0.51, -0.029, 0.423, 0.632, 49.3], ['Default', 'Default Mode', 0.78, 0.38, -0.021, 0.386, 0.582, 50.8],
+  ['Visual', 'Visual', 0.82, 0.57, -0.028, 0.317, 0.492, 55.4], ['Somatomotor', 'Somatomotor', 0.89, 0.45, -0.029, 0.327, 0.514, 57.4],
+  ['DorsalAttention', 'Dorsal Attention', 0.93, 0.51, -0.026, 0.285, 0.425, 49.5], ['Limbic', 'Limbic', 0.95, 0.46, -0.024, 0.305, 0.456, 49.3],
+  ['Frontoparietal', 'Frontoparietal', 1.20, 0.30, -0.015, 0.277, 0.408, 47.5]];
 const RANK = ['the slowest', 'the second slowest', 'the third slowest', 'in the middle', 'the third fastest', 'the second fastest', 'the fastest'];
-const BAND = [0.01, 0.07, 0.25];                 // Hz, Eq. (1)
-const SLOW = '#4C8DFF', FAST = '#FFB547', PALE = '#D6DFF3';
+const LOW = [0.01, 0.07], HIGH = [0.07, 0.25];
+const hex = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+const SLOW = hex(C.blue), MID = [140, 134, 150], FAST = hex(C.amber);
+const ramp = tds => { const u = Math.min(1, Math.max(0, (tds - 0.64) / 0.56)), [a, b, f] = u < 0.5 ? [SLOW, MID, u / 0.5] : [MID, FAST, (u - 0.5) / 0.5]; return `rgb(${[0, 1, 2].map(i => Math.round(a[i] + (b[i] - a[i]) * f)).join(',')})`; };
 
-const fract = x => x - Math.floor(x), rnd = i => fract(Math.sin(i * 12.9898 + 4.1) * 43758.5453);
-const hx = h => { const n = parseInt(h.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
-const mixHex = (a, b, u) => { const A = hx(a), B = hx(b); return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * u).toString(16).padStart(2, '0')).join(''); };
-// colour by speed: blue at the slowest printed TDS (0.64), amber at the fastest (1.20), pale in between
-const ramp = tds => { const u = Math.min(1, Math.max(0, (tds - 0.64) / 0.56)); return u < 0.5 ? mixHex(SLOW, PALE, u / 0.5) : mixHex(PALE, FAST, (u - 0.5) / 0.5); };
-// power-law exponent for which (area 0.07 to 0.25 Hz) / (area 0.01 to 0.07 Hz) equals tds
-const area = (b, f0, f1) => Math.abs(b - 1) < 1e-9 ? Math.log(f1 / f0) : (Math.pow(f1, 1 - b) - Math.pow(f0, 1 - b)) / (1 - b);
-function betaFor(tds) { let lo = -1, hi = 3; for (let i = 0; i < 50; i++) { const m = (lo + hi) / 2; (area(m, BAND[1], BAND[2]) / area(m, BAND[0], BAND[1]) > tds) ? lo = m : hi = m; } return (lo + hi) / 2; }
-const FL = [0.015, 0.025, 0.035, 0.045, 0.055, 0.065], FH = Array.from({length: 18}, (_, i) => 0.075 + 0.01 * i);
-function makeSignal(tds) {
-  const b = betaFor(tds), S = 7;
-  const lo = FL.map((f, i) => ({f, a: Math.pow(f, -b / 2), ph: 2 * Math.PI * rnd(S * 101 + i)}));
-  const hi = FH.map((f, i) => ({f, a: Math.pow(f, -b / 2), ph: 2 * Math.PI * rnd(S * 211 + i + 40)}));
-  const pw = L => L.reduce((s, c) => s + c.a * c.a / 2, 0), kh = Math.sqrt(tds * pw(lo) / pw(hi)); hi.forEach(c => c.a *= kh);
-  const n = 1 / Math.sqrt(pw(lo) + pw(hi)), all = [...lo, ...hi]; all.forEach(c => c.a *= n);
-  return s => all.reduce((v, c) => v + c.a * Math.sin(2 * Math.PI * c.f * s + c.ph), 0);
-}
+export default function mount(root, kit, ctx) {
+  const tx = (c, s, x, y, o = {}) => kit.text(c, s, x, y, Object.assign({ color: C.ink }, o, { size: Math.max(30, o.size || 30) }));      // never under 30 logical units: about 10 px on a phone
+  const W = 1000, H = 1130, st = { i: 1, d: null };
+  const host = kit.el('div', { class: 'ix-stage' }), read = kit.readout('Loading the spectra.');
+  const field = kit.segmented(NET.map((n, i) => [i, n[1]]), v => { st.i = v; update(); }, { value: st.i, label: 'Network' });
+  root.append(kit.controls(field), host, read);
 
-export default function mount(root, kit) {
-  const P = kit.palette(root), W = 1000, H = 800;
-  const st = {i: 1, from: NET[1].slice(1), to: NET[1].slice(1), u: 1};
-  const field = kit.segmented(NET.map((n, i) => [i, n[0]]), v => choose(v), {value: st.i, label: 'Network'});
-  const host = kit.el('div', {class: 'ix-stage'}), read = kit.readout('');
-  root.append(kit.controls(field), host,
-    kit.legend([[SLOW, 'slower network (low TDS)'], [FAST, 'faster network (high TDS)'], [P.ink, 'LSTM r'], [P.mute, 'ridge r']]), read);
-
-  const XT = v => 60 + (v - 0.6) / 0.65 * 880;       // speed axis: TDS 0.6 to 1.25
-  const XG = g => 60 + g / 60 * 880;                 // gain axis: 0% to 60%
-  const XR = r => 40 + r / 0.8 * 900;                // accuracy axis: r 0 to 0.8
-  const YS = 606, YG = 726, YA = 446;
-
-  function draw(c) {
-    const u = kit.smooth(st.u), v = st.from.map((a, k) => kit.lerp(a, st.to[k], u)), [tds, , ridge, lstm, gain] = v;
-    const name = NET[st.i][0], col = ramp(tds);
-    c.fillStyle = P.slide; c.fillRect(0, 0, W, H);
-
-    // ---- the network, its TDS, and a schematic signal with that fast-to-slow ratio
-    kit.text(c, name, 40, 62, {size: 46, weight: 700, color: col});
-    kit.text(c, 'TDS ' + tds.toFixed(2), 960, 62, {size: 46, weight: 700, color: col, align: 'right'});
-    const sig = makeSignal(tds);
-    c.save(); c.strokeStyle = kit.rgba(P.line, 0.9); c.lineWidth = 2; c.beginPath(); c.moveTo(40, 158); c.lineTo(960, 158); c.stroke();
-    c.lineJoin = 'round'; c.lineCap = 'round';
-    [[11, 0.16], [3.4, 1]].forEach(([lw, a]) => { c.strokeStyle = kit.rgba(col, a); c.lineWidth = lw; c.beginPath();
-      for (let x = 40; x <= 960; x += 2) { const y = 158 - 30 * sig((x - 40) / 920 * 180); x === 40 ? c.moveTo(x, y) : c.lineTo(x, y); } c.stroke(); });
-    c.restore();
-    kit.text(c, 'schematic signal, 3 minutes', 960, 270, {size: 38, color: P.dim, align: 'right'});
-    // slow and fast power as two lengths in the ratio 1 : TDS
-    const xs = 40 + 920 / (1 + tds), by = 290, bh = 54;
-    c.save(); kit.rrect(c, 40, by, 920, bh, 12); c.clip();
-    c.fillStyle = SLOW; c.fillRect(40, by, xs - 40, bh); c.fillStyle = FAST; c.fillRect(xs, by, 960 - xs, bh);
-    c.fillStyle = P.slide; c.fillRect(xs - 2, by, 4, bh); c.restore();
-    kit.text(c, 'slow power', 60, by + 39, {size: 38, weight: 640, color: P.slide});
-    kit.text(c, 'fast power', 940, by + 39, {size: 38, weight: 640, color: P.slide, align: 'right'});
-
-    // ---- accuracy of the two models on the same 20 time points
-    const xr = XR(ridge), xl = XR(lstm);
-    c.save(); c.lineCap = 'round';
-    c.strokeStyle = P.line; c.lineWidth = 4; c.beginPath(); c.moveTo(XR(0), YA); c.lineTo(XR(0.8), YA); c.stroke();
-    c.strokeStyle = P.ink; c.lineWidth = 8; c.beginPath(); c.moveTo(xr, YA); c.lineTo(xl - 20, YA); c.stroke();
-    c.fillStyle = P.ink; c.beginPath(); c.moveTo(xl - 12, YA); c.lineTo(xl - 34, YA - 13); c.lineTo(xl - 34, YA + 13); c.closePath(); c.fill();
-    c.beginPath(); c.arc(xr, YA, 14, 0, 7); c.fillStyle = P.slide; c.fill(); c.strokeStyle = P.mute; c.lineWidth = 5; c.stroke();
-    c.beginPath(); c.arc(xl, YA, 15, 0, 7); c.fillStyle = P.ink; c.fill();
-    c.restore();
-    kit.text(c, 'ridge ' + ridge.toFixed(3), xr + 14, YA - 34, {size: 38, weight: 600, color: P.mute, align: 'right'});
-    kit.text(c, 'LSTM ' + lstm.toFixed(3), xl - 14, YA - 34, {size: 38, weight: 600, color: P.ink});
-    kit.text(c, 'gain +' + gain.toFixed(1) + '%', (xr + xl) / 2, YA + 62, {size: 44, weight: 720, color: P.ink, align: 'center'});
-    kit.text(c, 'r = 0', XR(0), YA + 58, {size: 38, color: P.dim});
-    kit.text(c, '0.8', XR(0.8), YA + 58, {size: 38, color: P.dim, align: 'right'});
-
-    // ---- where the network sits among the seven: speed (to scale) and LSTM gain (to scale, from zero)
-    const strip = (y, X, k, lo, hi, loLab, hiLab, title, ticks) => {
-      c.save(); const g = c.createLinearGradient(X(lo), 0, X(hi), 0);
-      if (k === 0) { g.addColorStop(0, kit.rgba(SLOW, 0.9)); g.addColorStop(0.5, kit.rgba(PALE, 0.5)); g.addColorStop(1, kit.rgba(FAST, 0.9)); c.strokeStyle = g; } else c.strokeStyle = P.line;
-      c.lineWidth = 4; c.lineCap = 'round'; c.beginPath(); c.moveTo(X(lo), y); c.lineTo(X(hi), y); c.stroke();
-      c.strokeStyle = P.dim; c.lineWidth = 2.5; ticks.forEach(t => { c.beginPath(); c.moveTo(X(t), y + 10); c.lineTo(X(t), y + 20); c.stroke(); });
-      NET.forEach((n, j) => { if (j === st.i) return; c.beginPath(); c.arc(X(n[k + 1]), y, 10, 0, 7); c.fillStyle = kit.rgba(ramp(n[1]), 0.8); c.fill(); c.strokeStyle = P.slide; c.lineWidth = 2.5; c.stroke(); });
-      const x = X(v[k]); c.beginPath(); c.arc(x, y, 26, 0, 7); c.fillStyle = kit.rgba(col, 0.2); c.fill();
-      c.beginPath(); c.arc(x, y, 15, 0, 7); c.fillStyle = col; c.fill(); c.strokeStyle = P.slide; c.lineWidth = 3; c.stroke();
-      c.restore();
-      kit.text(c, loLab, X(lo), y + 58, {size: 38, color: P.dim});
-      kit.text(c, hiLab, X(hi), y + 58, {size: 38, color: P.dim, align: 'right'});
-      kit.text(c, title, 500, y + 58, {size: 38, weight: 560, color: P.mute, align: 'center'});
-    };
-    strip(YS, XT, 0, 0.6, 1.25, '0.6', '1.25', 'speed, TDS', [0.6, 0.8, 1.0, 1.2]);
-    strip(YG, XG, 4, 0, 60, '0%', '60%', 'LSTM gain over ridge', [0, 20, 40, 60]);
+  const PX = 110, PY = 185, PW = 840, PH = 270;                                    // spectrum
+  const XT = v => 70 + (v - 0.6) / 0.65 * 860, XR = r => 70 + r / 0.8 * 860, XG = g => 70 + g / 60 * 860;
+  const YS = 690, YA = 850, YG = 1030;
+  const fx = f => PX + (f - 0.01) / 0.24 * PW;
+  function band(psd, b) { let s = 0; const f = st.d.f; for (let i = 1; i < f.length; i++) if (f[i - 1] >= b[0] - 1e-9 && f[i] <= b[1] + 1e-9) s += (psd[i] + psd[i - 1]) / 2 * (f[i] - f[i - 1]); return s; }
+  function paint(c) {
+    c.fillStyle = '#ffffff'; c.fillRect(0, 0, W, H);
+    if (!st.d) { tx(c, 'Loading the spectra', W / 2, H / 2, { size: 38, color: C.grey, align: 'center' }); return; }
+    const [key, name, tds, dcs, twg, ridge, lstm, gain] = NET[st.i], colr = ramp(tds), psd = st.d.psd[key];
+    tx(c, name, 30, 62, { size: 46, weight: 700, color: C.purple }); tx(c, `TDS ${tds.toFixed(2)}`, W - 30, 62, { size: 46, weight: 700, color: C.purple, align: 'right' });
+    tx(c, 'Table 1 of the paper', 30, 104, { size: 28, color: C.grey });
+    // spectrum of the regions of the network
+    const ymax = st.d.ymax, fy = v => PY + PH - v / ymax * PH;
+    c.save(); c.fillStyle = 'rgba(43,95,168,0.16)'; c.fillRect(fx(LOW[0]), PY, fx(LOW[1]) - fx(LOW[0]), PH); c.fillStyle = 'rgba(201,138,0,0.16)'; c.fillRect(fx(HIGH[0]), PY, fx(HIGH[1]) - fx(HIGH[0]), PH); c.restore();
+    c.strokeStyle = C.ink; c.lineWidth = 2; c.beginPath(); c.moveTo(PX, PY); c.lineTo(PX, PY + PH); c.lineTo(PX + PW, PY + PH); c.stroke();
+    for (let v = 2.5; v < ymax; v += 2.5) { c.save(); c.strokeStyle = C.light; c.lineWidth = 1.5; c.beginPath(); c.moveTo(PX, fy(v)); c.lineTo(PX + PW, fy(v)); c.stroke(); c.restore(); tx(c, String(v), PX - 10, fy(v) + 9, { size: 24, color: C.grey, align: 'right' }); }
+    [0.01, 0.07, 0.15, 0.25].forEach(f => { tx(c, String(f), fx(f), PY + PH + 34, { size: 26, color: C.grey, align: 'center' }); });
+    tx(c, 'frequency (Hz)', PX + PW / 2, PY + PH + 66, { size: 26, color: C.grey, align: 'center' });
+    c.save(); c.strokeStyle = C.mid; c.lineWidth = 2; c.setLineDash([6, 5]); c.beginPath(); let first = true; st.d.f.forEach((f, i) => { if (f > 0.25 || f < 0.0104) return; const y = fy(st.d.mean[i]); first ? c.moveTo(fx(f), y) : c.lineTo(fx(f), y); first = false; }); c.stroke(); c.restore();
+    c.save(); c.strokeStyle = C.ink; c.lineWidth = 4; c.lineJoin = 'round'; c.beginPath(); let first2 = true; st.d.f.forEach((f, i) => { if (f > 0.25 || f < 0.0104) return; const y = fy(psd[i]); first2 ? c.moveTo(fx(f), y) : c.lineTo(fx(f), y); first2 = false; }); c.stroke(); c.restore();
+    tx(c, 'Mean spectrum of its regions', PX, PY - 20, { size: 28, weight: 650 }); tx(c, 'dashed: all regions', PX + PW, PY - 20, { size: 22, color: C.grey, align: 'right' });
+    const lo = band(psd, LOW), hi = band(psd, HIGH);
+    tx(c, `slow ${lo.toFixed(2)}`, fx(0.04), PY + PH - 18, { size: 28, color: C.blue, weight: 650, align: 'center' }); tx(c, `fast ${hi.toFixed(2)}`, fx(0.16), PY + PH / 2, { size: 28, color: C.amber, weight: 650, align: 'center' });
+    tx(c, `Fast area / slow area = ${(hi / lo).toFixed(2)}`, PX - 80, PY + PH + 104, { size: 30, color: C.ink }); tx(c, `Mean of the regions’ own TDS: ${st.d.tds[key].toFixed(2)}`, PX - 80, PY + PH + 142, { size: 30, color: C.grey });
+    // speed axis
+    tx(c, 'Speed (TDS)', 30, YS - 52, { size: 30, weight: 650 });
+    c.save(); c.strokeStyle = C.light; c.lineWidth = 4; c.beginPath(); c.moveTo(XT(0.6), YS); c.lineTo(XT(1.25), YS); c.stroke(); c.restore();
+    [0.6, 0.8, 1.0, 1.2].forEach(v => tx(c, v.toFixed(1), XT(v), YS + 44, { size: 24, color: C.grey, align: 'center' }));
+    NET.forEach((n, i) => { c.beginPath(); c.arc(XT(n[2]), YS, i === st.i ? 17 : 9, 0, 7); c.fillStyle = i === st.i ? ramp(n[2]) : C.mid; c.fill(); if (i === st.i) { c.strokeStyle = C.ink; c.lineWidth = 3; c.stroke(); } });
+    // accuracy
+    tx(c, 'Accuracy (Pearson r) on the same 20 time points', 30, YA - 56, { size: 30, weight: 650 });
+    c.save(); c.strokeStyle = C.light; c.lineWidth = 4; c.beginPath(); c.moveTo(XR(0), YA); c.lineTo(XR(0.8), YA); c.stroke();
+    c.strokeStyle = C.coral; c.lineWidth = 8; c.beginPath(); c.moveTo(XR(ridge), YA); c.lineTo(XR(lstm) - 18, YA); c.stroke(); c.restore();
+    c.beginPath(); c.arc(XR(ridge), YA, 15, 0, 7); c.fillStyle = C.teal; c.fill(); c.beginPath(); c.arc(XR(lstm), YA, 15, 0, 7); c.fillStyle = C.coral; c.fill();
+    tx(c, `ridge ${ridge.toFixed(3)}`, XR(ridge), YA + 52, { size: 28, color: C.teal, weight: 650, align: 'center' }); tx(c, `LSTM ${lstm.toFixed(3)}`, XR(lstm), YA - 28, { size: 28, color: C.coral, weight: 650, align: 'center' });
+    [0, 0.2, 0.4, 0.6, 0.8].forEach(v => tx(c, v.toFixed(1), XR(v), YA + 92, { size: 24, color: C.grey, align: 'center' }));
+    // gain
+    tx(c, 'LSTM gain over ridge regression', 30, YG - 56, { size: 30, weight: 650 });
+    c.save(); c.strokeStyle = C.light; c.lineWidth = 4; c.beginPath(); c.moveTo(XG(0), YG); c.lineTo(XG(60), YG); c.stroke(); c.restore();
+    [0, 20, 40, 60].forEach(v => tx(c, `${v}%`, XG(v), YG + 44, { size: 24, color: C.grey, align: 'center' }));
+    NET.forEach((n, i) => { c.beginPath(); c.arc(XG(n[7]), YG, i === st.i ? 17 : 9, 0, 7); c.fillStyle = i === st.i ? C.coral : C.mid; c.fill(); if (i === st.i) { c.strokeStyle = C.ink; c.lineWidth = 3; c.stroke(); } });
+    tx(c, `+${gain.toFixed(1)}%`, XG(gain), YG - 28, { size: 30, weight: 700, color: C.coral, align: 'center' });
+    tx(c, `Printed in the same row: DCS ${dcs.toFixed(2)}, TWG ${twg.toFixed(3).replace('-', '−')}`, 30, 1112, { size: 26, color: C.grey });
   }
-  const cvs = kit.canvas(host, {aspect: W / H, W, label: 'One network: a schematic signal with its printed speed, its ridge and LSTM accuracy, and its place among the seven networks', draw});
-
-  let raf = 0;
-  function choose(i, sync) {
-    if (i === st.i) return;
-    const u = kit.smooth(st.u); st.from = st.from.map((a, k) => kit.lerp(a, st.to[k], u)); st.to = NET[i].slice(1); st.i = i; say();
-    if (sync) field.querySelector('.ix-seg').set(i);
-    cancelAnimationFrame(raf);
-    if (kit.reduce) { st.u = 1; cvs.redraw(); return; }
-    st.u = 0; const t0 = performance.now();
-    const step = now => { st.u = Math.min(1, (now - t0) / 420); cvs.redraw(); if (st.u < 1) raf = requestAnimationFrame(step); };
-    raf = requestAnimationFrame(step);
-  }
-  // the dots of the speed strip can be picked with the pointer; the buttons above offer the same choice from the keyboard
-  const near = (x, y) => { if (Math.abs(y - YS) > 46) return -1; let b = -1, d = 30; NET.forEach((n, j) => { const e = Math.abs(XT(n[1]) - x); if (e < d) { d = e; b = j; } }); return b; };
-  kit.pointer(cvs, {move: (x, y) => { cvs.cv.style.cursor = near(x, y) >= 0 ? 'pointer' : ''; }, down: (x, y) => { const j = near(x, y); if (j >= 0) choose(j, true); }});
-
+  const cvs = kit.canvas(host, { aspect: W / H, W, draw: paint, label: 'For the chosen network: the mean power spectrum of its regions with the slow band from 0.01 to 0.07 hertz and the fast band from 0.07 to 0.25 hertz shaded, its TDS on a speed axis with the other six networks, the ridge and LSTM accuracy on one axis, and its LSTM gain on a gain axis. The printed numbers are the rows of Table 1.' });
+  const pick = x => { let b = 0, bd = 1e9; NET.forEach((n, i) => { const d = Math.min(Math.abs(XT(n[2]) - x), Math.abs(XG(n[7]) - x)); if (d < bd) { bd = d; b = i; } }); st.i = b; field.set(b); update(); };
+  cvs.cv.style.touchAction = 'pan-y';
+  kit.pointer(cvs, { down: (x, y) => { if ((y > YS - 40 && y < YS + 40) || (y > YG - 40 && y < YG + 40)) pick(x); } });
+  function update() { cvs.redraw(); say(); }
   function say() {
-    const [name, tds, twg, ridge, lstm, gain] = NET[st.i], m = s => String(s).replace('-', '−');
-    read.textContent = '';
-    read.append(kit.el('b', {text: `${name}: TDS ${tds.toFixed(2)}, ${RANK[st.i]} of the seven networks.`}),
-      ` On the same 20 time points ridge regression reaches r = ${ridge.toFixed(3)} and the LSTM r = ${lstm.toFixed(3)}, a gain of +${gain.toFixed(1)}%.`
-      + ` Averaging a window of 25 time points changes ridge accuracy by ${m(twg.toFixed(3))} (TWG). Values from Table 1; the signal is schematic.`);
+    if (!st.d) return; const [key, name, tds, dcs, twg, ridge, lstm, gain] = NET[st.i], psd = st.d.psd[key];
+    read.textContent = `${name}: TDS ${tds.toFixed(2)}, ${RANK[st.i]} of the seven networks. Ridge regression r ${ridge.toFixed(3)}, LSTM r ${lstm.toFixed(3)}, a gain of ${gain.toFixed(1)}%. From the spectrum drawn, the fast area is ${band(psd, HIGH).toFixed(2)} and the slow area ${band(psd, LOW).toFixed(2)}.`;
   }
-  say();
+  kit.json(ctx.asset('regions.json')).then(R => {
+    const f = R.freqs, psd = {}, tds = R.tds_net_code; Object.keys(R.psd_net_code).forEach(k => psd[k] = R.psd_net_code[k]);
+    const all = [...Object.values(psd).map(p => Math.max(...p.filter((v, i) => f[i] <= 0.25 && f[i] >= 0.0104))), Math.max(...R.psd_cortex.filter((v, i) => f[i] <= 0.25 && f[i] >= 0.0104))];
+    st.d = { f, psd, tds, mean: R.psd_cortex, ymax: Math.ceil(Math.max(...all) / 2.5) * 2.5 }; update();
+  }).catch(() => { read.textContent = 'The data file could not be loaded.'; });
 }
