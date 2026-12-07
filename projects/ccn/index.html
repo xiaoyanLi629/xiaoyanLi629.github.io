@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Attention as a Driving Force - Xiaoyan Li 李笑言</title>
+<meta name="description" content="A one-author experiment: GPT-4 prompted to have lost its attention function scored 68.7% on a cognitive aptitude test, against 81.2% for a prompted and retrieval-augmented GPT-4.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Attention as a Driving Force">
+<meta property="og:description" content="A one-author experiment: GPT-4 prompted to have lost its attention function scored 68.7% on a cognitive aptitude test, against 81.2% for a prompted and retrieval-augmented GPT-4.">
+<meta property="og:image" content="https://lixiaoyan629.com/projects/assets/ccn_loop.jpg">
+<link rel="canonical" href="https://lixiaoyan629.com/projects/ccn/">
+<link rel="icon" href="../../images/profile.jpg">
+<link rel="stylesheet" href="../../kit/kit.css">
+<link rel="stylesheet" href="../../site.css">
+<link rel="stylesheet" href="../../project.css">
+</head>
+<body class="sub proj" data-area="llm">
+<header class="topnav solid">
+  <a class="brand" href="../../">Xiaoyan Li<span>李笑言</span></a>
+  <nav aria-label="Main">
+    <a href="../../#studies">Interactive studies</a>
+    <a href="../../projects.html">Projects</a>
+    <a href="../../#publications">Publications</a>
+    <a href="../../#experience">Experience</a>
+    <a href="../../files/XiaoyanLi_Resume.pdf">CV</a>
+  </nav>
+</header>
+<section class="pj-hero">
+  <div class="in">
+    <div class="pj-copy">
+      <p class="pj-meta"><span class="st" data-s="done">Published · CCN 2024</span><span class="chip" data-a="llm">LLMs &amp; Reasoning</span></p>
+      <h1>Attention as a Driving Force in Large Language Model Advancements</h1>
+      <p class="pj-venue"><em>Cognitive Computational Neuroscience (CCN) 2024</em> · August 2024</p>
+      <p class="pj-authors"><b>Xiaoyan Li</b>, Department of Automation, Beijing, China</p>
+      <p class="pj-tag">A one-author experiment: GPT-4 prompted to have lost its attention function scored 68.7% on a cognitive aptitude test, against 81.2% for a prompted and retrieval-augmented GPT-4.</p>
+      <div class="linkrow"><a href="https://2024.ccneuro.org/pdf/52_Paper_authored_Attention-as-a-Driving-Force-in-Large-Language-Model-Advancements.pdf" rel="noopener">Paper (PDF)</a><a href="https://2024.ccneuro.org" rel="noopener">Conference</a></div>
+    </div>
+    <figure class="pj-stage"><video muted loop playsinline preload="none" poster="../assets/ccn_loop.jpg" data-src="../assets/ccn_loop.mp4" aria-label="Attention as a Driving Force: animated redraw of the key result"></video><button type="button" class="pp" aria-label="Pause animation" data-state="playing"></button><figcaption>Animated redraw of the key result, made from the paper’s own numbers.</figcaption></figure>
+  </div>
+</section>
+<section class="pj-facts"><div class="in"><div class="pj-nums"><div class="pj-num"><b>81.2%</b><span>GPT-4 with a role prompt and retrieval</span><small>CCAT accuracy · Table 1</small></div><div class="pj-num"><b>68.7%</b><span>the same model told it lost attention</span><small>CCAT accuracy · Table 1</small></div></div><dl class="pj-dl"><dt>Test</dt><dd>Criteria Cognitive Aptitude Test (CCAT): spatial, verbal, mathematical and logical questions.</dd><dt>Models</dt><dd>GPT-4, Claude-3, and two GPT-4 variants built with a prompt and retrieval-augmented generation.</dd><dt>Manipulation</dt><dd>One sentence in the prompt saying the model has lost its attention function.</dd><dt>Result</dt><dd>68.7% with that sentence, 81.2% without it.</dd><dt>Not reported</dt><dd>Number of test questions, variance, repeated runs.</dd></dl></div></section>
+<div class="in pj-body"><nav class="pj-toc" aria-label="On this page"><a href="#overview">Overview</a><a href="#method">Question and method</a><a href="#results">Results</a><a href="#limits">What this does and does not show</a><a href="#companion">Companion paper</a><a href="#sources">Sources</a></nav><article class="pj-main"><section id="overview"><h2>Overview</h2><p>This is a small experiment reported in a two-page paper at the Cognitive Computational Neuroscience conference (CCN 2024, Boston). It asks whether telling a large language model that it has lost its attention changes how well it answers a cognitive aptitude test. The title speaks of attention as a driving force in language-model advances, but the experiment tests one thing: a change of prompt.</p><p>The author compared four models on the Criteria Cognitive Aptitude Test (CCAT): GPT-4, Claude-3, a GPT-4 variant given a role prompt and retrieval, and the same variant with a sentence added saying it had lost the attention function. The variant told it had lost attention scored 68.7%, against 81.2% for the variant without that sentence (Table 1).</p></section><section id="method"><h2>Question and method</h2><p>The CCAT is a test of general cognitive ability, with spatial reasoning, verbal ability, and mathematical and logical problem-solving questions. The paper does not say which questions were used or how many. Visual questions were given to the models as images, and every question was asked separately so that earlier inputs could not influence it. The procedure has three steps (Figure 1).</p><ul><li>In Step 1, GPT-4 and Claude-3 answered the test questions.</li><li>In Step 2, two GPT-4 variants were built by prompt fine-tuning and retrieval-augmented generation (RAG). The first was told it is a real human with proper cognitive functions who should answer reasonably and step by step; the second was built the same way with an added sentence saying it had lost the attention function.</li><li>In Step 3, GPT-4 was asked to analyse the results of the models.</li></ul><figure class="fig wide"><img src="assets/fig1.jpg" alt="Four-panel diagram of the experiment. Panel a: GPT-4 and Claude-3 answer questions from the Criteria Cognitive Aptitude Test; for a question about four numbers with an average of 12, GPT-4 answers 144 and Claude-3 answers 0. Panel b: GPT-4 is adapted with a prompt describing a human with proper cognitive functions and a retrieval database, giving GPT-4-fine-tuned. Panel c: a prompt saying the human lost the attention function turns this into GPT-4-no-attention. Panel d: GPT-4 analyses the performance of all models." loading="lazy" decoding="async"><figcaption>Figure 1 of the paper (the overall experiment procedure). CCN applies the CC BY 4.0 licence to its papers.</figcaption></figure><p>The paper calls the two variants fine-tuned. What it describes is a role prompt and a retrieval database; it does not say that model weights were updated or what the database contained.</p></section><section id="results"><h2>Results</h2><div class="tblwrap"><table class="t"><caption>Test accuracy of each model on the CCAT, Table 1 of the paper.</caption><thead><tr><th scope="col">Model, as labelled in Table 1</th><th scope="col">Accuracy</th></tr></thead><tbody><tr><th scope=row>GPT-3</th><td>75.0%</td></tr><tr><th scope=row>Claude-3</th><td>56.2%</td></tr><tr><th scope=row>GPT-4-fine-tuned</th><td>81.2%</td></tr><tr><th scope=row>GPT-4-no-attention</th><td>68.7%</td></tr></tbody></table></div><p>The paper reports five observations about individual questions and models. Claude-3 failed most of the visual reasoning questions, which the author takes to show that it lacks multimodal ability. GPT-4 failed question 9, an averaging problem, because it lost the logic after computing the sum; the role prompt corrected this. All three models tested at that point failed question 6, an analogy (“Cherry is to blossom as ...”) that depends on knowing the phrase “cherry blossom”. The no-attention model matched the fine-tuned one on logic but answered several questions wrongly that needed long-term inference. Asked to analyse the results, GPT-4 recognised the lack of attention in that model.</p><p>In Figure 1a, GPT-4 answers 144 and Claude-3 answers 0 to question 9. Four numbers with an average of 12 sum to 48, and 4, 26 and 18 already sum to 48, so 0 is correct (our arithmetic).</p><figure class="fig dark"><img src="assets/results.jpg" alt="Horizontal bars of accuracy: GPT-3 75.0 percent, Claude-3 56.2 percent, GPT-4-fine-tuned 81.2 percent, and GPT-4-no-attention 68.7 percent, the last with a dashed outline marking the 81.2 percent level. Large figures read 81.2 percent for fine-tuned and 68.7 percent for no attention, 12.5 points lower." loading="lazy" decoding="async"><figcaption>Redrawing of Table 1 for this page, with the table's labels.</figcaption></figure></section><section id="limits"><h2>What this does and does not show</h2><ul><li>The paper does not state the number of test questions.</li><li>The paper reports no variance and says nothing about repeated runs or sampling settings.</li><li>“Attention” here is a cognitive function, simulated by a sentence in the prompt. The experiment does not change or measure the attention mechanism inside the model, and the paper describes no control prompt that adds an unrelated deficit, so it cannot separate the effect of missing attention from the effect of any changed instruction.</li><li>GPT-4's recognition of the missing attention in Step 3 may not be independent evidence: the paper does not say whether the analysing model saw the prompts used for each variant.</li><li>The explanation that Claude-3 lacks multimodal ability is not tested, for example by giving it text descriptions of the figures. The conclusion that attention is essential for problems that need long-term reference is the author's interpretation of one small test.</li></ul></section><section id="companion"><h2>Companion paper</h2><p>The same four accuracies appear in Table 2 of the author's companion paper, “Leveraging Prompt Tuning-Based Cognitive Attention to Enhance Logical Inference in Large Language Models” (Li and Jiang, RMELS 2024), which adds experiments on BIG-Bench Hard tasks.</p></section><section id="sources"><h2>Sources</h2><p class="mute">Where the numbers and claims on this page come from.</p><ul class="srclist"><li>Li. Attention as a Driving Force in Large Language Model Advancements. CCN 2024, three-page PDF: all numbers, prompts, observations and Figure 1.</li><li>CCN 2024 call for papers: two-page limit, double-blind review, CC BY 4.0 licence; conference dates and venue from the CCN 2024 home page.</li><li>Li and Jiang. Leveraging Prompt Tuning-Based Cognitive Attention to Enhance Logical Inference in Large Language Models. RMELS 2024: the same accuracies in its Table 2.</li></ul></section></article></div>
+<section class="pj-cite" id="cite"><div class="in"><h2>Cite</h2><div class="citebox"><pre id="bib">@inproceedings{li2024attention,
+  title     = {Attention as a Driving Force in Large Language Model Advancements},
+  author    = {Li, Xiaoyan},
+  booktitle = {2024 Conference on Cognitive Computational Neuroscience},
+  address   = {Boston, MA},
+  year      = {2024},
+  url       = {https://2024.ccneuro.org/pdf/52_Paper_authored_Attention-as-a-Driving-Force-in-Large-Language-Model-Advancements.pdf}
+}</pre><button type="button" class="copybtn" data-copy="bib">Copy BibTeX</button></div></div></section>
+<section class="pj-more"><div class="in"><h2>Related projects</h2><div class="relrow"><a class="pj-rel" href="../rmels/"><span class="st" data-s="done"></span><span>Leveraging Prompt Tuning-Based Cognitive Atten</span></a></div><p class="back"><a href="../../projects.html">All projects</a></p></div></section>
+<footer class="sitefoot">
+  <div class="in">
+    <span>© 2026 Xiaoyan Li 李笑言</span>
+    <span><a href="mailto:lixiaoyan.2024@tsinghua.org.cn">Email</a> &nbsp; <a href="https://github.com/xiaoyanLi629">GitHub</a> &nbsp; <a href="https://scholar.google.com/citations?user=qWgz8HcAAAAJ&amp;hl=en">Google Scholar</a> &nbsp; <a href="https://www.linkedin.com/in/xiaoyan-li/">LinkedIn</a></span>
+  </div>
+</footer>
+<script src="../../project.js"></script>
+</body>
+</html>
