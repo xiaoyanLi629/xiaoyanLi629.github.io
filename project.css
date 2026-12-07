@@ -83,6 +83,65 @@ figure.fig{margin:2em 0}
 .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:4px 20px;margin:2em 0}
 .figs figure.fig{margin:0}
 
+/* ---------- parts of the main animation ---------- */
+.pj-chapters{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.pj-chapters button{font:560 .8rem/1 var(--display);padding:8px 12px;border-radius:999px;border:1px solid var(--slide-line);background:transparent;color:var(--slide-mute);cursor:pointer;transition:color .15s,background .15s,border-color .15s}
+.pj-chapters button:hover{color:var(--slide-ink)}
+.pj-chapters button.on{background:var(--slide-ink);color:var(--slide);border-color:var(--slide-ink)}
+.pj-chapters button:focus-visible,.pj-bar:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.pj-bar{position:relative;height:14px;margin-top:6px;cursor:pointer}
+.pj-bar::before,.pj-bar i{content:"";position:absolute;left:0;top:6px;height:3px;border-radius:2px}
+.pj-bar::before{right:0;background:var(--slide-line)}
+.pj-bar i{background:var(--ac);width:0}
+.pj-stage .pj-chapters+.pj-bar+figcaption,.pj-stage .pj-bar+figcaption{margin-top:8px}
+
+/* ---------- animations and interactive figures inside the text ---------- */
+figure.loop .lv{position:relative;border-radius:6px;overflow:hidden;background:var(--slide);outline:1px solid var(--slide-line);outline-offset:-1px}
+figure.loop video{display:block;width:100%;aspect-ratio:var(--r,4/3);object-fit:cover}
+.lv .pp{position:absolute;right:12px;top:12px;width:34px;height:34px;border-radius:50%;border:1px solid var(--slide-line);background:rgba(7,11,20,.72);backdrop-filter:blur(6px);cursor:pointer;opacity:0;transition:opacity .2s}
+.lv:hover .pp,.lv .pp:focus-visible{opacity:1}
+.lv .pp::before{content:"";position:absolute;inset:0;margin:auto;width:12px;height:12px;background:linear-gradient(90deg,var(--slide-ink) 0 36%,transparent 36% 64%,var(--slide-ink) 64%)}
+.lv .pp[data-state="paused"]::before{width:0;height:0;background:none;border-left:11px solid var(--slide-ink);border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:12px}
+@media (hover:none){.lv .pp{opacity:1}}
+/* full-screen button of an animation: on a phone the text of an animation is small, full screen in landscape makes it readable */
+.pj-stage .fs,.lv .fs{position:absolute;right:54px;top:12px;width:34px;height:34px;border-radius:50%;border:1px solid var(--slide-line);background:rgba(7,11,20,.72);backdrop-filter:blur(6px);cursor:pointer;opacity:0;transition:opacity .2s}
+.pj-stage:hover .fs,.lv:hover .fs,.pj-stage .fs:focus-visible,.lv .fs:focus-visible{opacity:1}
+.pj-stage .fs::before,.lv .fs::before{content:"";position:absolute;inset:10px;border:2px solid var(--slide-ink);border-radius:1px;clip-path:polygon(0 0,38% 0,38% 100%,62% 100%,62% 0,100% 0,100% 38%,0 38%,0 62%,100% 62%,100% 100%,0 100%)}
+.pj-stage .fs:focus-visible,.lv .fs:focus-visible,.pj-stage .pp:focus-visible,.lv .pp:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+@media (hover:none){.pj-stage .fs,.lv .fs{opacity:1}}
+
+figure.ix .ix-panel{background:var(--slide);color:var(--slide-ink);border-radius:8px;outline:1px solid var(--slide-line);outline-offset:-1px;padding:clamp(14px,2.2vw,24px);overflow:hidden}
+.ix-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:0 0 14px}
+.ix-head b{font:640 1.04rem/1.25 var(--display)}
+.ix-head span{font:400 .84rem/1.4 var(--display);color:var(--slide-mute)}
+.ix-body{font:400 .92rem/1.45 var(--display);color:var(--slide-ink)}
+.ix-body img{display:block;width:100%;height:auto;border-radius:4px}
+.ix-canvas{display:block;width:100%;height:auto;touch-action:pan-y}
+.ix-body [hidden]{display:none!important}
+.ix-stage{position:relative;border-radius:4px;overflow:hidden}
+.ix-controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:12px 0}
+.ix-field{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.ix-lab{font:500 .82rem/1 var(--display);color:var(--slide-mute)}
+.ix-seg{display:inline-flex;flex-wrap:wrap;gap:3px;padding:3px;border:1px solid var(--slide-line);border-radius:18px;background:var(--slide-2)}
+.ix-seg button{font:560 .84rem/1 var(--display);padding:8px 13px;border:0;border-radius:999px;background:transparent;color:var(--slide-mute);cursor:pointer;transition:color .15s,background .15s}
+.ix-seg button:hover{color:var(--slide-ink)}
+.ix-seg button[aria-checked="true"]{background:var(--slide-ink);color:var(--slide)}
+.ix-toggle,.ix-btn{font:560 .84rem/1 var(--display);padding:9px 14px;border-radius:999px;border:1px solid var(--slide-line);background:var(--slide-2);color:var(--slide-mute);cursor:pointer;transition:color .15s,background .15s,border-color .15s}
+.ix-toggle::before{content:"";display:inline-block;width:.6em;height:.6em;border-radius:50%;margin-right:.55em;border:1.5px solid currentColor;vertical-align:.02em}
+.ix-toggle[aria-checked="true"]{color:var(--slide-ink);border-color:var(--ac)}
+.ix-toggle[aria-checked="true"]::before{background:var(--ac);border-color:var(--ac)}
+.ix-btn:hover,.ix-toggle:hover{color:var(--slide-ink)}
+.ix-seg button:focus-visible,.ix-toggle:focus-visible,.ix-btn:focus-visible,.ix-range input:focus-visible,.ix-canvas:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.ix-range input{accent-color:var(--ac);width:clamp(120px,30vw,260px)}
+.ix-out{font:600 .9rem/1 var(--display);color:var(--slide-ink);font-variant-numeric:tabular-nums lining-nums;min-width:4ch}
+.pj-main .ix-read{font:400 1rem/1.5 var(--text);color:var(--slide-ink);margin:14px 0 0;max-width:none}
+.pj-main .ix-read b{font-weight:600}
+.pj-main .ix-legend{list-style:none;display:flex;flex-wrap:wrap;gap:6px 18px;padding:0;margin:12px 0 0;font:500 .82rem/1.2 var(--display);color:var(--slide-mute)}
+.pj-main .ix-legend li{margin:0}
+.ix-legend i{display:inline-block;width:.8em;height:.8em;border-radius:2px;margin-right:.45em;vertical-align:-.06em}
+.pj-main .ix-wait{color:var(--slide-mute);font:400 .92rem/1.5 var(--display);margin:0}
+@media (prefers-reduced-motion:reduce){.pj-chapters button,.ix-seg button,.ix-toggle,.ix-btn{transition:none}}
+
 .tblwrap{overflow-x:auto;margin:1.8em 0 .6em;border-top:2px solid var(--ink);border-bottom:1px solid var(--paper-line)}
 table.t{border-collapse:collapse;width:100%;font:400 .93rem/1.4 var(--display);font-variant-numeric:tabular-nums lining-nums}
 table.t caption{caption-side:top;text-align:left;font:500 .85rem/1.45 var(--display);color:var(--ink-mute);padding:12px 0 10px}
