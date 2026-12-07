@@ -17,33 +17,36 @@ body.sub{padding-top:60px}
 @media (max-width:640px){.topnav{gap:10px}.topnav .brand span{display:none}.topnav nav a{padding:5px 8px;font-size:.84rem}}
 
 /* ---------- hero ---------- */
-.hero{position:relative;min-height:100svh;background:var(--slide);color:var(--slide-ink);overflow:hidden;display:flex;align-items:flex-end;isolation:isolate}
-/* the art fills the first screen (hero.css adds the stage rules once hero.js mounts); type sits over it */
+.hero{position:relative;min-height:clamp(470px,62svh,600px);background:var(--slide);color:var(--slide-ink);overflow:hidden;display:flex;align-items:center;isolation:isolate}
+/* the art fills the band (hero.css adds the stage rules once hero.js mounts); type sits over it */
 #heroArt{position:absolute;inset:0;z-index:0}
 #heroArt .hero-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:68% 50%}
-.hero .copy{position:relative;z-index:2;width:min(var(--wrap),100% - 40px);margin-inline:auto;padding:110px 0 clamp(28px,5vh,52px);pointer-events:none}
+.hero .copy{position:relative;z-index:2;width:min(var(--wrap),100% - 40px);margin-inline:auto;padding:92px 0 40px;pointer-events:none}
 .hero .copy a,.hero .copy button,.hero .copy .nets{pointer-events:auto}
-.hero .col{max-width:min(560px,100%)}
-.hero .role{font:500 .95rem/1.45 var(--display);color:var(--slide-mute);margin:0 0 clamp(14px,3vh,30px)}
+.hero .col{max-width:min(540px,100%)}
+.hero .name{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 16px;margin:0 0 10px}
+.hero h1{font:700 clamp(2.3rem,4.2vw,3.2rem)/1.08 var(--display);letter-spacing:-.02em;margin:0}
+.hero .cn{font:300 clamp(1.05rem,1.7vw,1.35rem)/1.2 var(--text);letter-spacing:.3em;color:var(--slide-mute);margin:0}
+.hero .role{font:500 .92rem/1.5 var(--display);color:var(--slide-mute);margin:0 0 22px}
 .hero .role a{text-decoration-color:color-mix(in srgb,currentColor 40%,transparent)}
-.hero h1{font-size:clamp(4.2rem,11.5vw,10rem);line-height:.86;letter-spacing:-.03em;font-stretch:80%;font-weight:760;margin:0 0 .1em -.04em}
-.hero .cn{display:block;font:300 clamp(1.3rem,2.6vw,2.1rem)/1.2 var(--text);letter-spacing:.42em;color:var(--slide-mute);margin:0 0 clamp(20px,4vh,40px)}
-.hero .stmt{font:400 clamp(1.1rem,1.6vw,1.35rem)/1.55 var(--text);max-width:32ch;margin:0 0 clamp(18px,3vh,30px);text-shadow:0 0 18px var(--slide)}
+.hero .stmt{font:400 1.12rem/1.6 var(--text);max-width:40ch;margin:0 0 22px;text-shadow:0 0 18px var(--slide)}
 .linkrow{display:flex;flex-wrap:wrap;gap:8px 8px}
 .linkrow a{font:500 .88rem/1 var(--display);padding:9px 15px;border:1px solid var(--slide-line);border-radius:999px;text-decoration:none;color:var(--slide-ink);background:color-mix(in srgb,var(--slide) 55%,transparent);transition:border-color .2s var(--ease),background .2s var(--ease)}
 .linkrow a:hover{border-color:var(--slide-mute);background:color-mix(in srgb,var(--slide-ink) 10%,transparent)}
+.hero .linkrow a{font-size:.82rem;padding:7px 13px}
 .nets[hidden]{display:none}
-.nets{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;margin-top:clamp(22px,5vh,56px);padding-top:14px;border-top:1px solid var(--slide-line);font:500 .8rem/1.5 var(--display);color:var(--slide-mute);max-width:520px}
+.nets{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin-top:26px;padding-top:12px;border-top:1px solid var(--slide-line);font:500 .78rem/1.5 var(--display);color:var(--slide-mute);max-width:520px}
 .nets .cap{flex:1 1 100%;max-width:70ch}
 .nets button{font:inherit;color:inherit;background:none;border:0;padding:3px 0;cursor:pointer;border-bottom:1px solid transparent}
 .nets button:hover,.nets button:focus-visible,.nets button[aria-pressed="true"]{color:var(--slide-ink);border-bottom-color:var(--slide-ink)}
 .nets button::before{content:"";display:inline-block;width:.55em;height:.55em;border-radius:50%;margin-right:.5em;background:var(--c,currentColor)}
+@media (min-width:821px) and (max-width:1100px){.hero .col{max-width:420px}.hero .nets{max-width:420px}}
 @media (max-width:820px){
   .hero{flex-direction:column;align-items:stretch;min-height:0}
-  .hero .copy{padding-top:10px;padding-bottom:36px}
+  .hero .copy{padding-top:10px;padding-bottom:30px}
   .hero .stmt{max-width:none}
-  #heroArt{position:relative;inset:auto;order:-1;height:min(86vw,520px);min-height:340px;margin-top:60px}
-  .hero .nets{margin-top:26px}
+  #heroArt{position:relative;inset:auto;order:-1;height:min(72vw,400px);min-height:260px;margin-top:60px}
+  .hero .nets{margin-top:22px}
 }
 
 /* ---------- bands and section headings ---------- */
