@@ -86,7 +86,10 @@ body.sub{padding-top:60px}
 blockquote{margin:1.6em 0 0;padding:0 0 0 22px;border-left:3px solid var(--dti-z);max-width:52ch}
 blockquote p{margin:0 0 .3em;font-style:italic}
 .edu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2vw,24px)}
-.edu .tile{display:flex;flex-direction:column;gap:12px}
+.edu .tile{display:flex;flex-direction:column;gap:0}
+.edu .campus{aspect-ratio:16/10;overflow:hidden;border-radius:4px 4px 0 0;background:var(--paper-line)}
+.edu .campus img{display:block;width:100%;height:100%;object-fit:cover}
+.edu .campus + .logo{border-radius:0 0 4px 4px}
 .edu .logo{height:56px;display:flex;align-items:center;padding:8px 12px;background:#fff;border-radius:4px}
 .edu .logo img{max-height:40px;max-width:100%;object-fit:contain}
 /* seal + Chinese name; the name takes the seal's own colour and shrinks so six characters always fit the tile */
@@ -95,9 +98,11 @@ blockquote p{margin:0 0 .3em;font-style:italic}
 .edu .logo.lockup span{font:700 min(1.6rem,calc((100cqi - 54px)/6.3))/1 "Songti SC","Noto Serif CJK SC","Source Han Serif SC",serif;letter-spacing:.02em;white-space:nowrap;color:var(--mark)}
 .edu .logo[data-u="cau"]{--mark:#028438}
 .edu .logo[data-u="tsinghua"]{--mark:#920783}
-.edu .deg{font:400 .95rem/1.4 var(--text)}
+.edu .deg{font:400 .95rem/1.4 var(--text);margin-top:12px}
 .edu .deg b{display:block;font:620 .95rem/1.3 var(--display);margin-bottom:2px}
 .edu .deg span{color:var(--ink-mute)}
+.credits{margin:22px 0 0;max-width:110ch;font:400 .78rem/1.6 var(--display);color:var(--ink-mute)}
+.credits a{color:inherit;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent)}
 @media (max-width:860px){.about{grid-template-columns:1fr}.about .photo{width:160px;order:-1}.edu{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* ---------- news ---------- */
