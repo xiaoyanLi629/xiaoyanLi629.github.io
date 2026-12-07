@@ -180,7 +180,7 @@ blockquote p{margin:0 0 .3em;font-style:italic}
 /* the fibre: a spine whose line and nodes say what state each study is in */
 .list::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:var(--paper-line)}
 .lane[data-lane="ongoing"] .list::before{background:repeating-linear-gradient(180deg,var(--lit-d) 0 8px,transparent 8px 15px)}
-.pub{position:relative;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(18px,3vw,36px);padding:28px 0;border-bottom:1px solid var(--paper-line);align-items:start}
+.pub{position:relative;display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:clamp(18px,3vw,36px);padding:28px 0;border-bottom:1px solid var(--paper-line);align-items:start}
 .pub:last-child{border-bottom:0}
 .pub.hidden{display:none}
 .pub.nomedia{grid-template-columns:minmax(0,1fr);padding:24px 0}
@@ -193,6 +193,8 @@ blockquote p{margin:0 0 .3em;font-style:italic}
 .teaser.fit{background:#fff}
 .teaser.fit img{object-fit:contain;padding:8px}
 .teaser:hover img,.teaser:hover video{transform:scale(1.03)}
+.teaser:not([data-gallery]):not([data-demo]){cursor:default}
+.teaser:not([data-gallery]):not([data-demo]):hover video{transform:none}
 .teaser.fit:hover img{transform:none}
 .teaser .n{position:absolute;right:8px;bottom:8px;background:rgba(7,11,20,.8);color:#fff;font:600 .72rem/1 var(--display);padding:5px 8px;border-radius:999px}
 .pub .tt{font:640 1.35rem/1.22 var(--display);letter-spacing:-.015em;margin:0 0 8px}
@@ -213,13 +215,15 @@ blockquote p{margin:0 0 .3em;font-style:italic}
 .demo{grid-column:1/-1;justify-self:start;width:min(1180px,calc(100vw - 40px));margin-left:calc(50% - min(590px,50vw - 20px));scroll-margin-top:76px}
 .demo[hidden]{display:none}
 .demo iframe{display:block;width:100%;height:min(calc(100vh - 90px),820px);min-height:520px;border:1px solid var(--paper-line);border-radius:6px;background:var(--slide)}
-@media (max-width:760px){.pub{grid-template-columns:1fr;gap:16px}.teaser{aspect-ratio:16/10}.demo{margin-left:0;width:100%}.list{padding-left:26px}.list::before{left:5px}.pub::before{left:-26px;width:12px;height:12px;top:32px}.year{margin-left:-26px;padding-left:26px}}
+@media (max-width:760px){.pub{grid-template-columns:1fr;gap:16px}.teaser{aspect-ratio:16/10}.teaser.loop{aspect-ratio:4/3}.demo{margin-left:0;width:100%}.list{padding-left:26px}.list::before{left:5px}.pub::before{left:-26px;width:12px;height:12px;top:32px}.year{margin-left:-26px;padding-left:26px}}
 
 /* lightbox */
-.lb{position:fixed;inset:0;background:rgba(5,8,15,.94);display:none;z-index:60;align-items:center;justify-content:center;padding:20px}
+.lb{position:fixed;inset:0;background:rgba(5,8,15,.97);display:none;z-index:60;align-items:center;justify-content:center;padding:20px}
 .lb.open{display:flex}
 .lb figure{margin:0;max-width:min(1200px,96vw);width:100%;display:flex;flex-direction:column;gap:12px}
 .lb img{width:100%;max-height:76vh;object-fit:contain;border-radius:4px;background:#fff}
+.lb video{width:100%;max-height:76vh;object-fit:contain;border-radius:4px;background:var(--slide)}
+.lb img[hidden],.lb video[hidden]{display:none}
 .lb figcaption{color:var(--slide-mute);font:400 .95rem/1.5 var(--text);text-align:center;max-width:80ch;margin-inline:auto}
 .lb .strip{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .lb .strip button{border:2px solid transparent;border-radius:4px;padding:0;background:#fff;cursor:pointer;overflow:hidden;width:96px;height:62px}

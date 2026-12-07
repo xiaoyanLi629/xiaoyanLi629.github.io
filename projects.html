@@ -104,15 +104,13 @@
     </article>
 
   <article class="pub" id="nucseg3d" data-status="ongoing" data-cat="cv bio" data-year="2026">
-      <div class="teaser fit" data-caption="S1: a 3D residual decoder grown from the Cellpose-SAM encoder, its training schedule, how axial flow is learned, and inference on one test volume." data-gallery="./projects/assets/nucseg3d_fig1.jpg">
-        <img src="./projects/assets/nucseg3d_fig1.jpg" alt="Architecture, training schedule and inference pipeline of the S1 3D nucleus segmentation model" loading="lazy">
-      </div>
+      <div class="teaser loop" data-caption="S1: a 3D residual decoder grown from the Cellpose-SAM encoder, its training schedule, how axial flow is learned, and inference on one test volume." data-gallery="./projects/assets/nucseg3d_loop.mp4|./projects/assets/nucseg3d_fig1.jpg" data-loopcap="Animated redraw of the repository’s Tables 2–3 and Fig. 2c: macro F1@0.7 of the original Cellpose-SAM, the 2D control and S1, and S1 minus 2D for each of the 13 datasets (per-dataset values read from the figure). The gain is uneven, and S1 trails on three dataset types withheld from training."><video muted loop playsinline preload="none" poster="./projects/assets/nucseg3d_loop.jpg" data-src="./projects/assets/nucseg3d_loop.mp4" aria-label="NucSeg3D: animated redraw of the key result"></video></div>
       <div>
         <h3 class="tt"><a href="https://github.com/xiaoyanLi629/NucSeg3D">NucSeg3D: What Volumetric Fine-Tuning Adds to a 2D Foundation Model for 3D Nucleus Segmentation</a></h3>
         <p class="au"><b>Xiaoyan Li</b>, Juanjuan Ye, Liwen Xu, Cuicui Jiang, Jiaoping Chen</p>
         <p class="ve"><span class="st" data-s="ongoing">In progress</span><em>Manuscript in preparation</em><span>code, benchmark splits and leakage audit</span></p>
         <p class="lk"><a href="https://github.com/xiaoyanLi629/NucSeg3D">code</a></p>
-        <p class="sm">S1 turns Cellpose-SAM, a 2D cell-segmentation foundation model, into a native 3D model: the fine-tuned ViT-L encoder runs on every plane and a new 3D residual decoder, initialised to zero, learns what the third dimension adds. It is compared with 2D fine-tuning on the same data on a 13-dataset benchmark of 227 test volumes, each audited for overlap with the training data. Macro F1@0.7 rises from 0.313 (original Cellpose-SAM) to 0.542 (2D control) and 0.579 (S1); the repository also states where the 3D model does not help.</p>
+        <p class="sm">S1 turns Cellpose-SAM, a 2D cell-segmentation foundation model, into a native 3D model: the fine-tuned ViT-L encoder runs on every plane and a new 3D residual decoder, with a zero-initialised output layer, learns what the third dimension adds. It is compared with 2D fine-tuning on the same data on a 13-dataset benchmark of 227 test volumes, each audited for overlap with the training data. On the primary protocol (12 datasets, 44 volumes), macro F1@0.7 rises from 0.313 (original Cellpose-SAM) to 0.542 (2D control) and 0.579 (S1); the repository also states where the 3D model does not help.</p>
         <div class="chips"><span class="chip" data-a="cv">Computer Vision</span><span class="chip" data-a="bio">Biomedical AI</span></div>
       </div>
     </article>
@@ -156,7 +154,7 @@
         <p class="au"><b>Xiaoyan Li</b> et al.</p>
         <p class="ve"><span class="st" data-s="ongoing">In progress</span><em>Manuscript in preparation</em><span>planned for Scientific Data</span></p>
         <p class="lk"><a href="https://github.com/xiaoyanLi629/coffee-ring-multimodal-dataset">code</a><a href="https://doi.org/10.6084/m9.figshare.34516902">data</a></p>
-        <p class="sm">Paired optical microscopy, scanning electron microscopy and energy-dispersive X-ray maps of coffee-ring deposits from environmental water samples, with analysis code for element-separation and morphology studies. A companion dataset of SEM, EDS and optical images of coffee-ring salt residues from 125 synthetic tap waters is available as <a href="https://github.com/xiaoyanLi629/coffee-ring-crystallization-dataset">code</a> and <a href="https://doi.org/10.6084/m9.figshare.34516434">data</a>.</p>
+        <p class="sm">Optical, scanning electron microscopy and EDS images of 225 coffee-ring deposits from five synthetic waters modelled on municipal drinking water, dried under nine temperature–humidity conditions, with registration, morphology and EDS-composition analysis code. A companion dataset of SEM, EDS and optical images of coffee-ring salt residues from 125 synthetic tap waters is available as <a href="https://github.com/xiaoyanLi629/coffee-ring-crystallization-dataset">code</a> and <a href="https://doi.org/10.6084/m9.figshare.34516434">data</a>.</p>
         <div class="chips"><span class="chip" data-a="env">Environmental AI</span></div>
       </div>
     </article>
@@ -296,29 +294,25 @@
     <h4 class="month" data-month="2026-11">November<span class="c" data-month-count="2026-11">2</span></h4>
 
   <article class="pub" data-month="2026-11" id="crenet" data-status="done" data-cat="env cv" data-year="2026">
-      <div class="teaser fit" data-caption="Calibrating the element-separation index against optical features." data-gallery="./projects/assets/crenet_esi.jpg">
-        <img src="./projects/assets/crenet_esi.jpg" alt="Grid search plot for the element separation index" loading="lazy">
-      </div>
+      <div class="teaser loop" data-caption="Calibrating the element-separation index against optical features." data-gallery="./projects/assets/crenet_loop.mp4" data-loopcap="Animated redraw of Table 2 and the Fig. 3e confusion matrix: CRENetEfficient (optical + SEM + EDS) reaches 88.9%, equal to ResNet-18 and 3.1 points below an optical-only EfficientNet-B0 (92.0%). The small input icons are sketches."><video muted loop playsinline preload="none" poster="./projects/assets/crenet_loop.jpg" data-src="./projects/assets/crenet_loop.mp4" aria-label="CRENet: animated redraw of the key result"></video></div>
       <div>
         <h3 class="tt"><a href="https://github.com/xiaoyanLi629/CRENet-MultiModal-CoffeeRing">CRENet: Multi-Modal CNN with Late-Concatenation Fusion for Heterogeneous Scientific Image Classification</a></h3>
         <p class="au"><b>Xiaoyan Li</b> et al.</p>
         <p class="ve"><span class="st" data-s="done">Accepted</span><em>Pacific Rim International Conference on Artificial Intelligence (PRICAI), 2026</em><span>short paper</span></p>
         <p class="lk"><a href="https://github.com/xiaoyanLi629/CRENet-MultiModal-CoffeeRing">code</a></p>
-        <p class="sm">Fuses optical, SEM and EDS modalities of coffee-ring deposits to classify the environmental conditions under which a sample was deposited and to quantify element separation within the ring.</p>
+        <p class="sm">A multi-modal CNN that fuses optical, SEM and EDS images of coffee-ring deposits to classify nine temperature–humidity conditions (88.9% accuracy; an optical-only EfficientNet-B0 reaches 92.0%), plus a descriptive Element Separation Index computed from the EDS maps.</p>
         <div class="chips"><span class="chip" data-a="env">Environmental AI</span><span class="chip" data-a="cv">CV</span></div>
       </div>
     </article>
 
   <article class="pub" data-month="2026-11" id="orgalyst" data-status="done" data-cat="bio llm" data-year="2026">
-      <div class="teaser" data-caption="Orgalyst: one sentence in, a reproducible organoid analysis report out. Every number comes from a deterministic toolkit; the assistant plans, calls tools and explains." data-gallery="./projects/assets/orgalyst_demo.gif|./projects/assets/orgalyst_architecture.gif|./projects/assets/orgalyst_overview_board.jpg|./projects/assets/orgalyst_gallery.jpg">
-        <img src="./projects/assets/orgalyst_demo.gif" alt="Animated Orgalyst session analysing organoid images" loading="lazy"><span class="n">GIF · 4</span>
-      </div>
+      <div class="teaser loop" data-caption="Orgalyst: one sentence in, a reproducible organoid analysis report out. Every number comes from a deterministic toolkit; the assistant plans, calls tools and explains." data-gallery="./projects/assets/orgalyst_loop.mp4|./projects/assets/orgalyst_demo.gif|./projects/assets/orgalyst_architecture.gif|./projects/assets/orgalyst_overview_board.jpg|./projects/assets/orgalyst_gallery.jpg" data-loopcap="Animated sketch of one run on a real intestinal test photo (OrgLine dataset, CC BY 4.0): the toolkit’s own outlines and summary numbers from the repository. The request wording is illustrative."><video muted loop playsinline preload="none" poster="./projects/assets/orgalyst_loop.jpg" data-src="./projects/assets/orgalyst_loop.mp4" aria-label="Orgalyst: animated redraw of the key result"></video><span class="n">GIF · 4</span></div>
       <div>
         <h3 class="tt"><a href="https://github.com/xiaoyanLi629/orgalyst">Orgalyst: Conversational Analysis of Organoid Bright-Field Images</a></h3>
         <p class="au">Team Orgalyst Lab (lead: <b>Xiaoyan Li</b>)</p>
         <p class="ve"><span class="st" data-s="done">Completed</span><em>AI4S Open Innovation · 5th Pazhou Algorithm Competition, AI + Organ-on-a-Chip</em><span>end-to-end system</span></p>
         <p class="lk"><a href="https://github.com/xiaoyanLi629/orgalyst">code</a><a href="https://huggingface.co/XiaoyanLi/orgalyst-weights/resolve/main/demo/orgalyst_demo_en.mp4">demo video</a><a href="https://huggingface.co/XiaoyanLi/orgalyst-weights/resolve/main/demo/orgalyst_architecture_en.mp4">architecture video</a></p>
-        <p class="sm">A conversational system for organoid microscopy: segmentation, counting, morphology, growth and QC are computed by a deterministic toolkit, and an assistant that knows the protocol plans the analysis and writes a reproducible report. Works across brain, colon, intestine, lung and PDAC organoids.</p>
+        <p class="sm">A conversational system for organoid microscopy: segmentation, counting, morphology, growth and QC are computed by a deterministic toolkit, and an assistant that knows the protocol plans the analysis and writes a reproducible report. Organ-specific weights cover brain, intestine, colon and pancreatic cancer (the weakest); lung organoids are counted only.</p>
         <div class="chips"><span class="chip" data-a="bio">Biomedical AI</span><span class="chip" data-a="llm">LLM agent</span></div>
       </div>
     </article>
@@ -342,15 +336,13 @@
     <h4 class="month" data-month="2026-07">July<span class="c" data-month-count="2026-07">1</span></h4>
 
   <article class="pub" data-month="2026-07" id="tep" data-status="done" data-cat="brain" data-year="2026">
-      <div class="teaser fit" data-caption="Fig. 1: temporal dynamics hierarchy across cortical networks during naturalistic movie watching (about 65 hours of fMRI)." data-gallery="./projects/assets/tep_fig1_spectrum.jpg|./projects/assets/tep_fig2_encoding.jpg|./projects/assets/tep_fig3_dynamics.jpg">
-        <img src="./projects/assets/tep_fig1_spectrum.jpg" alt="Temporal dynamics hierarchy across cortical networks" loading="lazy"><span class="n">3 figs</span>
-      </div>
+      <div class="teaser loop" data-caption="Fig. 1: temporal dynamics hierarchy across cortical networks during naturalistic movie watching (about 65 hours of fMRI)." data-gallery="./projects/assets/tep_loop.mp4|./projects/assets/tep_fig1_spectrum.jpg|./projects/assets/tep_fig2_encoding.jpg|./projects/assets/tep_fig3_dynamics.jpg" data-loopcap="Animated redraw of Table 1: speed of dynamics (TDS), ridge and LSTM encoding accuracy for each of the seven networks."><video muted loop playsinline preload="none" poster="./projects/assets/tep_loop.jpg" data-src="./projects/assets/tep_loop.mp4" aria-label="The Temporal Efficiency Paradox: animated redraw of the key result"></video><span class="n">3 figs</span></div>
       <div>
         <h3 class="tt"><a href="https://github.com/xiaoyanLi629/temporal-efficiency-paradox">The Temporal Efficiency Paradox: Fast Brains React, Slow Brains Understand</a></h3>
         <p class="au">Cuicui Jiang, Xiaoyue Ding, Xingyue Liu, Jiaxuan Wei, <b>Xiaoyan Li</b>*</p>
         <p class="ve"><span class="st" data-s="done">Published</span><em>Annual Meeting of the Cognitive Science Society (CogSci), 2026</em><span>48th meeting, Rio de Janeiro</span></p>
         <p class="lk"><a href="https://github.com/xiaoyanLi629/temporal-efficiency-paradox">code</a></p>
-        <p class="sm">Across seven functional networks, slow integrative networks encode movie content better than fast sensory ones, and LSTM encoding models beat ridge regression uniformly: temporal integration, not reaction speed, is where the encoding advantage lives.</p>
+        <p class="sm">In movie-watching fMRI from four participants, the seven networks differ in speed, but speed does not predict who benefits from temporal context: averaging over longer windows hurt every network, while an LSTM beat ridge regression by 47–57% in all of them.</p>
         <div class="chips"><span class="chip" data-a="brain">Brain × AI</span></div>
       </div>
     </article>
@@ -358,29 +350,25 @@
     <h3 class="year" id="y2025" data-year="2025">2025</h3>
 
   <article class="pub" id="careatten" data-status="done" data-cat="bio" data-year="2025">
-      <div class="teaser fit" data-caption="CareAttenNet, Fig. 1: adaptive feature selection, correlation-aware processing, temporal attention modelling and classification." data-gallery="./projects/assets/careattennet_fig1_arch.jpg|./projects/assets/careattennet_sensors.jpg|./projects/assets/careattennet_chord.jpg">
-        <img src="./projects/assets/careattennet_fig1_arch.jpg" alt="CareAttenNet architecture" loading="lazy"><span class="n">3 figs</span>
-      </div>
+      <div class="teaser loop" data-caption="CareAttenNet, Fig. 1: adaptive feature selection, correlation-aware processing, temporal attention modelling and classification." data-gallery="./projects/assets/careatten_loop.mp4|./projects/assets/careattennet_fig1_arch.jpg|./projects/assets/careattennet_sensors.jpg|./projects/assets/careattennet_chord.jpg" data-loopcap="Animated redraw of Table II: test accuracy of the eight ablation configurations (SONAR dataset, 23 nursing activities). Temporal attention alone reaches 78.33%; the full CareAttenNet reaches 60.00%, which the paper puts down to negative interactions between modules."><video muted loop playsinline preload="none" poster="./projects/assets/careatten_loop.jpg" data-src="./projects/assets/careatten_loop.mp4" aria-label="CareAttenNet: animated redraw of the key result"></video><span class="n">3 figs</span></div>
       <div>
         <h3 class="tt"><a href="https://github.com/xiaoyanLi629/CareAttenNet-Deep-Learning-Framework-with-Temporal-Attention-for-Nursing-Activity-Recognition">CareAttenNet: Deep Learning Framework with Temporal Attention for Automated Nursing Activity Recognition from Wearable Sensors</a></h3>
         <p class="au"><b>Xiaoyan Li</b>†, Cuicui Jiang†, Zhiming Jiang, Caihong Li, Zhenzhen Xie, Li Liu, Chuan Song, Zijing Chen* <span style="opacity:.75">(† equal contribution)</span></p>
         <p class="ve"><span class="st" data-s="done">Published</span><em>IEEE BIBM, 2025</em></p>
         <p class="lk"><a href="https://github.com/xiaoyanLi629/CareAttenNet-Deep-Learning-Framework-with-Temporal-Attention-for-Nursing-Activity-Recognition">code</a></p>
-        <p class="sm">Recognises 20 nursing activities from wearable sensor data (SONAR) through adaptive feature selection, correlation-aware processing and a bidirectional LSTM with multi-head temporal attention, with ablations over each component.</p>
+        <p class="sm">Recognises nursing activities (23 in the SONAR wearable-sensor dataset) with adaptive feature selection, correlation-aware processing and a bidirectional LSTM with temporal attention. In ablations, temporal attention alone scored highest (78.33% test accuracy); combining all three modules gave 60.00%.</p>
         <div class="chips"><span class="chip" data-a="bio">Biomedical AI</span></div>
       </div>
     </article>
 
   <article class="pub" id="psoriasis" data-status="done" data-cat="bio" data-year="2025">
-      <div class="teaser fit" data-caption="PsAClarNet overview: clinical, spectral and SEM fingernail data fused hierarchically for PsA versus PsO classification." data-gallery="./projects/assets/psoriasis_fig1_overview.jpg|./projects/assets/psoriasis_fig2_clinical.jpg|./projects/assets/psoriasis_arch.jpg">
-        <img src="./projects/assets/psoriasis_fig1_overview.jpg" alt="Overview of the multimodal psoriasis diagnosis framework" loading="lazy"><span class="n">3 figs</span>
-      </div>
+      <div class="teaser loop" data-caption="PsAClarNet overview: clinical, spectral and SEM fingernail data fused hierarchically for PsA versus PsO classification." data-gallery="./projects/assets/psoriasis_loop.mp4|./projects/assets/psoriasis_fig1_overview.jpg|./projects/assets/psoriasis_fig2_clinical.jpg|./projects/assets/psoriasis_arch.jpg" data-loopcap="Animated redraw of Table II: accuracy and AUC of the seven modality combinations (psoriatic arthritis versus psoriasis, 25 test patients). Every combination that includes the infrared spectral features scores 84.0% or more; those without score 76.0% or less."><video muted loop playsinline preload="none" poster="./projects/assets/psoriasis_loop.jpg" data-src="./projects/assets/psoriasis_loop.mp4" aria-label="A Multi-modal Deep Learning Framework for Psoriasis Diagnosis by Integrating Unaffected Fingernail Morphology and Clinical Indicators: animated redraw of the key result"></video><span class="n">3 figs</span></div>
       <div>
         <h3 class="tt"><a href="https://github.com/xiaoyanLi629/A-Multi-modal-Deep-Learning-Framework-for-Psoriasis-Diagnosis">A Multi-modal Deep Learning Framework for Psoriasis Diagnosis by Integrating Unaffected Fingernail Morphology and Clinical Indicators</a></h3>
         <p class="au"><b>Xiaoyan Li</b>†, Ruizhen Liu†, Cuicui Jiang†, Zijing Chen, Rebecca Lahr, Yehong Kuang*, Liwen Xu* <span style="opacity:.75">(† equal contribution)</span></p>
         <p class="ve"><span class="st" data-s="done">Published</span><em>IEEE BIBM, 2025</em></p>
         <p class="lk"><a href="https://github.com/xiaoyanLi629/A-Multi-modal-Deep-Learning-Framework-for-Psoriasis-Diagnosis">code</a></p>
-        <p class="sm">A biologically inspired hierarchical fusion network that integrates clinical indicators, infrared spectroscopy biomarkers and scanning electron microscopy of unaffected fingernails to distinguish psoriatic arthritis from psoriasis.</p>
+        <p class="sm">PsACasNet fuses clinical indicators, infrared spectral features and SEM images of unaffected fingernails to separate psoriatic arthritis from psoriasis (124 patients). Spectral features alone reach 84.0% accuracy, two-modality combinations 92.0%, and the full three-modality model 88.0%.</p>
         <div class="chips"><span class="chip" data-a="bio">Biomedical AI</span></div>
       </div>
     </article>
@@ -388,39 +376,39 @@
     <h3 class="year" id="y2024" data-year="2024">2024</h3>
 
   <article class="pub" id="rmels" data-status="done" data-cat="llm" data-year="2024">
-      <div class="teaser fit" data-caption="Prompt tuning keeps the pre-trained model frozen and learns task prompts; cognitive-aptitude items used for evaluation." data-gallery="./projects/assets/rmels_prompt_tuning.jpg|./projects/assets/rmels_examples.jpg">
-        <img src="./projects/assets/rmels_prompt_tuning.jpg" alt="Model tuning versus prompt tuning" loading="lazy"><span class="n">2 figs</span>
-      </div>
+      <div class="teaser loop" data-caption="Prompt tuning keeps the pre-trained model frozen and learns task prompts; cognitive-aptitude items used for evaluation." data-gallery="./projects/assets/rmels_loop.mp4|./projects/assets/rmels_prompt_tuning.jpg|./projects/assets/rmels_examples.jpg" data-loopcap="Animated redraw. Left: accuracy of four models on the Criteria Cognitive Aptitude Test (Table 2) and the two prompt phrases that distinguish them. Right: per-task scores on 16 BIG-Bench Hard tasks (Table 1), plain GPT-4 against GPT-4 with and without the attention prompt."><video muted loop playsinline preload="none" poster="./projects/assets/rmels_loop.jpg" data-src="./projects/assets/rmels_loop.mp4" aria-label="Leveraging Prompt Tuning-Based Cognitive Attention to Enhance Logical Inference in Large Language Models: animated redraw of the key result"></video><span class="n">2 figs</span></div>
       <div>
         <h3 class="tt"><a href="https://github.com/xiaoyanLi629/RMELS2024">Leveraging Prompt Tuning-Based Cognitive Attention to Enhance Logical Inference in Large Language Models</a></h3>
         <p class="au"><b>Xiaoyan Li</b>, Cuicui Jiang</p>
         <p class="ve"><span class="st" data-s="done">Published</span><em>ACM RMELS Workshop, SenSys, 2024</em></p>
         <p class="lk"><a href="https://github.com/xiaoyanLi629/RMELS2024">code</a></p>
-        <p class="sm">A prompt-tuning and retrieval-augmented framework that steers an LLM's attention toward the cognitively relevant parts of a problem, raising GPT-4 accuracy on the Criteria Cognitive Aptitude Test from 75.0% to 81.2%.</p>
+        <p class="sm">Prompting GPT-4 as a model with advanced cognitive functions raised its accuracy on a Criteria Cognitive Aptitude Test set from 75.0% to 81.2%, while a prompt saying it had lost attention lowered it to 68.7%. The paper describes retrieval augmentation but reports no separate result.</p>
         <div class="chips"><span class="chip" data-a="llm">LLMs</span></div>
       </div>
     </article>
 
-  <article class="pub nomedia" id="ccn" data-status="done" data-cat="llm brain" data-year="2024">
+  <article class="pub" id="ccn" data-status="done" data-cat="llm brain" data-year="2024">
+      <div class="teaser loop" data-gallery="./projects/assets/ccn_loop.mp4" data-loopcap="Animated redraw of Table 1: accuracy of four models on the Criteria Cognitive Aptitude Test (CCAT). The test size and the variance are not reported, and the table prints the 75.0% row as GPT-3 although the text says GPT-4."><video muted loop playsinline preload="none" poster="./projects/assets/ccn_loop.jpg" data-src="./projects/assets/ccn_loop.mp4" aria-label="Attention as a Driving Force in Large Language Model Advancements: animated redraw of the key result"></video></div>
       <div>
         <h3 class="tt"><a href="https://2024.ccneuro.org/pdf/52_Paper_authored_Attention-as-a-Driving-Force-in-Large-Language-Model-Advancements.pdf">Attention as a Driving Force in Large Language Model Advancements</a></h3>
         <p class="au"><b>Xiaoyan Li</b></p>
         <p class="ve"><span class="st" data-s="done">Published</span><em>Conference on Cognitive Computational Neuroscience (CCN), 2024</em></p>
         <p class="lk"><a href="https://2024.ccneuro.org/pdf/52_Paper_authored_Attention-as-a-Driving-Force-in-Large-Language-Model-Advancements.pdf">paper</a></p>
-        <p class="sm">Argues, through the lens of cognitive neuroscience, that attention mechanisms are the central driver of recent LLM advances and of long-range logical inference.</p>
+        <p class="sm">Prompts GPT-4 to behave as if it had lost the cognitive ability of attention and tests it on the Criteria Cognitive Aptitude Test (CCAT): the ‘no-attention’ variant scored 68.7% against 81.2% for the fine-tuned model, missing questions that need long-term inference.</p>
         <div class="chips"><span class="chip" data-a="llm">LLMs</span><span class="chip" data-a="brain">Brain × AI</span></div>
       </div>
     </article>
 
     <h3 class="year" id="y2021" data-year="2021">2021</h3>
 
-  <article class="pub nomedia" id="neurips" data-status="done" data-cat="bio theory" data-year="2021">
+  <article class="pub" id="neurips" data-status="done" data-cat="bio theory" data-year="2021">
+      <div class="teaser loop" data-gallery="./projects/assets/neurips_loop.mp4" data-loopcap="Animated redraw of Table 1 of the DANCE paper (Wen et al., KDD 2022): RMSE of seven modality-prediction entries per subtask and overall. DANCE won the overall ranking; other teams won individual subtasks. The note on rank instability is from Lance et al., 2022."><video muted loop playsinline preload="none" poster="./projects/assets/neurips_loop.jpg" data-src="./projects/assets/neurips_loop.mp4" aria-label="1st Place, NeurIPS 2021 Single-Cell Multimodal Analysis Competition: animated redraw of the key result"></video></div>
       <div>
         <h3 class="tt"><a href="https://github.com/xiaoyanLi629/single_cell_data_analysis">1st Place, NeurIPS 2021 Single-Cell Multimodal Analysis Competition</a></h3>
         <p class="au">Team DANCE (Xie's AI Lab, Michigan State University), incl. <b>Xiaoyan Li</b></p>
         <p class="ve"><span class="st" data-s="done">Prize</span><em>NeurIPS 2021 Competition Track</em><span><span class="tag">1st place</span></span></p>
         <p class="lk"><a href="https://github.com/xiaoyanLi629/single_cell_data_analysis">code</a></p>
-        <p class="sm">The first graph neural network to predict RNA expression from chromatin accessibility, achieving the overall lowest RMSE (0.2835) among all competing teams. Built on a heterogeneous GNN that removes batch effects by passing messages along gene-pathway edges.</p>
+        <p class="sm">Team DANCE’s graph neural network (scMoGNN) won the overall ranking of the NeurIPS 2021 modality-prediction task, with an overall RMSE of 0.2824 across four subtasks. Its authors call it the first GNN framework for multimodal single-cell data integration. It did not win every subtask: Cajal had the lowest RMSE for chromatin to RNA.</p>
         <div class="chips"><span class="chip" data-a="bio">Biomedical AI</span><span class="chip" data-a="theory">GNN</span></div>
       </div>
     </article>
@@ -428,15 +416,13 @@
     <h3 class="year" id="y2020" data-year="2020">2020</h3>
 
   <article class="pub" id="analyst" data-status="done" data-cat="env cv" data-year="2020">
-      <div class="teaser" data-caption="Coffee-ring fingerprints of tap water from Michigan cities, grouped by treatment method; the four-step phone-camera workflow." data-gallery="./projects/assets/analyst_rings.jpg|./projects/assets/analyst_workflow.jpg">
-        <img src="./projects/assets/analyst_rings.jpg" alt="Grid of coffee-ring images of tap water samples" loading="lazy"><span class="n">2 figs</span>
-      </div>
+      <div class="teaser loop" data-caption="Coffee-ring fingerprints of tap water from Michigan cities, grouped by treatment method; the four-step phone-camera workflow." data-gallery="./projects/assets/analyst_loop.mp4|./projects/assets/analyst_rings.jpg|./projects/assets/analyst_workflow.jpg" data-loopcap="Dried-drop photographs of Michigan tap waters, grouped by cluster analysis of their measured chemistry (Fig. 3, Fig. 6), and the confusion matrix of the first trained CNN on the 120 test images (Fig. 7B). Animated redraw; counts as printed in the paper."><video muted loop playsinline preload="none" poster="./projects/assets/analyst_loop.jpg" data-src="./projects/assets/analyst_loop.mp4" aria-label="Tap Water Fingerprinting Using a Convolutional Neural Network Built from Images of the Coffee-Ring Effect: animated redraw of the key result"></video><span class="n">2 figs</span></div>
       <div>
         <h3 class="tt"><a href="https://pubs.rsc.org/en/content/articlelanding/2020/an/c9an01624d">Tap Water Fingerprinting Using a Convolutional Neural Network Built from Images of the Coffee-Ring Effect</a></h3>
         <p class="au"><b>Xiaoyan Li</b>, Alyssa R. Sanderson, Selett S. Allen, Rebecca H. Lahr</p>
         <p class="ve"><span class="st" data-s="done">Published</span><em>Analyst, 145(4), 1511–1523, 2020</em></p>
         <p class="lk"><a href="https://pubs.rsc.org/en/content/articlelanding/2020/an/c9an01624d">paper</a><a href="https://github.com/xiaoyanLi629/CNN_coffee_ring_effect">code &amp; data</a></p>
-        <p class="sm">A one-dollar, seconds-long water test: a droplet dried on aluminium leaves a residue that a phone camera images through a loupe, and a CNN classifies the pattern into water-chemistry groups with accuracy comparable to human clustering. Basis of the later Transformer-U-Net that quantifies contaminant concentrations.</p>
+        <p class="sm">A 2 µL tap-water drop dried on aluminium leaves a residue that a phone camera and a 30× loupe can photograph at low cost, and a CNN sorted test images from 30 Michigan waters into six chemistry groups with about 80% accuracy, as a proof of concept. Basis of the later Transformer-U-Net that quantifies contaminant concentrations.</p>
         <div class="chips"><span class="chip" data-a="env">Environmental AI</span><span class="chip" data-a="cv">CV</span></div>
       </div>
     </article>
@@ -458,6 +444,7 @@
   <button class="arrow next" id="lbNext" aria-label="Next">›</button>
   <figure>
     <img id="lbImg" src="" alt="">
+    <video id="lbVid" muted loop playsinline hidden></video>
     <figcaption id="lbCap"></figcaption>
     <div class="strip" id="lbStrip"></div>
   </figure>
@@ -540,29 +527,32 @@
     vids.forEach(function (v) { io.observe(v); });
   }
 
-  var lb = document.getElementById('lb'), img = document.getElementById('lbImg'),
+  var lb = document.getElementById('lb'), img = document.getElementById('lbImg'), vid = document.getElementById('lbVid'),
       cap = document.getElementById('lbCap'), strip = document.getElementById('lbStrip');
-  var gal = [], idx = 0;
+  var gal = [], idx = 0, capFig = '', capVid = '';
+  function isVid(src) { return /\.mp4$/.test(src); }
   function show(i) {
-    idx = (i + gal.length) % gal.length; img.src = gal[idx];
+    idx = (i + gal.length) % gal.length;
+    if (isVid(gal[idx])) { img.hidden = true; vid.hidden = false; vid.src = gal[idx]; vid.play().catch(function () {}); cap.textContent = capVid; }
+    else { vid.pause(); vid.hidden = true; vid.removeAttribute('src'); img.hidden = false; img.src = gal[idx]; cap.textContent = capFig; }
     strip.querySelectorAll('button').forEach(function (b, j) { b.classList.toggle('active', idx === j); });
   }
-  function open(gallery, caption) {
-    gal = gallery; strip.innerHTML = ''; cap.textContent = caption || '';
+  function open(gallery, caption, loopcap) {
+    gal = gallery; strip.innerHTML = ''; capFig = caption || ''; capVid = loopcap || '';
     if (gal.length > 1) {
       gal.forEach(function (src, i) {
-        var b = document.createElement('button'); var t = document.createElement('img'); t.src = src; t.alt = '';
+        var b = document.createElement('button'); var t = document.createElement('img'); t.src = isVid(src) ? src.replace(/\.mp4$/, '.jpg') : src; t.alt = '';
         b.appendChild(t); b.addEventListener('click', function (e) { e.stopPropagation(); show(i); }); strip.appendChild(b);
       });
     }
     document.getElementById('lbPrev').style.display = document.getElementById('lbNext').style.display = gal.length > 1 ? '' : 'none';
     show(0); lb.classList.add('open'); document.body.style.overflow = 'hidden';
   }
-  function close() { lb.classList.remove('open'); img.src = ''; document.body.style.overflow = ''; }
+  function close() { lb.classList.remove('open'); img.src = ''; vid.pause(); vid.removeAttribute('src'); document.body.style.overflow = ''; }
   document.querySelectorAll('.teaser').forEach(function (m) {
     m.addEventListener('click', function () {
       if (m.dataset.demo && demoBtns[m.dataset.demo]) { demoBtns[m.dataset.demo].click(); return; }
-      if (m.dataset.gallery) open(m.dataset.gallery.split('|'), m.dataset.caption);
+      if (m.dataset.gallery) open(m.dataset.gallery.split('|'), m.dataset.caption, m.dataset.loopcap);
     });
   });
   lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
