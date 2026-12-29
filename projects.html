@@ -36,8 +36,8 @@
   <div class="in">
     <div class="group seg" id="statusSeg" role="group" aria-label="Filter by status">
       <button type="button" aria-pressed="true" data-status="all">All <span class="n">27</span></button>
-      <button type="button" aria-pressed="false" data-status="ongoing">In progress <span class="n">11</span></button>
-      <button type="button" aria-pressed="false" data-status="done">Completed <span class="n">16</span></button>
+      <button type="button" aria-pressed="false" data-status="ongoing">In progress <span class="n">10</span></button>
+      <button type="button" aria-pressed="false" data-status="done">Completed <span class="n">17</span></button>
     </div>
     <div class="group seg" id="viewSeg" role="group" aria-label="Level of detail">
       <span class="lab">View</span>
@@ -61,7 +61,7 @@
 <main class="in compact" id="list">
 
 <section class="lane" data-lane="ongoing" id="ongoing" aria-labelledby="h-ongoing">
-  <div class="lanehead"><h2 id="h-ongoing">In progress</h2><p>11 studies: manuscripts in preparation or under review, and work still being built.</p></div>
+  <div class="lanehead"><h2 id="h-ongoing">In progress</h2><p>10 studies: manuscripts in preparation or under review, and work still being built.</p></div>
   <div class="list">
 
   <article class="pub" id="whitenk" data-status="ongoing" data-cat="brain" data-year="2026">
@@ -78,18 +78,6 @@
         <button type="button" class="demo-btn" aria-expanded="false" aria-controls="demo-whitenk" data-src="/Whiten-K/?embed=1" data-title="Whiten-K interactive companion">Try the interactive cortex and leaderboard</button>
       </div>
       <div class="demo" id="demo-whitenk" hidden></div>
-    </article>
-
-  <article class="pub" id="waterchem" data-status="ongoing" data-cat="env cv" data-year="2026">
-      <div class="teaser loop cover" data-caption="One test droplet going through the model: droplet outline, predicted versus measured element maps, crystal seeds, grown regions, phases, and predicted versus true salt concentrations." data-gallery="./projects/assets/waterchem_pipeline.gif"><video muted loop playsinline preload="none" poster="./projects/assets/waterchem_cover.jpg" data-src="./projects/assets/waterchem_cover.mp4" aria-label="Three test droplets, from best to worst predicted: the scanning electron microscope image of each, the calcium map predicted by the model beside the calcium map measured by EDS, and bars comparing the measured and predicted concentrations of three salts."></video><span class="n">GIF</span></div>
-      <div>
-        <h3 class="tt"><a href="./projects/waterchem/">Reading Water Chemistry from a Dried Droplet</a></h3>
-        <p class="au"><b>Xiaoyan Li</b> et al.</p>
-        <p class="ve"><span class="st" data-s="ongoing">In progress</span><em>Manuscript under review</em><span>end-to-end model</span></p>
-        <p class="lk"><a class="try" href="./projects/waterchem/">project page</a><a href="https://github.com/xiaoyanLi629/coffee-ring-water-chemistry">code</a><a href="https://doi.org/10.6084/m9.figshare.34516434">data</a></p>
-        <p class="sm">An end-to-end model that estimates the composition of a water sample from one SEM image of its dried residue. On the way it predicts checkable intermediate outputs: the droplet outline, seven elemental maps, crystal seeds, grown crystal regions and crystal phases; EDS maps supervise these steps in training only. On 625 droplets from 125 recipes it reaches mean R&sup2; 0.72 over seven elements under recipe-grouped cross-validation, level with the strongest SEM-only baselines, and is more robust than all eleven when whole imaging days are held out (0.64 versus 0.54 for the best baseline).</p>
-        <div class="chips"><span class="chip" data-a="env">Environmental AI</span><span class="chip" data-a="cv">Computer Vision</span></div>
-      </div>
     </article>
 
   <article class="pub" id="moe" data-status="ongoing" data-cat="brain llm" data-year="2026">
@@ -201,11 +189,25 @@
 </section>
 
 <section class="lane" data-lane="done" id="done" aria-labelledby="h-done">
-  <div class="lanehead"><h2 id="h-done">Completed</h2><p>16 studies: published, accepted, or finished with a prize or a working system. Newest first, dated by the conference, the proceedings or the announcement.</p><nav class="yearnav" id="yearNav" aria-label="Completed studies by year"><a href="#y2026" data-year="2026">2026<span class="c">10</span></a><a href="#y2025" data-year="2025">2025<span class="c">2</span></a><a href="#y2024" data-year="2024">2024<span class="c">2</span></a><a href="#y2021" data-year="2021">2021<span class="c">1</span></a><a href="#y2020" data-year="2020">2020<span class="c">1</span></a></nav></div>
+  <div class="lanehead"><h2 id="h-done">Completed</h2><p>17 studies: published, accepted, or finished with a prize or a working system. Newest first, dated by the conference, the proceedings or the announcement.</p><nav class="yearnav" id="yearNav" aria-label="Completed studies by year"><a href="#y2026" data-year="2026">2026<span class="c">11</span></a><a href="#y2025" data-year="2025">2025<span class="c">2</span></a><a href="#y2024" data-year="2024">2024<span class="c">2</span></a><a href="#y2021" data-year="2021">2021<span class="c">1</span></a><a href="#y2020" data-year="2020">2020<span class="c">1</span></a></nav></div>
   <div class="list">
     <h3 class="year" id="y2026" data-year="2026">2026</h3>
 
-    <h4 class="month" data-month="2026-12">December<span class="c" data-month-count="2026-12">6</span></h4>
+    <h4 class="month" data-month="2026-12">December<span class="c" data-month-count="2026-12">7</span></h4>
+
+  <article class="pub" data-month="2026-12" id="waterchem" data-status="done" data-cat="env cv" data-year="2026">
+      <div class="teaser" data-caption="Figures of the published article (CC BY 4.0): the pipeline on one test droplet, the comparison with eleven SEM-only baselines, and the intermediate outputs for three test droplets." data-gallery="./projects/assets/waterchem_overview.jpg|./projects/assets/waterchem_models.jpg|./projects/assets/waterchem_steps.jpg">
+        <img src="./projects/assets/waterchem_card.jpg" alt="One test droplet: its SEM image, the crystals the model found coloured by phase, and the predicted concentrations of three salts beside the recipe" loading="lazy"><span class="n">3 figs</span>
+      </div>
+      <div>
+        <h3 class="tt"><a href="./projects/waterchem/">EDS-Supervised Concept Chains for Estimating Water Chemistry from SEM Images of Dried Droplets</a></h3>
+        <p class="au"><b>Xiaoyan Li</b>, Cuicui Jiang, Rumei Yang, Jiaoping Chen, Rebecca Lahr*</p>
+        <p class="ve"><span class="st" data-s="done">Published</span><em>CAAI Artificial Intelligence Research</em><span>published online</span></p>
+        <p class="lk"><a class="try" href="./projects/waterchem/">project page</a><a href="https://doi.org/10.26599/AIR.2026.9150019">paper</a><a href="https://github.com/xiaoyanLi629/coffee-ring-water-chemistry">code</a><a href="https://doi.org/10.6084/m9.figshare.34516434">data</a></p>
+        <p class="sm">One network estimates the concentrations of three salts from a single SEM image of a dried water droplet and predicts, on the way, the droplet outline, seven element maps, crystals and their phases; EDS maps and AI-made masks supervise these steps in training only. On 625 droplets, with recipes and separately with imaging days held out, its accuracy is comparable to that of the strongest of eleven SEM-only baselines (three-salt mean R&sup2; 0.765 and 0.600), and predicted element maps correlate with measured ones at 0.879.</p>
+        <div class="chips"><span class="chip" data-a="env">Environmental AI</span><span class="chip" data-a="cv">Computer Vision</span></div>
+      </div>
+    </article>
 
   <article class="pub" data-month="2026-12" id="b321" data-status="done" data-cat="brain" data-year="2026">
       <div class="teaser" data-demo="demo-b321" data-caption="Encoding strength of visual, audio and language features across 1,000 cortical parcels, followed by the Modality Specificity Index (four participants, about 65 hours of movies)." data-gallery="./projects/assets/b321_brain_encoding.gif|./projects/assets/b321_dissociation.gif|./projects/assets/b321_fig1_encoding.jpg|./projects/assets/b321_fig2_integration.jpg|./projects/assets/b321_talk_slides.gif"><video muted loop playsinline preload="none" poster="./projects/assets/b321_thumb.jpg" data-src="./projects/assets/b321_thumb.mp4" aria-label="Apparent Inefficiency, Hidden Optimality: short loop of the interactive page"></video><span class="n">live</span></div>
